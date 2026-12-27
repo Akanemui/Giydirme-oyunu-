@@ -10,9 +10,9 @@
   <style>
     :root {
       --outline: #5a3c3a;
-      --dusty-pink: #f7d9e6;
-      --dusty-light: #fceaf2;
-      --ribbon-dark: #d95b96;
+      --dusty-pink: #f6d4e3;
+      --dusty-light: #fbe7f0;
+      --ribbon-dark: #c83e7c;
       --cloud-pink: #ffe9f2;
       --mint-trim: #a7dce0;
       --panel-bg: #fce4ef;
@@ -22,7 +22,7 @@
       --text: #5a3c3a;
       --shadow-hard: 0 4px 0 #5a3c3a;
       --shadow-soft: 0 12px 28px rgba(90, 60, 58, 0.14);
-      --ribbon-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23d95b96' stroke-opacity='0.22' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60 56 L40 42 C33 38 29 45 33 53 C29 61 33 68 40 64 Z'/%3E%3Cpath d='M60 56 L80 42 C87 38 91 45 87 53 C91 61 87 68 80 64 Z'/%3E%3Cpath d='M55 63 L44 86 L53 81 L58 89 L60 66'/%3E%3Cpath d='M65 63 L76 86 L67 81 L62 89 L60 66'/%3E%3Ccircle cx='60' cy='58' r='5' fill='%23d95b96' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+      --ribbon-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='136' height='136' viewBox='0 0 136 136'%3E%3Cg transform='translate(68 68) rotate(-14)' fill='%23c83e7c' fill-opacity='0.34' stroke='%239b285d' stroke-opacity='0.38' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M-5 -2 L-30 -20 C-39 -26 -46 -17 -41 -6 C-46 5 -39 14 -30 8 Z'/%3E%3Cpath d='M5 -2 L30 -20 C39 -26 46 -17 41 -6 C46 5 39 14 30 8 Z'/%3E%3Cpath d='M-7 8 L-24 38 L-12 33 L-6 43 L-1 11'/%3E%3Cpath d='M7 8 L24 38 L12 33 L6 43 L1 11'/%3E%3Crect x='-8' y='-9' width='16' height='18' rx='6'/%3E%3C/g%3E%3C/svg%3E");
       --dolap-sparkle-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M24 14 L26 22 L34 24 L26 26 L24 34 L22 26 L14 24 L22 22 Z' fill='%23ffffff' fill-opacity='0.75'/%3E%3Ccircle cx='112' cy='28' r='2.5' fill='%23ffffff' fill-opacity='0.8'/%3E%3Ccircle cx='112' cy='28' r='7' stroke='%23ea7aa8' stroke-opacity='0.28' stroke-width='1.5'/%3E%3Ccircle cx='106' cy='22' r='4' fill='%23ffd6e8' fill-opacity='0.55'/%3E%3Ccircle cx='118' cy='22' r='4' fill='%23ffd6e8' fill-opacity='0.55'/%3E%3Ccircle cx='106' cy='34' r='4' fill='%23ffd6e8' fill-opacity='0.55'/%3E%3Ccircle cx='118' cy='34' r='4' fill='%23ffd6e8' fill-opacity='0.55'/%3E%3Cpath d='M70 108 L71.5 113 L77 114.5 L71.5 116 L70 121 L68.5 116 L63 114.5 L68.5 113 Z' fill='%23ffffff' fill-opacity='0.7'/%3E%3C/g%3E%3C/svg%3E");
     }
 
@@ -38,23 +38,20 @@
       color: var(--text);
       background-color: var(--dusty-pink);
       background-image:
-        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.42) 0%, transparent 65%),
         var(--ribbon-pattern),
         linear-gradient(180deg, var(--dusty-light) 0%, var(--dusty-pink) 100%);
-      background-size: 100% 100%, 120px 120px, 100% 100%;
+      background-size: 136px 136px, 100% 100%;
       background-attachment: fixed;
     }
 
-    /* Sabit parıltılar (animasyonsuz) */
     .parilti-alani { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
     .parilti-alani.kapali { display: none; }
     .parilti {
       position: absolute; border-radius: 50%; background: #ffffff;
-      box-shadow: 0 0 6px #ffffff, 0 0 12px rgba(217, 91, 150, 0.35);
+      box-shadow: 0 0 6px #ffffff, 0 0 12px rgba(200, 62, 124, 0.35);
       opacity: 0.72;
     }
 
-    /* Start peri tozu patlaması */
     .patlama-alani { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 60; }
     .patlama-tozu {
       position: absolute; border-radius: 50%;
@@ -71,7 +68,6 @@
 
     .ekran { position: relative; z-index: 5; }
 
-    /* GİRİŞ EKRANI */
     #girisEkrani {
       min-height: calc(100vh - 32px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -171,7 +167,6 @@
     .sekme-btn span { font-size: 11px; font-weight: 700; color: var(--outline); line-height: 1.05; }
     .sekme-btn.aktif { width: 62px; z-index: 4; background: linear-gradient(180deg, #ffeaf3 0%, #f7cbe0 100%) !important; box-shadow: -3px 3px 0 var(--outline); }
 
-    /* Beyaz olmayan, parıltı ve çiçek desenli seçim tablosu */
     .dolap-kutu {
       flex: 1;
       background-color: #fbd8e8;
