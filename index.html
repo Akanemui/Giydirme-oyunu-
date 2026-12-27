@@ -177,13 +177,88 @@
     .ayar-satir { display: flex; align-items: center; justify-content: space-between; background: var(--slot-bg); border: 2px solid var(--outline); border-radius: 14px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
     .modal-kapat { font-family: inherit; padding: 10px; border-radius: 14px; border: 2.5px solid var(--outline); background: var(--yellow-btn); color: var(--outline); font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
 
-    #isimEkrani { min-height: calc(100vh - 32px); display: none; align-items: center; justify-content: center; padding: 20px 12px; }
-    .isim-kart { background: var(--panel-bg); border: 3.5px solid var(--outline); border-radius: 30px; overflow: hidden; max-width: 440px; width: 100%; box-shadow: 0 0 0 4px var(--mint-trim), 0 7px 0 var(--outline), var(--shadow-soft); text-align: center; }
-    .isim-baslik-bant { background: var(--header-pink); border-bottom: 3px solid var(--outline); padding: 14px 20px; font-family: "Pacifico", cursive; font-size: 25px; color: #fff; text-shadow: -1.5px -1.5px 0 var(--outline), 1.5px -1.5px 0 var(--outline), -1.5px 1.5px 0 var(--outline), 1.5px 1.5px 0 var(--outline); }
-    .isim-govde { padding: 28px 24px; display: flex; flex-direction: column; gap: 16px; }
-    .isim-soru { margin: 0; font-size: 20px; font-weight: 700; color: var(--outline); }
-    .isim-giris { width: 100%; padding: 13px 16px; font-family: inherit; font-size: 17px; font-weight: 700; color: var(--outline); text-align: center; background: var(--slot-bg); border: 3px solid var(--outline); border-radius: 18px; outline: none; }
-    .devam-btn { padding: 12px 24px; font-family: inherit; font-size: 17px; font-weight: 700; color: #fff; background: linear-gradient(180deg, #ff9ec4 0%, #f06ba0 100%); border: 3px solid var(--outline); border-radius: 18px; cursor: pointer; box-shadow: 0 4px 0 var(--outline); }
+    /* İSİM EKRANI - ÇİÇEKLİ KUTU GÖRSELİ ÜZERİNDE */
+    #isimEkrani {
+      min-height: calc(100vh - 32px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px;
+    }
+    .isim-kart {
+      position: relative;
+      width: min(92vw, 440px);
+      aspect-ratio: 1 / 1;
+      background-color: transparent;
+      background-image: url("Kutu.png");
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: none;
+      border-radius: 34px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+    .isim-baslik-bant {
+      position: absolute;
+      top: 13%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: "Pacifico", cursive;
+      font-size: clamp(20px, 4.5vw, 26px);
+      color: #fff;
+      text-shadow: -2px -2px 0 var(--outline), 2px -2px 0 var(--outline), -2px 2px 0 var(--outline), 2px 2px 0 var(--outline);
+      pointer-events: none;
+    }
+    .isim-govde {
+      padding: 22% 17% 14%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .isim-soru {
+      margin: 0;
+      font-size: clamp(17px, 4vw, 22px);
+      font-weight: 700;
+      color: #fff;
+      text-shadow: -1.5px -1.5px 0 var(--outline), 1.5px -1.5px 0 var(--outline), -1.5px 1.5px 0 var(--outline), 1.5px 1.5px 0 var(--outline);
+    }
+    .isim-giris {
+      width: 100%;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--outline);
+      text-align: center;
+      background: rgba(255, 243, 248, 0.94);
+      border: 3px solid var(--outline);
+      border-radius: 18px;
+      outline: none;
+      box-shadow: 0 3px 0 var(--outline);
+    }
+    .devam-btn {
+      padding: 10px 22px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(180deg, #ff9ec4 0%, #f06ba0 100%);
+      border: 3px solid var(--outline);
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--outline);
+    }
+    .devam-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--outline); }
 
     #oyunEkrani { display: none; min-height: calc(100vh - 32px); }
     .oyun-alani { max-width: 1120px; min-height: calc(100vh - 32px); margin: 0 auto; display: grid; grid-template-columns: minmax(330px, 470px) 1fr; gap: 22px; align-items: center; }
@@ -222,7 +297,6 @@
     .hap-btn.aktif { background: var(--header-pink); color: #fff; border: 2px solid var(--outline); }
     .yuvarlak-btn { width: 46px; height: 46px; border-radius: 50%; background: var(--header-pink); border: 3px solid var(--outline); color: #fff; font-size: 18px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-hard); }
 
-    /* Kutu/çerçeve yok: karakter doğrudan sayfanın içine sığar */
     .karakter-sahne {
       position: relative;
       flex: 1 1 auto;
