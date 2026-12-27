@@ -177,7 +177,7 @@
     .ayar-satir { display: flex; align-items: center; justify-content: space-between; background: var(--slot-bg); border: 2px solid var(--outline); border-radius: 14px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
     .modal-kapat { font-family: inherit; padding: 10px; border-radius: 14px; border: 2.5px solid var(--outline); background: var(--yellow-btn); color: var(--outline); font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
 
-    /* İSİM EKRANI - Adinigir.png + FALLBACK */
+    /* İSİM EKRANI - Adınıgir.png + FALLBACK */
     #isimEkrani {
       min-height: calc(100vh - 32px);
       display: none;
@@ -294,10 +294,35 @@
 
     .dolap-baslik { background: var(--header-pink); border-bottom: 3px solid var(--outline); padding: 12px 16px; text-align: center; font-size: 20px; font-weight: 700; color: #fff; text-shadow: -1.5px -1.5px 0 var(--outline), 1.5px -1.5px 0 var(--outline), -1.5px 1.5px 0 var(--outline), 1.5px 1.5px 0 var(--outline), 0 2.5px 0 var(--outline); }
     .esya-izgara { padding: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; min-height: 360px; align-content: start; }
-    .esya-slot { aspect-ratio: 1 / 1; background: rgba(255, 240, 247, 0.88); border: 2.5px solid var(--outline); border-radius: 16px; padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .esya-slot { position: relative; aspect-ratio: 1 / 1; background: rgba(255, 240, 247, 0.88); border: 2.5px solid var(--outline); border-radius: 16px; padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; overflow: visible; }
     .esya-slot.secili { background: #ffd9ea; box-shadow: 0 0 0 3px var(--ribbon-dark), 0 4px 0 var(--outline); }
-    .esya-slot img.onizleme-img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+    .esya-slot img.onizleme-img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; border-radius: 12px; }
     .bos-slot-yazi { font-size: 13px; font-weight: 700; color: var(--outline); opacity: 0.75; }
+    .esya-cikar-btn {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--outline);
+      background: #ff6b9d;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--outline);
+      z-index: 3;
+      padding: 0;
+    }
+    .esya-cikar-btn:hover { background: #e84d85; }
+    .esya-cikar-btn:active { transform: translateY(1px); }
+
     .dolap-alt { padding: 10px 16px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .sayfa-ok { width: 36px; height: 36px; background: var(--yellow-btn); border: 2.5px solid var(--outline); border-radius: 11px; font-size: 14px; font-weight: 700; color: var(--outline); cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
     .sayfa-gosterge { flex: 1; max-width: 140px; background: rgba(255, 243, 248, 0.9); border: 2px solid rgba(90, 60, 58, 0.3); border-radius: 999px; padding: 6px 14px; text-align: center; font-size: 14px; font-weight: 700; color: var(--outline); }
@@ -478,7 +503,7 @@
       { ad: "Dudak",    sekmeRenk: "#f9c6cf", bosSecenek: false, adaylar: ["Dudak1.png", "Dudak2.png", "Dudak3.png", "dudak1.png", "dudak2.png", "dudak3.png"] },
       { ad: "Küpe",     sekmeRenk: "#c8ebf5", bosSecenek: true,  adaylar: ["Kupe1.png", "Kupe2.png", "Küpe1.png", "Küpe2.png", "kupe1.png"] },
       { ad: "Saç",      sekmeRenk: "#fbd2b8", bosSecenek: false, adaylar: ["Sac1.png", "Sac2.png", "Sac3.png", "Saç1.png", "Saç2.png", "Saç3.png", "sac1.png", "sac2.png"] },
-      { ad: "Üst",      sekmeRenk: "#f8cde3", bosSecenek: false, adaylar: ["Ust1.png", "Ust2.png", "Ust3.png", "Üst1.png", "Üst2.png", "Üst3.png", "Üst4.png", "ust2.png"] },
+      { ad: "Üst",      sekmeRenk: "#f8cde3", bosSecenek: false, adaylar: ["Ust1.png", "Ust2.png", "Ust3.png", "Üst1.png", "Üst2.png", "Üst3.png", "Üst4.png", "Üst5.png"] },
       { ad: "Alt",      sekmeRenk: "#dcd5f7", bosSecenek: false, adaylar: ["Alt1.png", "Alt2.png", "Alt3.png", "Etek1.png", "Etek2.png", "Etek3.png", "etek1.png", "etek2.png", "etek3.png"] },
       { ad: "Çorap",    sekmeRenk: "#fbf0b9", bosSecenek: false, adaylar: ["Corap1.png", "Corap2.png", "Corap3.png", "Çorap1.png", "Çorap2.png", "Çorap3.png", "corap1.png"] },
       { ad: "Ayakkabı", sekmeRenk: "#cbeed6", bosSecenek: false, adaylar: ["Ayakkabi1.png", "Ayakkabi2.png", "Ayakkabi12.png", "Ayakkabı1.png", "Ayakkabı2.png", "ayakkabi1.png", "ayakkabi2.png"] }
@@ -490,6 +515,7 @@
     ];
 
     const YUZ_KATEGORILERI = new Set(["Göz", "Kirpik", "Kaş", "Burun", "Dudak", "Küpe"]);
+    const CIKARILABILIR_KATEGORILER = new Set(["Küpe", "Üst", "Alt", "Çorap", "Ayakkabı"]);
 
     const PASTEL_SAC_TONLARI = [
       { ad: "Orijinal",   daire: "#b68f80", ton: null,      parlaklik: 1 },
@@ -749,11 +775,29 @@
       const bas = aktifSayfa * SAYFA_BOYUTU;
       liste.slice(bas, bas + SAYFA_BOYUTU).forEach((parca, i) => {
         const idx = bas + i;
+        const seciliMi = secili[aktifKategori] === idx;
         const slot = document.createElement("button"); slot.type = "button";
-        slot.className = "esya-slot" + (secili[aktifKategori] === idx ? " secili" : "");
+        slot.className = "esya-slot" + (seciliMi ? " secili" : "");
         if (parca.onizleme) { const img = document.createElement("img"); img.className = "onizleme-img"; img.src = parca.onizleme; slot.appendChild(img); }
         else { const s = document.createElement("span"); s.className = "bos-slot-yazi"; s.textContent = "Yok"; slot.appendChild(s); }
         slot.addEventListener("click", () => { secili[aktifKategori] = idx; dolabiCiz(); karakteriCiz(); });
+
+        if (seciliMi && parca.img && CIKARILABILIR_KATEGORILER.has(aktifKategori)) {
+          const cikarBtn = document.createElement("button");
+          cikarBtn.type = "button";
+          cikarBtn.className = "esya-cikar-btn";
+          cikarBtn.title = "Çıkar";
+          cikarBtn.setAttribute("aria-label", aktifKategori + " parçasını çıkar");
+          cikarBtn.textContent = "×";
+          cikarBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            secili[aktifKategori] = -1;
+            dolabiCiz();
+            karakteriCiz();
+          });
+          slot.appendChild(cikarBtn);
+        }
+
         izgara.appendChild(slot);
       });
       document.getElementById("sayfaGosterge").textContent = (aktifSayfa + 1) + " / " + toplamSayfa;
@@ -789,7 +833,9 @@
       birlesikCtx.clearRect(0, 0, birlesikCanvas.width, birlesikCanvas.height);
       yumusakAyarla(birlesikCtx);
       for (const katAd of CIZIM_SIRASI) {
-        const parca = (yuklenenler[katAd] || [])[secili[katAd] ?? 0];
+        const secIdx = secili[katAd];
+        if (secIdx === undefined || secIdx < 0) continue;
+        const parca = (yuklenenler[katAd] || [])[secIdx];
         if (!parca || !parca.img) continue;
         if (katAd === "Saç") pastelSacCiz(birlesikCtx, parca.img, PASTEL_SAC_TONLARI[aktifSacRenkIdx]);
         else birlesikCtx.drawImage(parca.img, 0, 0, birlesikCanvas.width, birlesikCanvas.height);
