@@ -8,7 +8,6 @@
     :root {
       --outline: #5a3c3a;
       --bg-cream: #fff5f8;
-      --bg-pink: #f8dce7;
       --dot-color: rgba(217, 134, 167, 0.28);
       --panel-bg: #fffdf9;
       --header-pink: #f39ab8;
@@ -43,7 +42,6 @@
       background-size: 24px 24px, 100% 100%;
     }
 
-    /* Uçuşan beyaz parıltılar */
     .parilti-alani {
       position: fixed;
       inset: 0;
@@ -71,10 +69,10 @@
     .oyun-alani {
       position: relative;
       z-index: 1;
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(320px, 470px) 1fr;
+      grid-template-columns: minmax(330px, 490px) 1fr;
       gap: 22px;
       align-items: center;
     }
@@ -86,7 +84,6 @@
       }
     }
 
-    /* SOL TARAF: Sekmeli Katalog Dolabı */
     .dolap-sarmal {
       display: flex;
       align-items: stretch;
@@ -97,10 +94,10 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding: 28px 0;
+      padding: 26px 0;
       margin-right: -3px;
       z-index: 2;
-      max-height: 620px;
+      max-height: 640px;
       overflow-y: auto;
       scrollbar-width: none;
     }
@@ -121,12 +118,11 @@
       align-items: center;
       justify-content: center;
       transition: transform 0.14s ease, width 0.14s ease;
-      position: relative;
     }
 
     .sekme-btn img {
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       object-fit: contain;
       pointer-events: none;
     }
@@ -135,7 +131,6 @@
       font-size: 11px;
       font-weight: 800;
       color: var(--outline);
-      text-align: center;
       line-height: 1.05;
     }
 
@@ -175,10 +170,10 @@
     }
 
     .esya-izgara {
-      padding: 16px;
+      padding: 14px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 11px;
       min-height: 360px;
       align-content: start;
     }
@@ -188,12 +183,12 @@
       background: var(--slot-bg);
       border: 2.5px solid var(--outline);
       border-radius: 16px;
-      padding: 6px;
+      padding: 4px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
+      overflow: hidden;
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
@@ -211,7 +206,7 @@
       box-shadow: 0 0 0 3px var(--header-pink), 0 4px 0 var(--outline);
     }
 
-    .esya-slot img {
+    .esya-slot img.onizleme-img {
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -222,7 +217,7 @@
       font-size: 13px;
       font-weight: 800;
       color: var(--outline);
-      opacity: 0.7;
+      opacity: 0.75;
     }
 
     .dolap-alt {
@@ -267,7 +262,6 @@
       color: var(--outline);
     }
 
-    /* SAĞ TARAF: Karakter Sahnesi ve Renk Paletleri */
     .sahne-bolumu {
       display: flex;
       flex-direction: column;
@@ -325,11 +319,6 @@
       justify-content: center;
     }
 
-    .yuvarlak-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 2px 0 var(--outline);
-    }
-
     .karakter-sahne {
       position: relative;
       width: 100%;
@@ -337,7 +326,7 @@
       aspect-ratio: 4 / 5;
       border-radius: 28px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.78) 0%, rgba(252, 228, 239, 0.42) 62%, transparent 100%);
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.82) 0%, rgba(252, 228, 239, 0.45) 62%, transparent 100%);
     }
 
     .sahne-parilti {
@@ -402,29 +391,27 @@
       justify-content: center;
     }
 
-    .kaydet-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--outline);
-    }
-
-    /* Pastel Saç Rengi ve Ten Seçici Daireler */
+    /* Yalnızca Saç sekmesinde görünür */
     .palet-kutu {
-      background: rgba(255, 253, 249, 0.85);
+      display: none;
+      background: rgba(255, 253, 249, 0.9);
       border: 2.5px solid var(--outline);
       border-radius: 20px;
       padding: 10px 14px;
-      display: flex;
       flex-direction: column;
       gap: 8px;
       align-items: center;
       box-shadow: 0 4px 0 rgba(90, 60, 58, 0.15);
     }
 
+    .palet-kutu.acik {
+      display: flex;
+    }
+
     .palet-baslik {
       font-size: 12px;
       font-weight: 800;
       color: var(--outline);
-      letter-spacing: 0.3px;
     }
 
     .renk-daireleri {
@@ -432,7 +419,7 @@
       flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
-      max-width: 310px;
+      max-width: 320px;
     }
 
     .renk-top {
@@ -479,7 +466,6 @@
   <div class="parilti-alani" id="pariltiAlani" aria-hidden="true"></div>
 
   <div class="oyun-alani">
-    <!-- SOL: Sekmeli Katalog Dolabı -->
     <div class="dolap-sarmal">
       <div class="sekmeler" id="sekmeListesi"></div>
 
@@ -494,7 +480,6 @@
       </div>
     </div>
 
-    <!-- SAĞ: Karakter Sahnesi + Pastel Saç Renkleri -->
     <div class="sahne-bolumu">
       <div class="ust-araclar">
         <div class="hap-anahtar">
@@ -514,8 +499,7 @@
         <button type="button" class="kaydet-btn" id="indirBtn" title="PNG Olarak İndir">💾</button>
       </div>
 
-      <!-- Pastel Saç Rengi Paleti -->
-      <div class="palet-kutu">
+      <div class="palet-kutu acik" id="sacPaletKutu">
         <div class="palet-baslik">Saç Rengi (Pastel Tonlar)</div>
         <div class="renk-daireleri" id="sacRenkPaleti"></div>
       </div>
@@ -525,13 +509,11 @@
   </div>
 
   <script>
-    // Çizim sırası (arkadan öne katman sırası)
     const CIZIM_SIRASI = [
       "Ten", "Dudak", "Göz", "Kaş", "Kirpik", "Burun",
       "Küpe", "Çorap", "Alt", "Üst", "Ayakkabı", "Saç"
     ];
 
-    // Dolap sekmeleri ve pastel sekme renkleri
     const KATEGORILER = [
       { ad: "Saç",      sekmeRenk: "#fbd2b8", zorunlu: false, adaylar: ["Sac1.png", "Sac2.png", "Sac3.png", "Saç1.png", "Saç2.png", "Saç3.png", "sac1.png", "sac2.png"] },
       { ad: "Üst",      sekmeRenk: "#f8cde3", zorunlu: false, adaylar: ["Ust1.png", "Ust2.png", "Ust3.png", "Üst1.png", "Üst2.png", "Üst3.png", "ust1.png", "ust2.png"] },
@@ -547,25 +529,24 @@
       { ad: "Ten",      sekmeRenk: "#f4d5c3", zorunlu: true,  adaylar: ["Ten1.png", "Ten2.png", "Ten3.png", "ten1.png", "ten2.png", "ten3.png"] }
     ];
 
-    // Pastel saç tonları (Orijinal çizim + pastel renk filtre/tonlama seçenekleri)
+    // Açık pastel saç tonları (saç üzerinde koyulaşmaması için aydınlık değerleri yüksek)
     const PASTEL_SAC_TONLARI = [
-      { ad: "Orijinal",      renk: "#a98274", ton: null },
-      { ad: "Toz Pembe",     renk: "#f6b8d0", ton: "#f7a8c6" },
-      { ad: "Sakura",        renk: "#ffd1e3", ton: "#ffc2da" },
-      { ad: "Lavanta",       renk: "#d4bef7", ton: "#c8adf5" },
-      { ad: "Buz Mavisi",    renk: "#bce4fa", ton: "#a8dbf8" },
-      { ad: "Nane Yeşili",   renk: "#bfead8", ton: "#a8e3ca" },
-      { ad: "Krem Sarısı",   renk: "#faebb4", ton: "#f7e29c" },
-      { ad: "Şeftali",       renk: "#f9cbb2", ton: "#f6bc9d" },
-      { ad: "Karamel Süt",   renk: "#dfbe9f", ton: "#d4ad89" },
-      { ad: "İnci Beyazı",   renk: "#f3eff5", ton: "#ebe5f0" }
+      { ad: "Orijinal",    daire: "#b68f80", ton: null,        parlaklik: 1 },
+      { ad: "Toz Pembe",   daire: "#ffc4dc", ton: "#ffbed9",   parlaklik: 1.38 },
+      { ad: "Sakura",      daire: "#ffe0ed", ton: "#ffd9e9",   parlaklik: 1.46 },
+      { ad: "Lavanta",     daire: "#e4d2ff", ton: "#dec9ff",   parlaklik: 1.42 },
+      { ad: "Buz Mavisi",  daire: "#cbeeff", ton: "#c2eaff",   parlaklik: 1.44 },
+      { ad: "Nane",        daire: "#ccf6e6", ton: "#c4f3e1",   parlaklik: 1.42 },
+      { ad: "Krem Sarı",   daire: "#fff2c2", ton: "#ffeeB3",   parlaklik: 1.46 },
+      { ad: "Şeftali",     daire: "#ffd9c4", ton: "#ffd1b8",   parlaklik: 1.42 },
+      { ad: "Sütlü Bal",   daire: "#edd1b5", ton: "#e8c8a7",   parlaklik: 1.34 },
+      { ad: "İnci",        daire: "#f7f3fa", ton: "#f3eef8",   parlaklik: 1.52 }
     ];
 
-    const SAYFA_BOYUTU = 12; // 3x4 = 12 kutucuk
+    const SAYFA_BOYUTU = 12;
     const canvas = document.getElementById("sahne");
     const ctx = canvas.getContext("2d");
 
-    // Saç tonlama için yardımcı gizli tuval
     const sacCanvas = document.createElement("canvas");
     sacCanvas.width = 800;
     sacCanvas.height = 1000;
@@ -592,6 +573,59 @@
       }
     }
 
+    // Şeffaf PNG'nin dolu kısmını kırpıp kutucukta büyük/net görünen küçük resim üretir
+    function onizlemeVerisiOlustur(img) {
+      const w = img.naturalWidth || 800;
+      const h = img.naturalHeight || 1000;
+      const tmp = document.createElement("canvas");
+      tmp.width = w;
+      tmp.height = h;
+      const tctx = tmp.getContext("2d");
+      tctx.drawImage(img, 0, 0);
+
+      const data = tctx.getImageData(0, 0, w, h).data;
+      let minX = w, minY = h, maxX = -1, maxY = -1;
+
+      for (let y = 0; y < h; y += 2) {
+        for (let x = 0; x < w; x += 2) {
+          const a = data[(y * w + x) * 4 + 3];
+          if (a > 24) {
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      const out = document.createElement("canvas");
+      out.width = 180;
+      out.height = 180;
+      const octx = out.getContext("2d");
+
+      if (maxX <= minX || maxY <= minY) {
+        octx.drawImage(img, 0, 0, 180, 180);
+        return out.toDataURL("image/png");
+      }
+
+      const pad = 12;
+      minX = Math.max(0, minX - pad);
+      minY = Math.max(0, minY - pad);
+      maxX = Math.min(w, maxX + pad);
+      maxY = Math.min(h, maxY + pad);
+
+      const bw = maxX - minX;
+      const bh = maxY - minY;
+      const oran = Math.min(162 / bw, 162 / bh);
+      const dw = bw * oran;
+      const dh = bh * oran;
+      const dx = (180 - dw) / 2;
+      const dy = (180 - dh) / 2;
+
+      octx.drawImage(img, minX, minY, bw, bh, dx, dy, dw, dh);
+      return out.toDataURL("image/png");
+    }
+
     function tekResimYukle(src) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -614,14 +648,14 @@
             const anahtar = `${img.naturalWidth}x${img.naturalHeight}:${dosya.toLowerCase()}`;
             if (!gorulen.has(anahtar)) {
               gorulen.add(anahtar);
-              liste.push({ img });
+              liste.push({ img, onizleme: onizlemeVerisiOlustur(img) });
               toplam++;
             }
           }
         }
 
         if (!k.zorunlu) {
-          liste.unshift({ img: null });
+          liste.unshift({ img: null, onizleme: null });
         }
 
         yuklenenler[k.ad] = liste;
@@ -630,11 +664,17 @@
 
       sekmeMenusuOlustur();
       sacPaletiOlustur();
+      paletGorunurluguGuncelle();
       dolabiCiz();
       karakteriCiz();
 
       document.getElementById("durum").textContent =
         toplam === 0 ? "Parça bulunamadı." : `${toplam} çizim yüklendi`;
+    }
+
+    function paletGorunurluguGuncelle() {
+      const paletKutu = document.getElementById("sacPaletKutu");
+      paletKutu.classList.toggle("acik", aktifKategori === "Saç");
     }
 
     function sekmeMenusuOlustur() {
@@ -649,11 +689,11 @@
         btn.title = k.ad;
 
         const liste = yuklenenler[k.ad] || [];
-        const ornek = liste.find((x) => x.img);
+        const ornek = liste.find((x) => x.onizleme);
 
-        if (ornek && ornek.img) {
+        if (ornek && ornek.onizleme) {
           const ikon = document.createElement("img");
-          ikon.src = ornek.img.src;
+          ikon.src = ornek.onizleme;
           ikon.alt = k.ad;
           btn.appendChild(ikon);
         } else {
@@ -665,6 +705,7 @@
         btn.addEventListener("click", () => {
           aktifKategori = k.ad;
           aktifSayfa = 0;
+          paletGorunurluguGuncelle();
           sekmeMenusuOlustur();
           dolabiCiz();
         });
@@ -691,9 +732,10 @@
         slot.type = "button";
         slot.className = "esya-slot" + (secili[aktifKategori] === gercekIdx ? " secili" : "");
 
-        if (parca.img) {
+        if (parca.onizleme) {
           const img = document.createElement("img");
-          img.src = parca.img.src;
+          img.className = "onizleme-img";
+          img.src = parca.onizleme;
           img.alt = aktifKategori;
           slot.appendChild(img);
         } else {
@@ -723,7 +765,7 @@
         const top = document.createElement("button");
         top.type = "button";
         top.className = "renk-top" + (idx === aktifSacRenkIdx ? " aktif" : "");
-        top.style.backgroundColor = renkObj.renk;
+        top.style.backgroundColor = renkObj.daire;
         top.title = renkObj.ad;
         top.setAttribute("aria-label", renkObj.ad);
 
@@ -737,26 +779,30 @@
       });
     }
 
-    function pastelSacCiz(img, ton) {
-      if (!ton) {
+    function pastelSacCiz(img, renkObj) {
+      if (!renkObj || !renkObj.ton) {
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         return;
       }
 
       sacCtx.clearRect(0, 0, sacCanvas.width, sacCanvas.height);
       sacCtx.globalCompositeOperation = "source-over";
+      sacCtx.filter = `brightness(${renkObj.parlaklik}) saturate(0.75)`;
       sacCtx.drawImage(img, 0, 0, sacCanvas.width, sacCanvas.height);
+      sacCtx.filter = "none";
 
-      // Çizgileri koruyarak yumuşak pastel ton uygula
-      sacCtx.globalCompositeOperation = "color";
-      sacCtx.fillStyle = ton;
+      // Açık pastel tonu karanlıklaştırmadan uygula
+      sacCtx.globalCompositeOperation = "screen";
+      sacCtx.globalAlpha = 0.62;
+      sacCtx.fillStyle = renkObj.ton;
       sacCtx.fillRect(0, 0, sacCanvas.width, sacCanvas.height);
 
-      sacCtx.globalCompositeOperation = "soft-light";
-      sacCtx.fillStyle = ton;
+      sacCtx.globalCompositeOperation = "lighten";
+      sacCtx.globalAlpha = 0.45;
+      sacCtx.fillStyle = renkObj.ton;
       sacCtx.fillRect(0, 0, sacCanvas.width, sacCanvas.height);
 
-      // Şeffaf bölgeleri geri kes
+      sacCtx.globalAlpha = 1;
       sacCtx.globalCompositeOperation = "destination-in";
       sacCtx.drawImage(img, 0, 0, sacCanvas.width, sacCanvas.height);
 
@@ -772,8 +818,7 @@
         if (!parca || !parca.img) continue;
 
         if (katAd === "Saç") {
-          const seciliTon = PASTEL_SAC_TONLARI[aktifSacRenkIdx]?.ton || null;
-          pastelSacCiz(parca.img, seciliTon);
+          pastelSacCiz(parca.img, PASTEL_SAC_TONLARI[aktifSacRenkIdx]);
         } else {
           ctx.drawImage(parca.img, 0, 0, canvas.width, canvas.height);
         }
