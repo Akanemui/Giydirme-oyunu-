@@ -177,7 +177,7 @@
     .ayar-satir { display: flex; align-items: center; justify-content: space-between; background: var(--slot-bg); border: 2px solid var(--outline); border-radius: 14px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
     .modal-kapat { font-family: inherit; padding: 10px; border-radius: 14px; border: 2.5px solid var(--outline); background: var(--yellow-btn); color: var(--outline); font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
 
-    /* İSİM EKRANI - ÇİÇEKLİ KUTU GÖRSELİ ÜZERİNDE */
+    /* İSİM EKRANI - Adınıgir.png + FALLBACK */
     #isimEkrani {
       min-height: calc(100vh - 32px);
       display: none;
@@ -189,26 +189,36 @@
       position: relative;
       width: min(92vw, 440px);
       aspect-ratio: 1 / 1;
-      background-color: transparent;
-      background-image: url("Kutu.png");
-      background-size: 100% 100%;
-      background-position: center;
-      background-repeat: no-repeat;
-      border: none;
+      background: rgba(255, 243, 248, 0.92);
+      border: 3.5px solid var(--outline);
       border-radius: 34px;
-      box-shadow: var(--shadow-soft);
+      box-shadow: 0 0 0 4px var(--mint-trim), 0 7px 0 var(--outline), var(--shadow-soft);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: center;
       text-align: center;
     }
-    .isim-baslik-bant {
+    .isim-kart.gorselli {
+      background: transparent;
+      border: none;
+      box-shadow: var(--shadow-soft);
+    }
+    .isim-kutu-gorsel {
       position: absolute;
-      top: 13%;
-      left: 50%;
-      transform: translateX(-50%);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+    .isim-baslik-bant {
+      position: relative;
+      z-index: 1;
       width: 78%;
+      margin: 0 auto 8px;
       background: transparent;
       border: none;
       padding: 0;
@@ -219,7 +229,9 @@
       pointer-events: none;
     }
     .isim-govde {
-      padding: 22% 17% 14%;
+      position: relative;
+      z-index: 1;
+      padding: 6% 17% 10%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -374,7 +386,14 @@
   </section>
 
   <section class="ekran" id="isimEkrani">
-    <div class="isim-kart">
+    <div class="isim-kart" id="isimKart">
+      <img
+        src="Adınıgir.png?v=4"
+        alt=""
+        class="isim-kutu-gorsel"
+        onload="document.getElementById('isimKart').classList.add('gorselli')"
+        onerror="this.remove()"
+      />
       <div class="isim-baslik-bant">Zeze Dressing Game</div>
       <div class="isim-govde">
         <label class="isim-soru" for="girisIsimInput">Adını yaz</label>
