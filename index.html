@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zeze's Dress Up</title>
+  <title>Zeze Dressing Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Pacifico&display=swap" rel="stylesheet" />
@@ -67,21 +67,20 @@
 
     .ekran { position: relative; z-index: 5; }
 
-    /* GİRİŞ EKRANI - ÖZEL ÇİZİM BAŞLIK VE BUTONLAR */
     #girisEkrani {
       min-height: calc(100vh - 32px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 6px; text-align: center; padding: 12px;
+      gap: 8px; text-align: center; padding: 18px 10px;
     }
 
-    .baslik-gorsel-kutu {
+    .baslik-png-kutu {
       width: min(92vw, 540px);
       aspect-ratio: 2.05 / 1;
       overflow: hidden;
       display: flex; align-items: center; justify-content: center;
       filter: drop-shadow(0 8px 18px rgba(90, 60, 58, 0.16));
     }
-    .baslik-gorsel-kutu img {
+    .baslik-png-kutu img {
       width: 162%;
       max-width: none;
       height: auto;
@@ -90,7 +89,7 @@
       user-select: none;
     }
 
-    .start-gorsel-btn {
+    .start-png-btn {
       background: transparent;
       border: none;
       padding: 0;
@@ -102,7 +101,7 @@
       filter: drop-shadow(0 6px 14px rgba(90, 60, 58, 0.18));
       transition: transform 0.12s ease;
     }
-    .start-gorsel-btn img {
+    .start-png-btn img {
       width: 195%;
       max-width: none;
       height: auto;
@@ -110,15 +109,15 @@
       pointer-events: none;
       user-select: none;
     }
-    .start-gorsel-btn:hover { transform: translateY(-3px) scale(1.02); }
-    .start-gorsel-btn:active { transform: translateY(3px) scale(0.98); }
+    .start-png-btn:hover { transform: translateY(-2px); }
+    .start-png-btn:active { transform: translateY(4px); }
 
     .alt-kutucuklar {
       display: flex; align-items: center; justify-content: center;
-      gap: 16px; margin-top: 8px;
+      gap: 16px; margin-top: 6px;
     }
 
-    .ayarlar-gorsel-btn {
+    .ayarlar-png-btn {
       background: transparent;
       border: none;
       padding: 0;
@@ -129,9 +128,9 @@
       display: flex; align-items: center; justify-content: center;
       cursor: pointer;
       filter: drop-shadow(0 5px 12px rgba(90, 60, 58, 0.18));
-      transition: transform 0.14s ease;
+      transition: transform 0.12s ease;
     }
-    .ayarlar-gorsel-btn img {
+    .ayarlar-png-btn img {
       width: 210%;
       max-width: none;
       height: auto;
@@ -139,19 +138,19 @@
       pointer-events: none;
       user-select: none;
     }
-    .ayarlar-gorsel-btn:hover { transform: translateY(-2px) rotate(12deg); }
-    .ayarlar-gorsel-btn:active { transform: translateY(3px) scale(0.96); }
+    .ayarlar-png-btn:hover { transform: translateY(-2px); }
+    .ayarlar-png-btn:active { transform: translateY(3px); }
 
     .mini-kutu-btn {
       font-family: inherit; background: linear-gradient(180deg, #fff9fc 0%, #fde4ef 100%);
-      border: 3px solid var(--outline); border-radius: 18px; padding: 12px 18px; color: var(--outline); cursor: pointer;
+      border: 3px solid var(--outline); border-radius: 18px; padding: 12px 16px; color: var(--outline); cursor: pointer;
       box-shadow: 0 0 0 3px var(--mint-trim), 0 5px 0 var(--outline);
-      display: flex; flex-direction: column; align-items: center; gap: 3px; transition: transform 0.12s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform 0.12s ease;
     }
     .mini-kutu-btn:hover { transform: translateY(-2px); }
     .mini-kutu-btn:active { transform: translateY(3px); box-shadow: 0 0 0 3px var(--mint-trim), 0 2px 0 var(--outline); }
-    .mini-ikon { font-size: 19px; line-height: 1; }
-    .mini-yazi { font-size: 14px; font-weight: 700; }
+    .mini-ikon { font-size: 20px; line-height: 1; }
+    .mini-yazi { font-size: 15px; font-weight: 700; }
 
     #yukleniyorEkrani {
       min-height: calc(100vh - 32px); display: none; align-items: center; justify-content: center;
@@ -245,16 +244,16 @@
   <div class="patlama-alani" id="patlamaAlani" aria-hidden="true"></div>
 
   <section class="ekran" id="girisEkrani">
-    <div class="baslik-gorsel-kutu">
+    <div class="baslik-png-kutu">
       <img src="Oyunadı.png" alt="Zeze's Dress Up" />
     </div>
 
-    <button type="button" class="start-gorsel-btn" id="startBtn" aria-label="Start" onclick="baslatTiklandi(event)">
+    <button type="button" class="start-png-btn" id="startBtn" onclick="baslatTiklandi(event)">
       <img src="Start.png" alt="Start" />
     </button>
 
     <div class="alt-kutucuklar">
-      <button type="button" class="ayarlar-gorsel-btn" aria-label="Ayarlar" title="Ayarlar" onclick="ayarlarAc()">
+      <button type="button" class="ayarlar-png-btn" onclick="ayarlarAc()">
         <img src="Ayarlar.png" alt="Ayarlar" />
       </button>
       <button type="button" class="mini-kutu-btn" onclick="oyunuSifirla()">
@@ -266,7 +265,7 @@
 
   <section class="ekran" id="isimEkrani">
     <div class="isim-kart">
-      <div class="isim-baslik-bant">Zeze's Dress Up</div>
+      <div class="isim-baslik-bant">Zeze Dressing Game</div>
       <div class="isim-govde">
         <label class="isim-soru" for="girisIsimInput">Adını yaz</label>
         <input type="text" class="isim-giris" id="girisIsimInput" placeholder="Adını yaz..." maxlength="20" onkeydown="if(event.key==='Enter') isimOnayla()" />
