@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giydirme Oyunu</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #fff5f8;
+      color: #3a2330;
+      margin: 0;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .sahne-kutusu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    canvas {
+      background: #ffffff;
+      border: 2px solid #f2bdd3;
+      border-radius: 18px;
+      width: min(92vw, 380px);
+      height: auto;
+      box-shadow: 0 8px 24px rgba(214, 120, 160, 0.14);
+    }
+    .panel {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: min(92vw, 340px);
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: 1px solid #f4d2e0;
+    }
+    button {
+      background: #ffe3ee;
+      color: #4a2335;
+      border: 1px solid #e4a3c0;
+      border-radius: 9px;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .durum {
+      font-size: 12px;
+      color: #7a5265;
+      text-align: center;
+      max-width: 380px;
+    }
+  </style>
+</head>
+<body>
+  <div class="sahne-kutusu">
+    <canvas id="sahne" width="800" height="1000"></canvas>
+    <div class="durum" id="durum">Parçalar otomatik yükleniyor...</div>
+  </div>
+
+  <div class="panel" id="panel"></div>
+
+  <script>
+    // Klasöründeki dosya adları 1.png, 2.png... değilse buradaki listeleri kendi adlarınla güncelle
+    const kategoriler = [
+      { ad: "Ten",      klasor: "Ten",      dosyalar: ["ten1.png", "ten2.png", "ten3.png"], zorunlu: true },
+      { ad: "Dudak",    klasor: "Dudak",    dosyalar: ["dudak1.png", "dudak2.png", "dudak3.png"] },
+      { ad: "Göz",      klasor: "Göz",      dosyalar: ["göz1.png", "göz2.png", "göz3.png"] },
+      { ad: "Kaş",      klasor: "Kaş",      dosyalar: ["kaş1.png", "kaş2.png", "kaş3.png"] },
+      { ad: "Kirpik",   klasor: "Kirpik",   dosyalar: ["kirpik1.png", "kirpik2.png", "kirpik3.png"] },
+      { ad: "Burun",    klasor: "Burun",    dosyalar: ["burun1.png", "burun2.png"] },
+      { ad: "Küpe",     klasor: "Küpe",     dosyalar: ["küpe1.png"] },
+      { ad: "Çorap",    klasor: "Çorap",    dosyalar: ["çorap1.png", "çorap2.png", "çorap3.png"] },
+      { ad: "Alt",      klasor: "Alt",      dosyalar: ["etek1.png", "etek2.png", "etek3.png"] },
+      { ad: "Üst",      klasor: "Üst",      dosyalar: ["üst1.png", "üst2.png", "üst3.png"] },
+      { ad: "Ayakkabı", klasor: "Ayakkabı", dosyalar: ["ayakkabı1.png", "ayakkabı2.png"] },
+      { ad: "Saç",      klasor: "Saç",      dosyalar: ["saç1.png", "saç2.png", "saç3.png"] }
+    ];
+
+    const yuklenenler = {};
+    const secili = {};
+    const canvas = document.getElementById("sahne");
+    const ctx = canvas.getContext("2d");
+    const panel = document.getElementById("panel");
+    const durum = document.getElementById("durum");
+
+    function resimYukle(src) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function tumunuYukle() {
+      let bulunan = 0;
+
+      for (const k of kategoriler) {
+        const liste = [];
+        for (const dosya of k.dosyalar) {
+          const img = await resimYukle(`${k.klasor}/${dosya}`);
+          if (img) {
+            liste.push(img);
+            bulunan++;
+          }
+        }
+        if (!k.zorunlu) liste.unshift(null); // boş (çıkar) seçeneği
+        yuklenenler[k.klasor] = liste;
+        secili[k.klasor] = liste.length > 1 ? 1 : 0;
+      }
+
+      if (bulunan === 0) {
+        durum.textContent = "Yerel dosya (content://) tarayıcıyı engelliyor olabilir. Klasörü Netlify Drop'a yükleyince otomatik açılır.";
+      } else {
+        durum.textContent = `${bulunan} parça otomatik yüklendi.`;
+      }
+
+      ciz();
+    }
+
+    function ciz() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const k of kategoriler) {
+        const liste = yuklenenler[k.klasor] || [];
+        const img = liste[secili[k.klasor]];
+        if (img) {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        }
+      }
+    }
+
+    function degis(klasor, yon) {
+      const liste = yuklenenler[klasor] || [];
+      if (liste.length <= 1) return;
+      secili[klasor] = (secili[klasor] + yon + liste.length) % liste.length;
+      ciz();
+    }
+
+    for (const k of kategoriler) {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = `
+        <strong>${k.ad}</strong>
+        <div>
+          <button onclick="degis('${k.klasor}', -1)">◀</button>
+          <button onclick="degis('${k.klasor}', 1)">▶</button>
+        </div>
+      `;
+      panel.appendChild(row);
+    }
+
+    tumunuYukle();
+  </script>
+</body>
+</html>
