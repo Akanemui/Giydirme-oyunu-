@@ -5,164 +5,270 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Giydirme Oyunu</title>
   <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #fff5f8;
-      color: #3a2330;
-      margin: 0;
-      padding: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: center;
-      align-items: flex-start;
+    :root {
+      --bg: #fdf6f9;
+      --card: #ffffff;
+      --border: #f0d7e3;
+      --text: #3a2732;
+      --accent: #e58ab3;
+      --accent-soft: #fce8f1;
     }
-    .sahne-kutusu {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+    }
+    .app {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .app { grid-template-columns: 1fr; }
+    }
+    .sahne-kutu {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: center;
     }
     canvas {
-      background: #ffffff;
-      border: 2px solid #f2bdd3;
-      border-radius: 18px;
-      width: min(92vw, 380px);
+      width: 100%;
       height: auto;
-      box-shadow: 0 8px 24px rgba(214, 120, 160, 0.14);
-    }
-    .panel {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      width: min(92vw, 340px);
-    }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #ffffff;
-      padding: 7px 12px;
+      aspect-ratio: 4 / 5;
       border-radius: 12px;
-      border: 1px solid #f4d2e0;
-    }
-    button {
-      background: #ffe3ee;
-      color: #4a2335;
-      border: 1px solid #e4a3c0;
-      border-radius: 9px;
-      padding: 6px 12px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
+      background: #fff;
+      display: block;
     }
     .durum {
-      font-size: 12px;
-      color: #7a5265;
-      text-align: center;
-      max-width: 380px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: #6d4f60;
     }
+    .aksiyonlar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active { transform: scale(0.97); }
+    .panel {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .satir {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .etiket { font-weight: 600; }
+    .sayac { font-size: 12px; color: #7b5d6e; margin-left: 6px; }
   </style>
 </head>
 <body>
-  <div class="sahne-kutusu">
-    <canvas id="sahne" width="800" height="1000"></canvas>
-    <div class="durum" id="durum">Parçalar otomatik yükleniyor...</div>
+  <div class="app">
+    <div class="sahne-kutu">
+      <canvas id="sahne" width="800" height="1000"></canvas>
+      <div class="durum" id="durum">Parçalar yükleniyor...</div>
+      <div class="aksiyonlar">
+        <button type="button" id="rastgeleBtn">Rastgele</button>
+        <button type="button" id="sifirlaBtn">Sıfırla</button>
+        <button type="button" id="indirBtn">PNG İndir</button>
+      </div>
+    </div>
+    <div class="panel" id="panel"></div>
   </div>
 
-  <div class="panel" id="panel"></div>
-
   <script>
-    // Klasöründeki dosya adları 1.png, 2.png... değilse buradaki listeleri kendi adlarınla güncelle
-    const kategoriler = [
-      { ad: "Ten",      klasor: "Ten",      dosyalar: ["Ten1.png", "Ten2.png", "Ten3.png"], zorunlu: true },
-      { ad: "Dudak",    klasor: "Dudak",    dosyalar: ["Dudak1.png", "Dudak2.png", "Dudak3.png"] },
-      { ad: "Göz",      klasor: "Göz",      dosyalar: ["Göz1.png", "Göz2.png", "Göz3.png"] },
-      { ad: "Kaş",      klasor: "Kaş",      dosyalar: ["Kaş1.png", "Kaş2.png", "Kaş3.png"] },
-      { ad: "Kirpik",   klasor: "Kirpik",   dosyalar: ["Kirpik1.png", "Kirpik2.png", "Kirpik3.png"] },
-      { ad: "Burun",    klasor: "Burun",    dosyalar: ["Burun1.png", "Burun2.png"] },
-      { ad: "Küpe",     klasor: "Küpe",     dosyalar: ["Küpe1.png"] },
-      { ad: "Çorap",    klasor: "Çorap",    dosyalar: ["Çorap1.png", "Çorap2.png", "Çorap3.png"] },
-      { ad: "Alt",      klasor: "Alt",      dosyalar: ["Etek1.png", "Etek2.png", "Etek3.png"] },
-      { ad: "Üst",      klasor: "Üst",      dosyalar: ["Üst1.png", "Üst2.png", "Üst3.png"] },
-      { ad: "Ayakkabı", klasor: "Ayakkabı", dosyalar: ["Ayakkabı1.png", "Ayakkabı2.png"] },
-      { ad: "Saç",      klasor: "Saç",      dosyalar: ["Saç1.png", "Saç2.png", "Saç3.png"] }
+    // Kök dizinde (index.html ile aynı yerde) duran PNG'ler için esnek aday listesi.
+    // İstersen kendi yeni dosyalarını ilgili dizinin başına ekleyebilirsin.
+    const KATEGORILER = [
+      { ad: "Ten",      zorunlu: true,  adaylar: ["Ten1.png", "Ten2.png", "Ten3.png", "ten1.png", "ten2.png", "ten3.png"] },
+      { ad: "Dudak",    zorunlu: false, adaylar: ["Dudak1.png", "Dudak2.png", "Dudak3.png", "dudak1.png", "dudak2.png", "dudak3.png"] },
+      { ad: "Göz",      zorunlu: false, adaylar: ["Goz1.png", "Goz2.png", "Goz3.png", "Göz1.png", "Göz2.png", "Göz3.png", "goz1.png", "goz2.png"] },
+      { ad: "Kaş",      zorunlu: false, adaylar: ["Kas1.png", "Kas2.png", "Kas3.png", "Kaş1.png", "Kaş2.png", "Kaş3.png", "kas1.png", "kas2.png"] },
+      { ad: "Kirpik",   zorunlu: false, adaylar: ["Kirpik1.png", "Kirpik2.png", "Kirpik3.png", "kirpik1.png", "kirpik2.png", "kirpik3.png"] },
+      { ad: "Burun",    zorunlu: false, adaylar: ["Burun1.png", "Burun2.png", "Burun3.png", "burun1.png", "burun2.png"] },
+      { ad: "Küpe",     zorunlu: false, adaylar: ["Kupe1.png", "Kupe2.png", "Küpe1.png", "Küpe2.png", "kupe1.png"] },
+      { ad: "Çorap",    zorunlu: false, adaylar: ["Corap1.png", "Corap2.png", "Corap3.png", "Çorap1.png", "Çorap2.png", "Çorap3.png", "corap1.png"] },
+      { ad: "Alt",      zorunlu: false, adaylar: ["Alt1.png", "Alt2.png", "Alt3.png", "Etek1.png", "Etek2.png", "Etek3.png", "etek1.png", "etek2.png", "etek3.png"] },
+      { ad: "Üst",      zorunlu: false, adaylar: ["Ust1.png", "Ust2.png", "Ust3.png", "Üst1.png", "Üst2.png", "Üst3.png", "ust1.png", "ust2.png"] },
+      { ad: "Ayakkabı", zorunlu: false, adaylar: ["Ayakkabi1.png", "Ayakkabi2.png", "Ayakkabi12.png", "Ayakkabı1.png", "Ayakkabı2.png", "ayakkabi1.png", "ayakkabi2.png"] },
+      { ad: "Saç",      zorunlu: false, adaylar: ["Sac1.png", "Sac2.png", "Sac3.png", "Saç1.png", "Saç2.png", "Saç3.png", "sac1.png", "sac2.png"] }
     ];
 
-    const yuklenenler = {};
-    const secili = {};
     const canvas = document.getElementById("sahne");
     const ctx = canvas.getContext("2d");
     const panel = document.getElementById("panel");
     const durum = document.getElementById("durum");
 
-    function resimYukle(src) {
-      return new Promise(resolve => {
+    const cacheBuster = `?v=${Date.now()}`;
+    const yuklenenler = {};
+    const secili = {};
+    const sayacElemanlari = {};
+
+    function tekResimYukle(src) {
+      return new Promise((resolve) => {
         const img = new Image();
+        img.crossOrigin = "anonymous";
         img.onload = () => resolve(img);
         img.onerror = () => resolve(null);
-        img.src = src;
+        img.src = src + cacheBuster;
       });
     }
 
     async function tumunuYukle() {
-      let bulunan = 0;
+      let toplamBulunan = 0;
 
-      for (const k of kategoriler) {
+      for (const k of KATEGORILER) {
         const liste = [];
-        for (const dosya of k.dosyalar) {
-          const img = await resimYukle(`${k.klasor}/${dosya}`);
-          if (img) {
-            liste.push(img);
-            bulunan++;
+        const gorulenSrc = new Set();
+
+        for (const dosya of k.adaylar) {
+          const img = await tekResimYukle(dosya);
+          if (img && !gorulenSrc.has(img.naturalWidth + "x" + img.naturalHeight + ":" + dosya)) {
+            gorulenSrc.add(img.naturalWidth + "x" + img.naturalHeight + ":" + dosya);
+            liste.push({ ad: dosya, img });
+            toplamBulunan++;
           }
         }
-        if (!k.zorunlu) liste.unshift(null); // boş (çıkar) seçeneği
-        yuklenenler[k.klasor] = liste;
-        secili[k.klasor] = liste.length > 1 ? 1 : 0;
+
+        if (!k.zorunlu) {
+          liste.unshift({ ad: "Boş", img: null });
+        }
+
+        yuklenenler[k.ad] = liste;
+        if (k.zorunlu) {
+          secili[k.ad] = liste.length > 0 ? 0 : -1;
+        } else {
+          secili[k.ad] = liste.length > 1 ? 1 : 0;
+        }
       }
 
-      if (bulunan === 0) {
-        durum.textContent = "Yerel dosya (content://) tarayıcıyı engelliyor olabilir. Klasörü Netlify Drop'a yükleyince otomatik açılır.";
+      panelOlustur();
+      ciz();
+
+      if (toplamBulunan === 0) {
+        durum.textContent = "Hiç PNG bulunamadı. Dosyaların index.html ile aynı dizinde olduğundan emin ol.";
       } else {
-        durum.textContent = `${bulunan} parça otomatik yüklendi.`;
+        durum.textContent = `${toplamBulunan} parça yüklendi.`;
       }
+    }
 
+    function panelOlustur() {
+      panel.innerHTML = "";
+      for (const k of KATEGORILER) {
+        const satir = document.createElement("div");
+        satir.className = "satir";
+
+        const etiket = document.createElement("div");
+        etiket.className = "etiket";
+        const sayac = document.createElement("span");
+        sayac.className = "sayac";
+        sayacElemanlari[k.ad] = sayac;
+        etiket.append(k.ad, sayac);
+
+        const solBtn = document.createElement("button");
+        solBtn.type = "button";
+        solBtn.textContent = "◀";
+        solBtn.addEventListener("click", () => degistir(k.ad, -1));
+
+        const sagBtn = document.createElement("button");
+        sagBtn.type = "button";
+        sagBtn.textContent = "▶";
+        sagBtn.addEventListener("click", () => degistir(k.ad, 1));
+
+        satir.append(etiket, solBtn, sagBtn);
+        panel.appendChild(satir);
+      }
+      sayaclariGuncelle();
+    }
+
+    function sayaclariGuncelle() {
+      for (const k of KATEGORILER) {
+        const liste = yuklenenler[k.ad] || [];
+        const idx = secili[k.ad] ?? 0;
+        const aktifAd = liste[idx]?.ad || "Yok";
+        sayacElemanlari[k.ad].textContent = `(${aktifAd})`;
+      }
+    }
+
+    function degistir(ad, yon) {
+      const liste = yuklenenler[ad] || [];
+      if (liste.length === 0) return;
+      secili[ad] = (secili[ad] + yon + liste.length) % liste.length;
+      sayaclariGuncelle();
       ciz();
     }
 
     function ciz() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const k of kategoriler) {
-        const liste = yuklenenler[k.klasor] || [];
-        const img = liste[secili[k.klasor]];
-        if (img) {
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      for (const k of KATEGORILER) {
+        const liste = yuklenenler[k.ad] || [];
+        const parca = liste[secili[k.ad] ?? 0];
+        if (parca && parca.img) {
+          ctx.drawImage(parca.img, 0, 0, canvas.width, canvas.height);
         }
       }
     }
 
-    function degis(klasor, yon) {
-      const liste = yuklenenler[klasor] || [];
-      if (liste.length <= 1) return;
-      secili[klasor] = (secili[klasor] + yon + liste.length) % liste.length;
+    document.getElementById("rastgeleBtn").addEventListener("click", () => {
+      for (const k of KATEGORILER) {
+        const liste = yuklenenler[k.ad] || [];
+        if (liste.length > 0) {
+          secili[k.ad] = Math.floor(Math.random() * liste.length);
+        }
+      }
+      sayaclariGuncelle();
       ciz();
-    }
+    });
 
-    for (const k of kategoriler) {
-      const row = document.createElement("div");
-      row.className = "row";
-      row.innerHTML = `
-        <strong>${k.ad}</strong>
-        <div>
-          <button onclick="degis('${k.klasor}', -1)">◀</button>
-          <button onclick="degis('${k.klasor}', 1)">▶</button>
-        </div>
-      `;
-      panel.appendChild(row);
-    }
+    document.getElementById("sifirlaBtn").addEventListener("click", () => {
+      for (const k of KATEGORILER) {
+        const liste = yuklenenler[k.ad] || [];
+        secili[k.ad] = k.zorunlu ? 0 : (liste.length > 1 ? 1 : 0);
+      }
+      sayaclariGuncelle();
+      ciz();
+    });
+
+    document.getElementById("indirBtn").addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = "karakterim.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
 
     tumunuYukle();
   </script>
 </body>
 </html>
+
