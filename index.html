@@ -9,8 +9,7 @@
       --bg-top: #fff2f7;
       --bg-mid: #f7dce6;
       --bg-bot: #ecc8d7;
-      --card: rgba(255, 255, 255, 0.84);
-      --card-solid: #ffffff;
+      --card: rgba(255, 255, 255, 0.86);
       --border: rgba(226, 165, 194, 0.55);
       --text: #3a2431;
       --muted: #7a586b;
@@ -81,15 +80,15 @@
     .app {
       position: relative;
       z-index: 1;
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(290px, 430px) 1fr;
+      grid-template-columns: minmax(290px, 410px) 1fr;
       gap: 18px;
       align-items: start;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .app {
         grid-template-columns: 1fr;
       }
@@ -108,17 +107,74 @@
     .sahne-kutu {
       padding: 14px;
       text-align: center;
+      position: sticky;
+      top: 16px;
+    }
+
+    @media (max-width: 840px) {
+      .sahne-kutu {
+        position: static;
+      }
+    }
+
+    .sahne-cerceve {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(226, 165, 194, 0.55);
+      background:
+        radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 236, 245, 0.82) 48%, rgba(246, 212, 228, 0.92) 100%);
+      box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.7);
+    }
+
+    .peri-tozu {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(3px 3px at 14% 18%, #ffffff, transparent 70%),
+        radial-gradient(2px 2px at 26% 42%, rgba(255,255,255,0.95), transparent 75%),
+        radial-gradient(4px 4px at 78% 22%, rgba(255,250,253,0.95), transparent 70%),
+        radial-gradient(2.5px 2.5px at 86% 64%, #ffffff, transparent 75%),
+        radial-gradient(3px 3px at 20% 78%, rgba(255,244,250,0.95), transparent 75%),
+        radial-gradient(2px 2px at 66% 84%, #ffffff, transparent 75%),
+        radial-gradient(3.5px 3.5px at 50% 12%, rgba(255,255,255,0.9), transparent 70%);
+      animation: periParla 3.4s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    .peri-tozu::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      background-image:
+        radial-gradient(2px 2px at 34% 28%, #ffffff, transparent 75%),
+        radial-gradient(3px 3px at 72% 46%, rgba(255,255,255,0.95), transparent 75%),
+        radial-gradient(2.5px 2.5px at 12% 58%, #ffffff, transparent 75%),
+        radial-gradient(3px 3px at 90% 36%, rgba(255,246,251,0.95), transparent 75%),
+        radial-gradient(2px 2px at 42% 90%, #ffffff, transparent 75%);
+      animation: periSuzul 7s linear infinite;
+    }
+
+    @keyframes periParla {
+      0% { opacity: 0.65; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes periSuzul {
+      0% { transform: translateY(10px); }
+      100% { transform: translateY(-10px); }
     }
 
     canvas {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      height: auto;
-      aspect-ratio: 4 / 5;
-      border-radius: 18px;
-      background: linear-gradient(180deg, #ffffff 0%, #fff9fc 100%);
-      border: 1px solid rgba(226, 165, 194, 0.45);
+      height: 100%;
       display: block;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+      background: transparent;
     }
 
     .durum {
@@ -126,7 +182,6 @@
       font-size: 13px;
       font-weight: 500;
       color: var(--muted);
-      letter-spacing: 0.01em;
     }
 
     .aksiyonlar {
@@ -155,11 +210,6 @@
       transform: translateY(1px) scale(0.97);
     }
 
-    button:focus-visible {
-      outline: 3px solid rgba(217, 118, 164, 0.45);
-      outline-offset: 2px;
-    }
-
     .btn-aksiyon {
       padding: 11px 12px;
       border-radius: 14px;
@@ -180,41 +230,41 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 12px;
     }
 
-    .satir {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      border-radius: 16px;
+    .kategori-kutu {
+      padding: 12px;
+      border-radius: 18px;
       background: rgba(255, 255, 255, 0.78);
       border: 1px solid rgba(226, 165, 194, 0.42);
       box-shadow: 0 2px 8px rgba(133, 66, 99, 0.04);
     }
 
-    .etiket {
+    .kategori-baslik {
       display: flex;
-      align-items: baseline;
-      gap: 7px;
-      flex-wrap: wrap;
-      font-weight: 700;
-      font-size: 14.5px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
     }
 
-    .sayac {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
+    .etiket {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .ok-grubu {
+      display: flex;
+      gap: 6px;
     }
 
     .btn-ok {
-      width: 44px;
-      height: 36px;
-      border-radius: 12px;
-      font-size: 13px;
+      width: 34px;
+      height: 30px;
+      border-radius: 10px;
+      font-size: 12px;
       font-weight: 700;
       background: linear-gradient(180deg, #ffffff 0%, #fff2f8 100%);
       box-shadow: var(--shadow-sm);
@@ -223,8 +273,43 @@
       justify-content: center;
     }
 
-    .btn-ok:hover {
-      background: linear-gradient(180deg, #fff6fa 0%, #fad8e7 100%);
+    .kucuk-resimler {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+      gap: 8px;
+    }
+
+    .kart-secim {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      padding: 4px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fffafd 0%, #fceef5 100%);
+      border: 1.5px solid rgba(226, 165, 194, 0.45);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kart-secim img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    .kart-secim.aktif {
+      border-color: var(--accent-dark);
+      box-shadow: 0 0 0 2px rgba(217, 118, 164, 0.35), 0 6px 14px rgba(190, 90, 137, 0.22);
+      background: linear-gradient(180deg, #ffffff 0%, #ffe3f0 100%);
+    }
+
+    .bos-etiket {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -233,7 +318,10 @@
 
   <div class="app">
     <div class="sahne-kutu">
-      <canvas id="sahne" width="800" height="1000"></canvas>
+      <div class="sahne-cerceve">
+        <div class="peri-tozu" aria-hidden="true"></div>
+        <canvas id="sahne" width="800" height="1000"></canvas>
+      </div>
       <div class="durum" id="durum">Parçalar yükleniyor...</div>
       <div class="aksiyonlar">
         <button type="button" class="btn-aksiyon birincil" id="rastgeleBtn">Rastgele</button>
@@ -268,7 +356,7 @@
     const cacheBuster = `?v=${Date.now()}`;
     const yuklenenler = {};
     const secili = {};
-    const sayacElemanlari = {};
+    const kartElemanlari = {};
 
     function pariltilariOlustur() {
       const alan = document.getElementById("pariltiAlani");
@@ -330,57 +418,96 @@
       ciz();
 
       durum.textContent = toplamBulunan === 0
-        ? "Hiç PNG bulunamadı. Dosyaların index.html ile aynı dizinde olduğundan emin ol."
+        ? "Hiç PNG bulunamadı."
         : `${toplamBulunan} parça yüklendi.`;
     }
 
     function panelOlustur() {
       panel.innerHTML = "";
       for (const k of KATEGORILER) {
-        const satir = document.createElement("div");
-        satir.className = "satir";
+        const liste = yuklenenler[k.ad] || [];
+
+        const kutu = document.createElement("div");
+        kutu.className = "kategori-kutu";
+
+        const baslik = document.createElement("div");
+        baslik.className = "kategori-baslik";
 
         const etiket = document.createElement("div");
         etiket.className = "etiket";
-        const sayac = document.createElement("span");
-        sayac.className = "sayac";
-        sayacElemanlari[k.ad] = sayac;
-        etiket.append(k.ad, sayac);
+        etiket.textContent = k.ad;
+
+        const okGrubu = document.createElement("div");
+        okGrubu.className = "ok-grubu";
 
         const solBtn = document.createElement("button");
         solBtn.type = "button";
         solBtn.className = "btn-ok";
-        solBtn.setAttribute("aria-label", `${k.ad} önceki parça`);
         solBtn.textContent = "◀";
         solBtn.addEventListener("click", () => degistir(k.ad, -1));
 
         const sagBtn = document.createElement("button");
         sagBtn.type = "button";
         sagBtn.className = "btn-ok";
-        sagBtn.setAttribute("aria-label", `${k.ad} sonraki parça`);
         sagBtn.textContent = "▶";
         sagBtn.addEventListener("click", () => degistir(k.ad, 1));
 
-        satir.append(etiket, solBtn, sagBtn);
-        panel.appendChild(satir);
+        okGrubu.append(solBtn, sagBtn);
+        baslik.append(etiket, okGrubu);
+
+        const izgara = document.createElement("div");
+        izgara.className = "kucuk-resimler";
+        kartElemanlari[k.ad] = [];
+
+        liste.forEach((parca, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "kart-secim";
+          if (parca.img) {
+            const onizleme = document.createElement("img");
+            onizleme.src = parca.img.src;
+            onizleme.alt = k.ad;
+            btn.appendChild(onizleme);
+          } else {
+            const bos = document.createElement("span");
+            bos.className = "bos-etiket";
+            bos.textContent = "Boş";
+            btn.appendChild(bos);
+          }
+          btn.addEventListener("click", () => sec(k.ad, idx));
+          izgara.appendChild(btn);
+          kartElemanlari[k.ad].push(btn);
+        });
+
+        kutu.append(baslik, izgara);
+        panel.appendChild(kutu);
       }
-      sayaclariGuncelle();
+      aktifKartlariGuncelle();
     }
 
-    function sayaclariGuncelle() {
+    function aktifKartlariGuncelle() {
       for (const k of KATEGORILER) {
-        const liste = yuklenenler[k.ad] || [];
-        const idx = secili[k.ad] ?? 0;
-        const aktifAd = liste[idx]?.ad || "Yok";
-        sayacElemanlari[k.ad].textContent = `(${aktifAd})`;
+        const kartlar = kartElemanlari[k.ad] || [];
+        const aktifIdx = secili[k.ad] ?? 0;
+        kartlar.forEach((btn, i) => {
+          btn.classList.toggle("aktif", i === aktifIdx);
+        });
       }
+    }
+
+    function sec(ad, idx) {
+      const liste = yuklenenler[ad] || [];
+      if (idx < 0 || idx >= liste.length) return;
+      secili[ad] = idx;
+      aktifKartlariGuncelle();
+      ciz();
     }
 
     function degistir(ad, yon) {
       const liste = yuklenenler[ad] || [];
       if (liste.length === 0) return;
       secili[ad] = (secili[ad] + yon + liste.length) % liste.length;
-      sayaclariGuncelle();
+      aktifKartlariGuncelle();
       ciz();
     }
 
@@ -402,7 +529,7 @@
           secili[k.ad] = Math.floor(Math.random() * liste.length);
         }
       }
-      sayaclariGuncelle();
+      aktifKartlariGuncelle();
       ciz();
     });
 
@@ -411,7 +538,7 @@
         const liste = yuklenenler[k.ad] || [];
         secili[k.ad] = k.zorunlu ? 0 : (liste.length > 1 ? 1 : 0);
       }
-      sayaclariGuncelle();
+      aktifKartlariGuncelle();
       ciz();
     });
 
