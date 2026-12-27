@@ -4,13 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zeze Dressing Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Pacifico&display=swap" rel="stylesheet" />
   <style>
     :root {
       --outline: #5a3c3a;
-      --bg-dusty-pink: #f8dce7;
-      --bg-dusty-light: #fff3f8;
-      --dot-dark-pink: rgba(214, 51, 132, 0.28);
-      --barbie-pink: #ff1493;
+      --sky-top: #cfe9f7;
+      --sky-mid: #f8e8f0;
+      --sky-bot: #fce0ea;
+      --cloud-pink: #ffe9f2;
+      --ribbon-pink: #f48fb1;
+      --mint-trim: #9fd8dc;
       --panel-bg: #fffdf9;
       --header-pink: #f39ab8;
       --slot-bg: #fde6ef;
@@ -29,19 +34,46 @@
       overflow-x: hidden;
       margin: 0;
       padding: 16px;
-      font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+      font-family: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
       color: var(--text);
-      background-color: var(--bg-dusty-pink);
-      background-image:
-        radial-gradient(var(--dot-dark-pink) 2.2px, transparent 2.2px),
-        linear-gradient(165deg, var(--bg-dusty-light) 0%, var(--bg-dusty-pink) 58%, #f1c6d8 100%);
-      background-size: 24px 24px, 100% 100%;
+      background:
+        radial-gradient(circle at 18% 14%, rgba(255, 255, 255, 0.85) 0%, transparent 38%),
+        radial-gradient(circle at 84% 22%, rgba(255, 232, 244, 0.8) 0%, transparent 42%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 56%, var(--sky-bot) 100%);
     }
 
-    .parilti-alani { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    /* Soft bulut katmanı */
+    .bulut-alani {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bulut {
+      position: absolute;
+      opacity: 0.88;
+      filter: drop-shadow(0 8px 16px rgba(154, 128, 152, 0.16));
+      animation: bulutKay var(--sure, 36s) linear infinite;
+    }
+
+    .bulut.b1 { top: 8%; left: -18%; width: 230px; --sure: 44s; }
+    .bulut.b2 { top: 26%; left: -24%; width: 170px; opacity: 0.72; --sure: 52s; animation-delay: -18s; }
+    .bulut.b3 { bottom: 12%; left: -22%; width: 280px; --sure: 48s; animation-delay: -10s; }
+    .bulut.b4 { bottom: 32%; left: -16%; width: 150px; opacity: 0.65; --sure: 38s; animation-delay: -26s; }
+
+    @keyframes bulutKay {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(135vw); }
+    }
+
+    /* Uçuşan parıltılar */
+    .parilti-alani { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+    .parilti-alani.kapali { display: none; }
     .parilti {
       position: absolute; bottom: -16px; border-radius: 50%; background: #ffffff;
-      box-shadow: 0 0 8px #ffffff, 0 0 16px rgba(255, 105, 180, 0.65);
+      box-shadow: 0 0 8px #ffffff, 0 0 16px rgba(255, 182, 213, 0.85);
       animation: pariltiUc linear infinite;
     }
     @keyframes pariltiUc {
@@ -51,7 +83,8 @@
       100% { transform: translate3d(-10px, -112vh, 0) scale(0.7); opacity: 0; }
     }
 
-    .patlama-alani { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+    /* Start peri tozu patlaması */
+    .patlama-alani { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 60; }
     .patlama-tozu {
       position: absolute; border-radius: 50%;
       background: radial-gradient(circle, #ffffff 0%, #ffd1e8 60%, transparent 100%);
@@ -67,51 +100,176 @@
 
     .ekran { position: relative; z-index: 5; }
 
+    /* GİRİŞ EKRANI */
     #girisEkrani {
       min-height: calc(100vh - 32px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 20px;
       text-align: center;
-      padding: 24px 12px;
+      padding: 18px 10px;
     }
 
-    .giris-kart {
-      background: rgba(255, 253, 249, 0.95);
-      border: 3.5px solid var(--outline);
-      border-radius: 34px;
-      padding: 44px 36px;
-      max-width: 560px;
+    .baslik-bulut-cerceve {
+      position: relative;
+      max-width: 660px;
       width: 100%;
-      box-shadow: 0 8px 0 var(--outline), var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 22px;
+      padding: 40px 32px 34px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 18% 45%, var(--cloud-pink) 0 42%, transparent 43%),
+        radial-gradient(circle at 82% 45%, var(--cloud-pink) 0 42%, transparent 43%),
+        radial-gradient(circle at 34% 18%, #fff7fb 0 36%, transparent 37%),
+        radial-gradient(circle at 66% 18%, #fff7fb 0 36%, transparent 37%),
+        linear-gradient(180deg, #fff8fb 0%, var(--cloud-pink) 100%);
+      border: 3.5px solid var(--outline);
+      box-shadow:
+        0 0 0 6px var(--mint-trim),
+        0 10px 0 var(--outline),
+        0 20px 36px rgba(90, 60, 58, 0.16);
+    }
+
+    .kurdele-rozet {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #ffb6d1 0%, var(--ribbon-pink) 100%);
+      color: #ffffff;
+      border: 3px solid var(--outline);
+      border-radius: 999px;
+      padding: 4px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 var(--outline);
+      white-space: nowrap;
     }
 
     .oyun-baslik {
       margin: 0;
-      font-family: "Georgia", "Brush Script MT", cursive;
-      font-style: italic;
-      font-size: clamp(34px, 7vw, 58px);
-      line-height: 1.2;
-      font-weight: 900;
-      color: var(--barbie-pink);
-      text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, 0 5px 0 rgba(90, 60, 58, 0.25);
+      font-family: "Pacifico", "Comic Sans MS", cursive;
+      font-size: clamp(32px, 6.2vw, 56px);
+      line-height: 1.25;
+      font-weight: 400;
+      color: #ef6f9f;
+      text-shadow:
+        -2.5px -2.5px 0 #ffffff,
+         2.5px -2.5px 0 #ffffff,
+        -2.5px  2.5px 0 #ffffff,
+         2.5px  2.5px 0 #ffffff,
+         0 4px 0 var(--outline);
     }
-
-    .alt-etiket { margin: -6px 0 0; font-size: 14px; font-weight: 700; color: var(--outline); opacity: 0.85; }
 
     .start-btn {
-      font-family: inherit; font-size: 22px; font-weight: 800; letter-spacing: 0.8px; color: #fff;
-      background: linear-gradient(180deg, #ff5cb8 0%, var(--barbie-pink) 100%);
-      border: 3.5px solid var(--outline); border-radius: 999px; padding: 14px 48px; cursor: pointer;
-      box-shadow: 0 6px 0 var(--outline), 0 12px 24px rgba(255, 20, 147, 0.32);
+      font-family: "Fredoka", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      background: linear-gradient(180deg, #ff9ec4 0%, #f06ba0 100%);
+      border: 3.5px solid var(--outline);
+      border-radius: 22px;
+      padding: 13px 54px;
+      cursor: pointer;
+      box-shadow: 0 0 0 4px var(--mint-trim), 0 7px 0 var(--outline);
+      transition: transform 0.12s ease;
     }
-    .start-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--outline); }
+    .start-btn:hover { transform: translateY(-2px); }
+    .start-btn:active { transform: translateY(4px); box-shadow: 0 0 0 4px var(--mint-trim), 0 2px 0 var(--outline); }
 
+    .alt-kutucuklar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(145px, 190px));
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .mini-kutu-btn {
+      font-family: inherit;
+      background: linear-gradient(180deg, #fff9fc 0%, #fde4ef 100%);
+      border: 3px solid var(--outline);
+      border-radius: 18px;
+      padding: 12px 16px;
+      color: var(--outline);
+      cursor: pointer;
+      box-shadow: 0 0 0 3px var(--mint-trim), 0 5px 0 var(--outline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease;
+    }
+    .mini-kutu-btn:hover { transform: translateY(-2px); }
+    .mini-kutu-btn:active { transform: translateY(3px); box-shadow: 0 0 0 3px var(--mint-trim), 0 2px 0 var(--outline); }
+    .mini-ikon { font-size: 20px; line-height: 1; }
+    .mini-yazi { font-size: 15px; font-weight: 700; }
+
+    /* AYARLAR MODALI */
+    .modal-arka {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(90, 60, 58, 0.35);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-arka.acik { display: flex; }
+
+    .modal-kart {
+      background: var(--panel-bg);
+      border: 3.5px solid var(--outline);
+      border-radius: 26px;
+      max-width: 390px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 0 0 4px var(--mint-trim), 0 8px 0 var(--outline);
+    }
+    .modal-baslik {
+      background: var(--header-pink);
+      color: #ffffff;
+      padding: 12px 18px;
+      font-size: 19px;
+      font-weight: 700;
+      text-align: center;
+      border-bottom: 3px solid var(--outline);
+      text-shadow: -1.5px -1.5px 0 var(--outline), 1.5px -1.5px 0 var(--outline), -1.5px 1.5px 0 var(--outline), 1.5px 1.5px 0 var(--outline);
+    }
+    .modal-govde {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ayar-satir {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--slot-bg);
+      border: 2px solid var(--outline);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .modal-kapat {
+      font-family: inherit;
+      padding: 10px;
+      border-radius: 14px;
+      border: 2.5px solid var(--outline);
+      background: var(--yellow-btn);
+      color: var(--outline);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--outline);
+    }
+
+    /* İSİM EKRANI */
     #isimEkrani {
       min-height: calc(100vh - 32px);
       display: none;
@@ -119,30 +277,31 @@
       justify-content: center;
       padding: 20px 12px;
     }
-
     .isim-kart {
       background: var(--panel-bg); border: 3.5px solid var(--outline); border-radius: 30px;
-      overflow: hidden; max-width: 440px; width: 100%; box-shadow: 0 7px 0 var(--outline), var(--shadow-soft);
+      overflow: hidden; max-width: 440px; width: 100%;
+      box-shadow: 0 0 0 4px var(--mint-trim), 0 7px 0 var(--outline), var(--shadow-soft);
       text-align: center;
     }
     .isim-baslik-bant {
       background: var(--header-pink); border-bottom: 3px solid var(--outline); padding: 14px 20px;
-      font-family: "Georgia", cursive; font-style: italic; font-size: 26px; font-weight: 900; color: #fff;
+      font-family: "Pacifico", cursive; font-size: 25px; color: #fff;
       text-shadow: -1.5px -1.5px 0 var(--outline), 1.5px -1.5px 0 var(--outline), -1.5px 1.5px 0 var(--outline), 1.5px 1.5px 0 var(--outline);
     }
     .isim-govde { padding: 28px 24px; display: flex; flex-direction: column; gap: 16px; }
-    .isim-soru { margin: 0; font-size: 20px; font-weight: 800; color: var(--outline); }
+    .isim-soru { margin: 0; font-size: 20px; font-weight: 700; color: var(--outline); }
     .isim-giris {
       width: 100%; padding: 13px 16px; font-family: inherit; font-size: 17px; font-weight: 700;
       color: var(--outline); text-align: center; background: var(--slot-bg);
       border: 3px solid var(--outline); border-radius: 18px; outline: none;
     }
     .devam-btn {
-      padding: 12px 24px; font-family: inherit; font-size: 17px; font-weight: 800; color: #fff;
-      background: linear-gradient(180deg, #ff5cb8 0%, var(--barbie-pink) 100%);
+      padding: 12px 24px; font-family: inherit; font-size: 17px; font-weight: 700; color: #fff;
+      background: linear-gradient(180deg, #ff9ec4 0%, #f06ba0 100%);
       border: 3px solid var(--outline); border-radius: 18px; cursor: pointer; box-shadow: 0 4px 0 var(--outline);
     }
 
+    /* OYUN EKRANI */
     #oyunEkrani { display: none; }
     .oyun-alani { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(330px, 490px) 1fr; gap: 22px; align-items: center; }
     @media (max-width: 840px) { .oyun-alani { grid-template-columns: 1fr; gap: 18px; } }
@@ -152,57 +311,97 @@
     .sekmeler::-webkit-scrollbar { display: none; }
     .sekme-btn { width: 54px; min-height: 46px; padding: 4px; border: 3px solid var(--outline); border-right: none; border-radius: 16px 0 0 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .sekme-btn img { width: 34px; height: 34px; object-fit: contain; pointer-events: none; }
-    .sekme-btn span { font-size: 11px; font-weight: 800; color: var(--outline); line-height: 1.05; }
+    .sekme-btn span { font-size: 11px; font-weight: 700; color: var(--outline); line-height: 1.05; }
     .sekme-btn.aktif { width: 62px; z-index: 4; background-color: var(--panel-bg) !important; box-shadow: -3px 3px 0 var(--outline); }
 
     .dolap-kutu { flex: 1; background: var(--panel-bg); border: 3px solid var(--outline); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; z-index: 3; }
-    .dolap-baslik { background: var(--header-pink); border-bottom: 3px solid var(--outline); padding: 12px 16px; text-align: center; font-size: 20px; font-weight: 800; color: #fff; text-shadow: -1.5px -1.5px 0 var(--outline), 1.5px -1.5px 0 var(--outline), -1.5px 1.5px 0 var(--outline), 1.5px 1.5px 0 var(--outline), 0 2.5px 0 var(--outline); }
+    .dolap-baslik { background: var(--header-pink); border-bottom: 3px solid var(--outline); padding: 12px 16px; text-align: center; font-size: 20px; font-weight: 700; color: #fff; text-shadow: -1.5px -1.5px 0 var(--outline), 1.5px -1.5px 0 var(--outline), -1.5px 1.5px 0 var(--outline), 1.5px 1.5px 0 var(--outline), 0 2.5px 0 var(--outline); }
     .esya-izgara { padding: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; min-height: 360px; align-content: start; }
     .esya-slot { aspect-ratio: 1 / 1; background: var(--slot-bg); border: 2.5px solid var(--outline); border-radius: 16px; padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .esya-slot.secili { background: #fff; box-shadow: 0 0 0 3px var(--header-pink), 0 4px 0 var(--outline); }
     .esya-slot img.onizleme-img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-    .bos-slot-yazi { font-size: 13px; font-weight: 800; color: var(--outline); opacity: 0.75; }
+    .bos-slot-yazi { font-size: 13px; font-weight: 700; color: var(--outline); opacity: 0.75; }
     .dolap-alt { padding: 10px 16px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .sayfa-ok { width: 36px; height: 36px; background: var(--yellow-btn); border: 2.5px solid var(--outline); border-radius: 11px; font-size: 14px; font-weight: 800; color: var(--outline); cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
-    .sayfa-gosterge { flex: 1; max-width: 140px; background: var(--slot-bg); border: 2px solid rgba(90, 60, 58, 0.25); border-radius: 999px; padding: 6px 14px; text-align: center; font-size: 14px; font-weight: 800; color: var(--outline); }
+    .sayfa-ok { width: 36px; height: 36px; background: var(--yellow-btn); border: 2.5px solid var(--outline); border-radius: 11px; font-size: 14px; font-weight: 700; color: var(--outline); cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
+    .sayfa-gosterge { flex: 1; max-width: 140px; background: var(--slot-bg); border: 2px solid rgba(90, 60, 58, 0.25); border-radius: 999px; padding: 6px 14px; text-align: center; font-size: 14px; font-weight: 700; color: var(--outline); }
 
     .sahne-bolumu { display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .ust-araclar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
     .hap-anahtar { display: inline-flex; background: #e4dfe2; border: 3px solid var(--outline); border-radius: 16px; padding: 3px; box-shadow: var(--shadow-hard); }
-    .hap-btn { border: none; background: transparent; padding: 7px 14px; border-radius: 12px; font-weight: 800; font-size: 13px; color: var(--outline); cursor: pointer; }
+    .hap-btn { border: none; background: transparent; padding: 7px 14px; border-radius: 12px; font-weight: 700; font-size: 13px; color: var(--outline); cursor: pointer; }
     .hap-btn.aktif { background: var(--header-pink); color: #fff; border: 2px solid var(--outline); }
-    .yuvarlak-btn { width: 46px; height: 46px; border-radius: 50%; background: var(--header-pink); border: 3px solid var(--outline); color: #fff; font-size: 18px; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-hard); }
+    .yuvarlak-btn { width: 46px; height: 46px; border-radius: 50%; background: var(--header-pink); border: 3px solid var(--outline); color: #fff; font-size: 18px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-hard); }
 
-    .karakter-sahne { position: relative; width: 100%; max-width: 370px; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.85) 0%, rgba(252, 228, 239, 0.45) 62%, transparent 100%); }
+    .karakter-sahne { position: relative; width: 100%; max-width: 370px; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.88) 0%, rgba(252, 228, 239, 0.45) 62%, transparent 100%); }
     .sahne-parilti { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(3px 3px at 18% 22%, #fff, transparent 70%), radial-gradient(2.5px 2.5px at 80% 18%, #fff, transparent 70%), radial-gradient(3.5px 3.5px at 84% 68%, #fff, transparent 70%), radial-gradient(2.5px 2.5px at 15% 74%, #fff, transparent 70%); animation: sahneParla 2.8s ease-in-out infinite alternate; }
     @keyframes sahneParla { 0% { opacity: 0.45; } 100% { opacity: 1; } }
     canvas { position: relative; z-index: 2; width: 100%; height: 100%; display: block; }
 
     .isim-kaydet-bar { display: flex; align-items: center; gap: 8px; }
-    .isim-kutu { background: var(--panel-bg); border: 3px solid var(--outline); border-radius: 16px; padding: 7px 14px; font-family: inherit; font-size: 15px; font-weight: 800; color: var(--outline); text-align: center; width: 185px; box-shadow: 0 3px 0 var(--outline); outline: none; }
-    .kaydet-btn { width: 42px; height: 42px; background: #c7a9d9; border: 3px solid var(--outline); border-radius: 13px; color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
+    .isim-kutu { background: var(--panel-bg); border: 3px solid var(--outline); border-radius: 16px; padding: 7px 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: var(--outline); text-align: center; width: 185px; box-shadow: 0 3px 0 var(--outline); outline: none; }
+    .kaydet-btn { width: 42px; height: 42px; background: #c7a9d9; border: 3px solid var(--outline); border-radius: 13px; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
 
     .palet-kutu { display: none; background: rgba(255, 253, 249, 0.92); border: 2.5px solid var(--outline); border-radius: 20px; padding: 10px 14px; flex-direction: column; gap: 8px; align-items: center; box-shadow: 0 4px 0 rgba(90, 60, 58, 0.15); }
     .palet-kutu.acik { display: flex; }
-    .palet-baslik { font-size: 12px; font-weight: 800; color: var(--outline); }
+    .palet-baslik { font-size: 12px; font-weight: 700; color: var(--outline); }
     .renk-daireleri { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 320px; }
     .renk-top { width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid var(--outline); cursor: pointer; position: relative; }
-    .renk-top.aktif::after { content: "✓"; position: absolute; top: -6px; right: -5px; width: 16px; height: 16px; border-radius: 50%; background: #9be39b; border: 2px solid var(--outline); color: var(--outline); font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .renk-top.aktif::after { content: "✓"; position: absolute; top: -6px; right: -5px; width: 16px; height: 16px; border-radius: 50%; background: #9be39b; border: 2px solid var(--outline); color: var(--outline); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
     .durum-bilgi { font-size: 12px; font-weight: 700; color: var(--outline); opacity: 0.75; }
   </style>
 </head>
 <body>
+  <!-- Soft Bulut Figürleri -->
+  <div class="bulut-alani" aria-hidden="true">
+    <svg class="bulut b1" viewBox="0 0 220 90"><path fill="#fff8fc" stroke="#d8b8c8" stroke-width="3" d="M46 74h132a22 22 0 0 0 2-44 34 34 0 0 0-64-12 38 38 0 0 0-72 14A20 20 0 0 0 46 74z"/></svg>
+    <svg class="bulut b2" viewBox="0 0 220 90"><path fill="#fff4f9" stroke="#d8b8c8" stroke-width="3" d="M46 74h132a22 22 0 0 0 2-44 34 34 0 0 0-64-12 38 38 0 0 0-72 14A20 20 0 0 0 46 74z"/></svg>
+    <svg class="bulut b3" viewBox="0 0 220 90"><path fill="#fff9fc" stroke="#d8b8c8" stroke-width="3" d="M46 74h132a22 22 0 0 0 2-44 34 34 0 0 0-64-12 38 38 0 0 0-72 14A20 20 0 0 0 46 74z"/></svg>
+    <svg class="bulut b4" viewBox="0 0 220 90"><path fill="#fff2f8" stroke="#d8b8c8" stroke-width="3" d="M46 74h132a22 22 0 0 0 2-44 34 34 0 0 0-64-12 38 38 0 0 0-72 14A20 20 0 0 0 46 74z"/></svg>
+  </div>
+
   <div class="parilti-alani" id="pariltiAlani" aria-hidden="true"></div>
   <div class="patlama-alani" id="patlamaAlani" aria-hidden="true"></div>
 
+  <!-- GİRİŞ EKRANI -->
   <section class="ekran" id="girisEkrani">
-    <div class="giris-kart">
+    <div class="baslik-bulut-cerceve">
+      <div class="kurdele-rozet">✦ Coquette Edition ✦</div>
       <h1 class="oyun-baslik">Zeze Dressing Game</h1>
-      <p class="alt-etiket">✦ Pastel • Coquette • Kendi Çizimlerinle ✦</p>
-      <button type="button" class="start-btn" id="startBtn" onclick="baslatTiklandi(event)">Start</button>
+    </div>
+
+    <button type="button" class="start-btn" id="startBtn" onclick="baslatTiklandi(event)">Start</button>
+
+    <div class="alt-kutucuklar">
+      <button type="button" class="mini-kutu-btn" onclick="ayarlarAc()">
+        <span class="mini-ikon">⚙️</span>
+        <span class="mini-yazi">Ayarlar</span>
+      </button>
+      <button type="button" class="mini-kutu-btn" onclick="oyunuSifirla()">
+        <span class="mini-ikon">↺</span>
+        <span class="mini-yazi">Oyunu Sıfırla</span>
+      </button>
     </div>
   </section>
 
+  <!-- AYARLAR PENCERESİ -->
+  <div class="modal-arka" id="ayarlarModal">
+    <div class="modal-kart">
+      <div class="modal-baslik">Ayarlar</div>
+      <div class="modal-govde">
+        <div class="ayar-satir">
+          <span>Uçuşan Parıltılar</span>
+          <input type="checkbox" id="pariltiToggle" checked onchange="pariltiDurumDegistir(this.checked)" />
+        </div>
+        <div class="ayar-satir">
+          <span>Sahne Parıltısı</span>
+          <input type="checkbox" id="sahnePariltiToggle" checked onchange="sahnePariltiDegistir(this.checked)" />
+        </div>
+        <button type="button" class="modal-kapat" onclick="ayarlarKapat()">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- İSİM EKRANI -->
   <section class="ekran" id="isimEkrani">
     <div class="isim-kart">
       <div class="isim-baslik-bant">Zeze Dressing Game</div>
@@ -214,6 +413,7 @@
     </div>
   </section>
 
+  <!-- OYUN EKRANI -->
   <section class="ekran" id="oyunEkrani">
     <div class="oyun-alani">
       <div class="dolap-sarmal">
@@ -238,7 +438,7 @@
           <button type="button" class="yuvarlak-btn" id="hizliRastgeleBtn">🐾</button>
         </div>
         <div class="karakter-sahne">
-          <div class="sahne-parilti"></div>
+          <div class="sahne-parilti" id="sahneParilti"></div>
           <canvas id="sahne" width="800" height="1000"></canvas>
         </div>
         <div class="isim-kaydet-bar">
@@ -299,55 +499,79 @@
       document.getElementById("oyunEkrani").style.display = hedef === "oyun" ? "block" : "none";
     }
 
+    function ayarlarAc() { document.getElementById("ayarlarModal").classList.add("acik"); }
+    function ayarlarKapat() { document.getElementById("ayarlarModal").classList.remove("acik"); }
+    function pariltiDurumDegistir(acik) { document.getElementById("pariltiAlani").classList.toggle("kapali", !acik); }
+    function sahnePariltiDegistir(acik) { document.getElementById("sahneParilti").style.display = acik ? "block" : "none"; }
+
+    function oyunuSifirla() {
+      localStorage.removeItem("zeze_isim");
+      document.getElementById("girisIsimInput").value = "";
+      document.getElementById("karakterAdi").value = "Zeze";
+      aktifKategori = "Saç";
+      aktifSayfa = 0;
+      aktifSacRenkIdx = 0;
+      if (yuklendi) {
+        for (const k of KATEGORILER) {
+          const l = yuklenenler[k.ad] || [];
+          secili[k.ad] = k.zorunlu ? (l.length ? 0 : -1) : (l.length > 1 ? 1 : 0);
+        }
+        sacPaletiOlustur(); paletGorunurluguGuncelle(); dolabiCiz(); karakteriCiz();
+      }
+      periTozuPatlat(window.innerWidth / 2, window.innerHeight / 2);
+    }
+
     function periTozuPatlat(x, y) {
+      if (!document.getElementById("pariltiToggle").checked) return;
       const pat = document.getElementById("patlamaAlani");
-      for (let i = 0; i < 44; i++) {
+      for (let i = 0; i < 42; i++) {
         const p = document.createElement("span");
         p.className = "patlama-tozu";
-        const aci = (Math.PI * 2 * i) / 44 + (Math.random() - 0.5) * 0.35;
-        const mesafe = 90 + Math.random() * 260;
+        const aci = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.35;
+        const mesafe = 90 + Math.random() * 250;
         const b = 7 + Math.random() * 14;
         p.style.left = x + "px"; p.style.top = y + "px";
         p.style.width = b + "px"; p.style.height = b + "px";
         p.style.setProperty("--dx", (Math.cos(aci) * mesafe).toFixed(1) + "px");
         p.style.setProperty("--dy", (Math.sin(aci) * mesafe).toFixed(1) + "px");
-        p.style.setProperty("--sure", (700 + Math.random() * 550).toFixed(0) + "ms");
+        p.style.setProperty("--sure", (700 + Math.random() * 500).toFixed(0) + "ms");
         pat.appendChild(p);
-        setTimeout(() => p.remove(), 1350);
+        setTimeout(() => p.remove(), 1300);
       }
     }
 
-    function baslatTiklandi(e) {
+    window.baslatTiklandi = function (e) {
       const btn = document.getElementById("startBtn");
       const r = btn.getBoundingClientRect();
-      const x = (e && e.clientX) ? e.clientX : r.left + r.width / 2;
-      const y = (e && e.clientY) ? e.clientY : r.top + r.height / 2;
+      const x = (e && e.clientX) || (r.left + r.width / 2);
+      const y = (e && e.clientY) || (r.top + r.height / 2);
       periTozuPatlat(x, y);
       setTimeout(() => {
         ekranGoster("isim");
-        document.getElementById("girisIsimInput").focus();
-      }, 450);
-    }
+        const kayitli = localStorage.getItem("zeze_isim") || "";
+        const inp = document.getElementById("girisIsimInput");
+        inp.value = kayitli;
+        inp.focus();
+      }, 360);
+    };
 
     function isimOnayla() {
-      const v = document.getElementById("girisIsimInput").value.trim();
-      document.getElementById("karakterAdi").value = v || "Zeze";
+      const v = document.getElementById("girisIsimInput").value.trim() || "Zeze";
+      localStorage.setItem("zeze_isim", v);
+      document.getElementById("karakterAdi").value = v;
       ekranGoster("oyun");
-      if (!yuklendi) {
-        yuklendi = true;
-        tumunuYukle();
-      }
+      if (!yuklendi) { yuklendi = true; tumunuYukle(); }
     }
 
     (function pariltiInit() {
       const alan = document.getElementById("pariltiAlani");
-      for (let i = 0; i < 28; i++) {
+      for (let i = 0; i < 24; i++) {
         const p = document.createElement("span");
         p.className = "parilti";
-        const b = 2.5 + Math.random() * 4.5;
+        const b = 2.5 + Math.random() * 4;
         p.style.width = b + "px"; p.style.height = b + "px";
         p.style.left = (Math.random() * 100).toFixed(2) + "%";
-        p.style.animationDuration = (7 + Math.random() * 8).toFixed(2) + "s";
+        p.style.animationDuration = (8 + Math.random() * 8).toFixed(2) + "s";
         p.style.animationDelay = (-Math.random() * 12).toFixed(2) + "s";
         alan.appendChild(p);
       }
