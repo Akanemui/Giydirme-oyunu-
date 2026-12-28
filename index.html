@@ -588,10 +588,11 @@
       { ad: "Kaş",      sekmeRenk: "#f3decb", bosSecenek: false, adaylar: ["Kas1.png", "Kas2.png", "Kas3.png", "Kaş1.png", "Kaş2.png", "Kaş3.png", "kas1.png", "kas2.png"] },
       { ad: "Burun",    sekmeRenk: "#f7e3d4", bosSecenek: false, adaylar: ["Burun1.png", "Burun2.png", "Burun3.png", "burun1.png", "burun2.png"] },
       { ad: "Dudak",    sekmeRenk: "#f9c6cf", bosSecenek: false, adaylar: ["Dudak1.png", "Dudak2.png", "Dudak3.png", "dudak1.png", "dudak2.png", "dudak3.png"] },
-      { ad: "Küpe",     sekmeRenk: "#c8ebf5", bosSecenek: true,  adaylar: ["Kupe1.png", "Kupe2.png", "Küpe1.png", "Küpe2.png", "kupe1.png"] },
-      { ad: "Saç",      sekmeRenk: "#fbd2b8", bosSecenek: false, adaylar: ["Sac1.png", "Sac2.png", "Sac3.png", "Saç1.png", "Saç2.png", "Saç3.png", "sac1.png", "sac2.png"] },
+      { ad: "Küpe",     sekmeRenk: "#c8ebf5", bosSecenek: true,  adaylar: ["Kupe1.png", "Kupe2.png", "Küpe1.png", "Küpe2.png", "Küpe3.png", "Kupe3.png", "kupe1.png", "kupe2.png", "kupe3.png"] },
+      { ad: "Saç",      sekmeRenk: "#fbd2b8", bosSecenek: false, adaylar: ["Sac1.png", "Sac2.png", "Sac3.png", "Saç1.png", "Saç2.png", "Saç3.png", "Saç4.png", "Saç5.png", "Saç6.png", "Sac4.png", "Sac5.png", "Sac6.png", "sac1.png", "sac2.png", "sac4.png", "sac5.png", "sac6.png"] },
       { ad: "Üst",      sekmeRenk: "#f8cde3", bosSecenek: false, adaylar: ["Ust1.png", "Ust2.png", "Ust3.png", "Üst1.png", "Üst2.png", "Üst3.png", "Üst4.png", "Üst5.png", "Üst6.png", "ust1.png", "ust2.png"] },
       { ad: "Alt",      sekmeRenk: "#dcd5f7", bosSecenek: false, adaylar: ["Alt1.png", "Alt2.png", "Alt3.png", "Etek1.png", "Etek2.png", "Etek3.png", "etek3.png", "Etek4.png", "Etek5.png", "Pantolon1.png", "etek1.png", "etek2.png"] },
+      { ad: "Elbise",   sekmeRenk: "#ffd1e6", bosSecenek: true,  adaylar: ["Elbise1.png", "elbise1.png"] },
       { ad: "Çorap",    sekmeRenk: "#fbf0b9", bosSecenek: false, adaylar: ["Corap1.png", "Corap2.png", "Corap3.png", "Çorap1.png", "Çorap2.png", "Çorap3.png", "corap1.png"] },
       { ad: "Ayakkabı", sekmeRenk: "#cbeed6", bosSecenek: false, adaylar: [
         "Ayakkabi1.png", "Ayakkabi2.png", "Ayakkabi3.png", "Ayakkabi4.png", "Ayakkabi5.png", "Ayakkabi12.png",
@@ -602,13 +603,13 @@
     ];
 
     const CIZIM_SIRASI = [
-      "Ten", "Çorap", "Ayakkabı", "Alt", "Üst",
+      "Ten", "Çorap", "Ayakkabı", "Alt", "Elbise", "Üst",
       "Göz", "İris", "Kaş", "Burun", "Dudak", "Küpe", "Saç"
     ];
 
     const YUZ_KATEGORILERI = new Set(["Göz", "İris", "Kaş", "Burun", "Dudak", "Küpe"]);
-    const KIYAFET_KATEGORILERI = new Set(["Üst", "Alt", "Çorap", "Ayakkabı", "Küpe"]);
-    const CIKARILABILIR_KATEGORILER = new Set(["İris", "Küpe", "Üst", "Alt", "Çorap", "Ayakkabı"]);
+    const KIYAFET_KATEGORILERI = new Set(["Üst", "Alt", "Elbise", "Çorap", "Ayakkabı", "Küpe"]);
+    const CIKARILABILIR_KATEGORILER = new Set(["İris", "Küpe", "Üst", "Alt", "Elbise", "Çorap", "Ayakkabı"]);
 
     const PASTEL_SAC_TONLARI = [
       { ad: "Orijinal",   daire: "#b68f80", ton: null,      parlaklik: 1 },
