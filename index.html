@@ -532,11 +532,17 @@
       { ad: "Üst",      sekmeRenk: "#f8cde3", bosSecenek: false, adaylar: ["Ust1.png", "Ust2.png", "Ust3.png", "Üst1.png", "Üst2.png", "Üst3.png", "Üst4.png", "Üst5.png", "Üst6.png", "ust1.png", "ust2.png"] },
       { ad: "Alt",      sekmeRenk: "#dcd5f7", bosSecenek: false, adaylar: ["Alt1.png", "Alt2.png", "Alt3.png", "Etek1.png", "Etek2.png", "Etek3.png", "etek3.png", "Etek4.png", "Etek5.png", "Pantolon1.png", "etek1.png", "etek2.png"] },
       { ad: "Çorap",    sekmeRenk: "#fbf0b9", bosSecenek: false, adaylar: ["Corap1.png", "Corap2.png", "Corap3.png", "Çorap1.png", "Çorap2.png", "Çorap3.png", "corap1.png"] },
-      { ad: "Ayakkabı", sekmeRenk: "#cbeed6", bosSecenek: false, adaylar: ["Ayakkabı3.png", "Ayakkabı4.png", "Ayakkabı5.png", "Ayakkabı1.png", "Ayakkabı2.png", "ayakkabi1.png", "ayakkabi2.png"] }
+      { ad: "Ayakkabı", sekmeRenk: "#cbeed6", bosSecenek: false, adaylar: [
+        "Ayakkabi1.png", "Ayakkabi2.png", "Ayakkabi3.png", "Ayakkabi4.png", "Ayakkabi5.png", "Ayakkabi12.png",
+        "Ayakkabı1.png", "Ayakkabı2.png", "Ayakkabı3.png", "Ayakkabı4.png", "Ayakkabı5.png",
+        "ayakkabi1.png", "ayakkabi2.png", "ayakkabi3.png", "ayakkabı1.png", "ayakkabı2.png",
+        "Ayakkabi1.PNG", "Ayakkabi2.PNG", "Ayakkabı1.PNG", "Ayakkabı2.PNG"
+      ] }
     ];
 
+    // Ayakkabılar pantolon/etek (Alt) altında kalsın diye sıra güncellendi
     const CIZIM_SIRASI = [
-      "Ten", "Çorap", "Alt", "Üst", "Ayakkabı",
+      "Ten", "Çorap", "Ayakkabı", "Alt", "Üst",
       "Göz", "İris", "Kirpik", "Kaş", "Burun", "Dudak", "Küpe", "Saç"
     ];
 
@@ -556,16 +562,17 @@
       { ad: "İnci",       daire: "#f7f3fa", ton: "#f3eef8", parlaklik: 1.52 }
     ];
 
+    // Beyaza kaçmadan doygun ve okunaklı pastel iris tonları
     const PASTEL_IRIS_TONLARI = [
-      { ad: "Orijinal",   daire: "#9ec8ff", ton: null,      parlaklik: 1 },
-      { ad: "Buz Mavisi", daire: "#c6ecff", ton: "#bce9ff", parlaklik: 1.32 },
-      { ad: "Lavanta",    daire: "#e2d0ff", ton: "#dcc7ff", parlaklik: 1.30 },
-      { ad: "Sakura",     daire: "#ffd6e7", ton: "#ffcce2", parlaklik: 1.32 },
-      { ad: "Nane",       daire: "#c8f5e5", ton: "#bff2e0", parlaklik: 1.28 },
-      { ad: "Şeftali",    daire: "#ffd8c2", ton: "#ffd0b5", parlaklik: 1.30 },
-      { ad: "Bal Sarısı", daire: "#fff0ba", ton: "#ffeba8", parlaklik: 1.32 },
-      { ad: "Adaçayı",    daire: "#d7ecd8", ton: "#cfe8d0", parlaklik: 1.26 },
-      { ad: "Lila Gri",   daire: "#e6e2f2", ton: "#dfd9ef", parlaklik: 1.34 }
+      { ad: "Orijinal",    daire: "#6b8fd4", ton: null,      parlaklik: 1 },
+      { ad: "Buz Mavisi",  daire: "#5fa8dc", ton: "#68aee0", parlaklik: 0.92 },
+      { ad: "Lavanta",     daire: "#8d72c9", ton: "#9379ce", parlaklik: 0.90 },
+      { ad: "Gül Kurusu",  daire: "#cf6f9b", ton: "#d475a0", parlaklik: 0.92 },
+      { ad: "Nane Yeşili", daire: "#52a896", ton: "#59ad9b", parlaklik: 0.88 },
+      { ad: "Şeftali",     daire: "#d4846a", ton: "#d88a70", parlaklik: 0.92 },
+      { ad: "Bal Kehribar",daire: "#c99b49", ton: "#cfa250", parlaklik: 0.92 },
+      { ad: "Adaçayı",     daire: "#6d9c76", ton: "#73a27c", parlaklik: 0.90 },
+      { ad: "Lila Gri",    daire: "#7d779e", ton: "#837da4", parlaklik: 0.90 }
     ];
 
     const ISILTI_RENKLERI = ["#9be39b", "#ff8ec2", "#ffe680"];
@@ -582,6 +589,10 @@
     const irisCanvas = document.createElement("canvas");
     irisCanvas.width = CANVAS_W; irisCanvas.height = CANVAS_H;
     const irisCtx = irisCanvas.getContext("2d");
+
+    const kirpikCanvas = document.createElement("canvas");
+    kirpikCanvas.width = CANVAS_W; kirpikCanvas.height = CANVAS_H;
+    const kirpikCtx = kirpikCanvas.getContext("2d");
 
     const gozMaskeCanvas = document.createElement("canvas");
     gozMaskeCanvas.width = CANVAS_W; gozMaskeCanvas.height = CANVAS_H;
@@ -929,12 +940,17 @@
 
       if (r && r.ton) {
         irisCtx.globalCompositeOperation = "source-over";
-        irisCtx.filter = "brightness(" + r.parlaklik + ") saturate(0.78)";
+        irisCtx.filter = "brightness(" + r.parlaklik + ") contrast(1.08) saturate(1.15)";
         irisCtx.drawImage(irisImg, 0, 0, irisCanvas.width, irisCanvas.height);
         irisCtx.filter = "none";
-        irisCtx.globalCompositeOperation = "screen"; irisCtx.globalAlpha = 0.55; irisCtx.fillStyle = r.ton; irisCtx.fillRect(0, 0, irisCanvas.width, irisCanvas.height);
-        irisCtx.globalCompositeOperation = "lighten"; irisCtx.globalAlpha = 0.35; irisCtx.fillStyle = r.ton; irisCtx.fillRect(0, 0, irisCanvas.width, irisCanvas.height);
-        irisCtx.globalAlpha = 1; irisCtx.globalCompositeOperation = "destination-in"; irisCtx.drawImage(irisImg, 0, 0, irisCanvas.width, irisCanvas.height);
+        irisCtx.globalCompositeOperation = "multiply";
+        irisCtx.globalAlpha = 0.78;
+        irisCtx.fillStyle = r.ton;
+        irisCtx.fillRect(0, 0, irisCanvas.width, irisCanvas.height);
+        irisCtx.globalAlpha = 1;
+        irisCtx.globalCompositeOperation = "destination-in";
+        irisCtx.drawImage(irisImg, 0, 0, irisCanvas.width, irisCanvas.height);
+        irisCtx.globalCompositeOperation = "source-over";
       } else {
         irisCtx.globalCompositeOperation = "source-over";
         irisCtx.drawImage(irisImg, 0, 0, irisCanvas.width, irisCanvas.height);
@@ -950,6 +966,67 @@
       targetCtx.drawImage(irisCanvas, 0, 0);
     }
 
+    function katmanSiniriniBul(img) {
+      const tmp = document.createElement("canvas");
+      tmp.width = CANVAS_W; tmp.height = CANVAS_H;
+      const tctx = tmp.getContext("2d");
+      yumusakAyarla(tctx);
+      tctx.drawImage(img, 0, 0, CANVAS_W, CANVAS_H);
+      const data = tctx.getImageData(0, 0, CANVAS_W, CANVAS_H).data;
+      let minX = CANVAS_W, minY = CANVAS_H, maxX = -1, maxY = -1;
+      for (let y = 0; y < CANVAS_H; y += 3) {
+        for (let x = 0; x < CANVAS_W; x += 3) {
+          if (data[(y * CANVAS_W + x) * 4 + 3] > 28) {
+            if (x < minX) minX = x; if (y < minY) minY = y;
+            if (x > maxX) maxX = x; if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX <= minX || maxY <= minY) return null;
+      return {
+        minX, minY, maxX, maxY,
+        w: maxX - minX,
+        h: maxY - minY,
+        cx: (minX + maxX) * 0.5,
+        cy: (minY + maxY) * 0.5
+      };
+    }
+
+    function kirpikCiz(targetCtx, kirpikImg, gozImg) {
+      yumusakAyarla(targetCtx);
+      kirpikCtx.clearRect(0, 0, kirpikCanvas.width, kirpikCanvas.height);
+      yumusakAyarla(kirpikCtx);
+
+      if (!gozImg) {
+        kirpikCtx.drawImage(kirpikImg, 0, 0, CANVAS_W, CANVAS_H);
+        targetCtx.drawImage(kirpikCanvas, 0, 0);
+        return;
+      }
+
+      const gozBox = katmanSiniriniBul(gozImg);
+      const kirpikBox = katmanSiniriniBul(kirpikImg);
+      if (!gozBox || !kirpikBox) {
+        kirpikCtx.drawImage(kirpikImg, 0, 0, CANVAS_W, CANVAS_H);
+        targetCtx.drawImage(kirpikCanvas, 0, 0);
+        return;
+      }
+
+      const olcekX = Math.max(0.86, Math.min(1.16, gozBox.w / kirpikBox.w));
+      const olcekY = Math.max(0.86, Math.min(1.14, olcekX));
+      const hedefX = gozBox.cx;
+      const hedefY = gozBox.minY + gozBox.h * 0.14;
+      const kaynakY = kirpikBox.minY + kirpikBox.h * 0.24;
+
+      kirpikCtx.save();
+      kirpikCtx.translate(hedefX, hedefY);
+      kirpikCtx.scale(olcekX, olcekY);
+      kirpikCtx.translate(-kirpikBox.cx, -kaynakY);
+      kirpikCtx.drawImage(kirpikImg, 0, 0, CANVAS_W, CANVAS_H);
+      kirpikCtx.restore();
+
+      targetCtx.drawImage(kirpikCanvas, 0, 0);
+    }
+
     function birlesikKarakteriOlustur() {
       birlesikCtx.clearRect(0, 0, birlesikCanvas.width, birlesikCanvas.height);
       yumusakAyarla(birlesikCtx);
@@ -963,6 +1040,7 @@
         if (!parca || !parca.img) continue;
         if (katAd === "Saç") pastelSacCiz(birlesikCtx, parca.img, PASTEL_SAC_TONLARI[aktifSacRenkIdx]);
         else if (katAd === "İris") irisCiz(birlesikCtx, parca.img, gozParca ? gozParca.img : null, PASTEL_IRIS_TONLARI[aktifIrisRenkIdx]);
+        else if (katAd === "Kirpik") kirpikCiz(birlesikCtx, parca.img, gozParca ? gozParca.img : null);
         else birlesikCtx.drawImage(parca.img, 0, 0, birlesikCanvas.width, birlesikCanvas.height);
       }
     }
