@@ -59,10 +59,23 @@
       transform: translate(-50%, -50%) scale(0.3);
       animation: periPatlama var(--sure, 820ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+    .beyaz-peri-tozu {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.92) 55%, rgba(255, 255, 255, 0) 100%);
+      box-shadow: 0 0 8px #ffffff, 0 0 16px rgba(255, 255, 255, 0.95);
+      transform: translate(-50%, -50%) scale(0.25);
+      animation: beyazPeriPatlama var(--sure, 780ms) cubic-bezier(0.12, 0.92, 0.28, 1) forwards;
+    }
     @keyframes periPatlama {
       0% { transform: translate(-50%, -50%) scale(0.25); opacity: 1; }
       65% { opacity: 0.95; }
       100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3); opacity: 0; }
+    }
+    @keyframes beyazPeriPatlama {
+      0% { transform: translate(-50%, -50%) scale(0.25); opacity: 1; }
+      55% { opacity: 0.98; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.45); opacity: 0; }
     }
 
     .ekran { position: relative; z-index: 5; }
@@ -516,7 +529,7 @@
       <div class="modal-govde">
         <div class="ayar-satir"><span>Sabit & Dokunuş Işıltıları</span><input type="checkbox" id="pariltiToggle" checked onchange="pariltiDurumDegistir(this.checked)" /></div>
         <div class="ayar-satir"><span>Sahne Parıltısı</span><input type="checkbox" id="sahnePariltiToggle" checked onchange="sahnePariltiDegistir(this.checked)" /></div>
-        <div class="ayar-satir"><span>Nefes Animasyonu</span><input type="checkbox" id="animasyonToggle" checked onchange="animasyonDurumDegistir(this.checked)" /></div>
+        <div class="ayar-satir"><span>Giriş Karakteri Animasyonu</span><input type="checkbox" id="animasyonToggle" checked onchange="animasyonDurumDegistir(this.checked)" /></div>
         <button type="button" class="modal-kapat" onclick="ayarlarKapat()">Tamam</button>
       </div>
     </div>
@@ -571,7 +584,7 @@
   <script>
     const KATEGORILER = [
       { ad: "Ten",      sekmeRenk: "#f4d5c3", bosSecenek: false, adaylar: ["Ten1.png", "Ten2.png", "Ten3.png", "Ten4.png", "Ten5.png", "Ten6.png", "ten1.png", "ten2.png", "ten3.png", "ten4.png", "ten5.png", "ten6.png"] },
-      { ad: "Göz",      sekmeRenk: "#fbd6e6", bosSecenek: false, adaylar: ["Göz6.png", "Göz7.png", "Göz8.png", "Göz1.png", "Göz2.png", "Göz3.png", "Göz4.png", "Göz5.png", "goz1.png", "goz2.png"] },
+      { ad: "Göz",      sekmeRenk: "#fbd6e6", bosSecenek: false, adaylar: ["Goz1.png", "Goz2.png", "Goz3.png", "Göz1.png", "Göz2.png", "Göz3.png", "Göz4.png", "Göz5.png", "goz1.png", "goz2.png"] },
       { ad: "İris",     sekmeRenk: "#bfe3ff", bosSecenek: true,  adaylar: ["İris1.png", "İris2.png", "Iris1.png", "Iris2.png", "iris1.png", "iris2.png"] },
       { ad: "Kaş",      sekmeRenk: "#f3decb", bosSecenek: false, adaylar: ["Kas1.png", "Kas2.png", "Kas3.png", "Kaş1.png", "Kaş2.png", "Kaş3.png", "kas1.png", "kas2.png"] },
       { ad: "Burun",    sekmeRenk: "#f7e3d4", bosSecenek: false, adaylar: ["Burun1.png", "Burun2.png", "Burun3.png", "burun1.png", "burun2.png"] },
@@ -595,6 +608,7 @@
     ];
 
     const YUZ_KATEGORILERI = new Set(["Göz", "İris", "Kaş", "Burun", "Dudak", "Küpe"]);
+    const KIYAFET_KATEGORILERI = new Set(["Üst", "Alt", "Çorap", "Ayakkabı", "Küpe"]);
     const CIKARILABILIR_KATEGORILER = new Set(["İris", "Küpe", "Üst", "Alt", "Çorap", "Ayakkabı"]);
 
     const PASTEL_SAC_TONLARI = [
@@ -653,9 +667,7 @@
     const yuklenenler = {}, secili = {};
     let aktifKategori = "Ten", aktifSayfa = 0, aktifSacRenkIdx = 0, aktifIrisRenkIdx = 0, yuklendi = false;
     let kameraModu = "oto";
-    let animasyonAktif = true;
-    let animZaman = 0;
-    let animRafId = null;
+    let animasyonAktif = false;
     let sonTozZaman = 0, sonTozX = 0, sonTozY = 0;
 
     function ekranGoster(hedef) {
@@ -678,13 +690,6 @@
     function animasyonDurumDegistir(acik) {
       animasyonAktif = acik;
       document.getElementById("birdgirlSahne").classList.toggle("anim-durdu", !acik);
-      if (acik) {
-        if (!animRafId) animRafId = requestAnimationFrame(animasyonDongusu);
-      } else {
-        if (animRafId) { cancelAnimationFrame(animRafId); animRafId = null; }
-        animZaman = 0;
-        if (yuklendi) karakteriCiz();
-      }
     }
 
     function varsayilanSecim(k, liste) {
@@ -730,6 +735,35 @@
         p.style.setProperty("--sure", (520 + Math.random() * 320).toFixed(0) + "ms");
         pat.appendChild(p);
         setTimeout(() => p.remove(), 960);
+      }
+    }
+
+    function karakterPeriTozuPatlat(adet = 34) {
+      if (!document.getElementById("pariltiToggle").checked) return;
+      const r = canvas.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const merkezX = r.left + r.width * 0.5;
+      const merkezY = r.top + r.height * 0.52;
+      const pat = document.getElementById("patlamaAlani");
+
+      for (let i = 0; i < adet; i++) {
+        const p = document.createElement("span");
+        p.className = "beyaz-peri-tozu";
+        const aci = (Math.PI * 2 * i) / adet + (Math.random() - 0.5) * 0.35;
+        const baslangicYariCap = 6 + Math.random() * 14;
+        const cx = merkezX + Math.cos(aci) * baslangicYariCap;
+        const cy = merkezY + Math.sin(aci) * baslangicYariCap;
+        const mesafe = Math.min(r.width, r.height) * (0.24 + Math.random() * 0.28);
+        const boyut = 5 + Math.random() * 8;
+        p.style.left = cx + "px";
+        p.style.top = cy + "px";
+        p.style.width = boyut + "px";
+        p.style.height = boyut + "px";
+        p.style.setProperty("--dx", (Math.cos(aci) * mesafe).toFixed(1) + "px");
+        p.style.setProperty("--dy", (Math.sin(aci) * mesafe).toFixed(1) + "px");
+        p.style.setProperty("--sure", (620 + Math.random() * 340).toFixed(0) + "ms");
+        pat.appendChild(p);
+        setTimeout(() => p.remove(), 1020);
       }
     }
 
@@ -788,10 +822,7 @@
         });
       }
       loaderGuncelle(100, "Dolabın hazır!");
-      setTimeout(() => {
-        ekranGoster("oyun");
-        if (animasyonAktif && !animRafId) animRafId = requestAnimationFrame(animasyonDongusu);
-      }, 380);
+      setTimeout(() => { ekranGoster("oyun"); }, 380);
     }
 
     (function sabitPariltiInit() {
@@ -909,7 +940,12 @@
         slot.className = "esya-slot" + (seciliMi ? " secili" : "");
         if (parca.onizleme) { const img = document.createElement("img"); img.className = "onizleme-img"; img.src = parca.onizleme; slot.appendChild(img); }
         else { const s = document.createElement("span"); s.className = "bos-slot-yazi"; s.textContent = "Yok"; slot.appendChild(s); }
-        slot.addEventListener("click", () => { secili[aktifKategori] = idx; dolabiCiz(); karakteriCiz(); });
+        slot.addEventListener("click", () => {
+          secili[aktifKategori] = idx;
+          dolabiCiz();
+          karakteriCiz();
+          if (KIYAFET_KATEGORILERI.has(aktifKategori)) karakterPeriTozuPatlat(34);
+        });
 
         if (seciliMi && parca.img && CIKARILABILIR_KATEGORILER.has(aktifKategori)) {
           const cikarBtn = document.createElement("button");
@@ -923,6 +959,7 @@
             secili[aktifKategori] = -1;
             dolabiCiz();
             karakteriCiz();
+            if (KIYAFET_KATEGORILERI.has(aktifKategori)) karakterPeriTozuPatlat(24);
           });
           slot.appendChild(cikarBtn);
         }
@@ -1027,24 +1064,12 @@
       targetCtx.drawImage(irisCanvas, 0, 0);
     }
 
-    function birlesikKarakteriOlustur(zamanMs = 0) {
+    function birlesikKarakteriOlustur() {
       birlesikCtx.clearRect(0, 0, birlesikCanvas.width, birlesikCanvas.height);
       yumusakAyarla(birlesikCtx);
 
-      const nefes = animasyonAktif ? Math.sin(zamanMs * 0.002) : 0;
-      const offsetY = nefes * 3.5;
-      const scaleX = 1 + nefes * 0.003;
-      const scaleY = 1 - nefes * 0.0035;
-      const pivotX = CANVAS_W * 0.5;
-      const pivotY = CANVAS_H * 0.92;
-
       const gozSecIdx = secili["Göz"];
       const gozParca = (gozSecIdx !== undefined && gozSecIdx >= 0) ? (yuklenenler["Göz"] || [])[gozSecIdx] : null;
-
-      birlesikCtx.save();
-      birlesikCtx.translate(pivotX, pivotY + offsetY);
-      birlesikCtx.scale(scaleX, scaleY);
-      birlesikCtx.translate(-pivotX, -pivotY);
 
       for (const katAd of CIZIM_SIRASI) {
         const secIdx = secili[katAd];
@@ -1055,12 +1080,10 @@
         else if (katAd === "İris") irisCiz(birlesikCtx, parca.img, gozParca ? gozParca.img : null, PASTEL_IRIS_TONLARI[aktifIrisRenkIdx]);
         else birlesikCtx.drawImage(parca.img, 0, 0, birlesikCanvas.width, birlesikCanvas.height);
       }
-
-      birlesikCtx.restore();
     }
 
     function karakteriCiz() {
-      birlesikKarakteriOlustur(animZaman);
+      birlesikKarakteriOlustur();
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       yumusakAyarla(ctx);
 
@@ -1081,20 +1104,12 @@
       ctx.drawImage(birlesikCanvas, drawX, drawY, drawW, drawH);
     }
 
-    function animasyonDongusu(now) {
-      if (!animasyonAktif) { animRafId = null; return; }
-      animZaman = now;
-      if (yuklendi && document.getElementById("oyunEkrani").style.display === "block") {
-        karakteriCiz();
-      }
-      animRafId = requestAnimationFrame(animasyonDongusu);
-    }
-
     function rastgeleKombinYap() {
       for (const k of KATEGORILER) { const l = yuklenenler[k.ad] || []; if (l.length) secili[k.ad] = Math.floor(Math.random() * l.length); }
       aktifSacRenkIdx = Math.floor(Math.random() * PASTEL_SAC_TONLARI.length);
       aktifIrisRenkIdx = Math.floor(Math.random() * PASTEL_IRIS_TONLARI.length);
       renkPaletiOlustur(); dolabiCiz(); karakteriCiz();
+      karakterPeriTozuPatlat(42);
     }
 
     document.getElementById("tamBoyBtn").addEventListener("click", () => {
@@ -1122,12 +1137,10 @@
       document.getElementById("rastgeleBtn").classList.remove("aktif");
       for (const k of KATEGORILER) secili[k.ad] = varsayilanSecim(k, yuklenenler[k.ad] || []);
       aktifSacRenkIdx = 0; aktifIrisRenkIdx = 0; renkPaletiOlustur(); dolabiCiz(); karakteriCiz();
+      karakterPeriTozuPatlat(30);
     });
     document.getElementById("indirBtn").addEventListener("click", () => {
-      const oncekiZaman = animZaman;
-      animZaman = 0;
-      birlesikKarakteriOlustur(0);
-      animZaman = oncekiZaman;
+      birlesikKarakteriOlustur();
       const ad = (document.getElementById("karakterAdi").value.trim() || "zeze-karakter").replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]/g, "_");
       const a = document.createElement("a"); a.download = ad + ".png"; a.href = birlesikCanvas.toDataURL("image/png"); a.click();
     });
