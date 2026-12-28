@@ -77,108 +77,40 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      width: min(96vw, 760px);
+      gap: 16px;
+      width: min(96vw, 780px);
     }
 
     .birdgirl-sahne {
       position: relative;
-      width: clamp(145px, 24vw, 235px);
+      width: clamp(148px, 24vw, 230px);
       aspect-ratio: 3 / 5;
       flex-shrink: 0;
-      filter: drop-shadow(0 10px 18px rgba(90, 60, 58, 0.2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 12px 20px rgba(90, 60, 58, 0.2));
       user-select: none;
       pointer-events: none;
     }
 
-    .bg-parca {
-      position: absolute;
-      inset: 0;
+    .birdgirl-img {
       width: 100%;
       height: 100%;
-      background-image: url("Birdgirl.png");
-      background-repeat: no-repeat;
-      background-size: 100% 100%;
-      will-change: transform;
-    }
-
-    /* 1. Arka sarı tüller: yavaş rüzgâr dalgası */
-    .bg-tuller {
-      clip-path: polygon(0% 52%, 34% 58%, 68% 58%, 100% 52%, 100% 96%, 0% 96%);
-      transform-origin: 50% 62%;
-      animation: bgTulRuzgar 5.4s ease-in-out infinite;
-    }
-
-    /* 2. Ana gövde: çok hafif nefes */
-    .bg-govde {
-      clip-path: polygon(16% 18%, 84% 18%, 86% 96%, 14% 96%);
+      object-fit: contain;
+      display: block;
       transform-origin: 50% 92%;
-      animation: bgNefes 4.2s ease-in-out infinite;
+      will-change: transform;
+      animation: birdgirlSmoothIdle 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
-    /* 3. Saçlar: hafif rüzgâr salınımı */
-    .bg-sac {
-      clip-path: polygon(16% 15%, 84% 15%, 94% 78%, 6% 78%);
-      transform-origin: 50% 18%;
-      animation: bgSacSalla 3.8s ease-in-out infinite;
-    }
-
-    /* 4. Küpe: ileri-geri salınım */
-    .bg-kupe {
-      clip-path: polygon(25% 32%, 44% 32%, 44% 47%, 25% 47%);
-      transform-origin: 36% 34%;
-      animation: bgKupeSalla 2.6s ease-in-out infinite;
-    }
-
-    /* 5. Yukarı bakan el: yavaş aşağı-yukarı */
-    .bg-el {
-      clip-path: polygon(62% 33%, 98% 33%, 98% 54%, 62% 54%);
-      transform-origin: 68% 49%;
-      animation: bgElHareket 3.9s ease-in-out infinite;
-    }
-
-    /* 6. Baş üstündeki kanatlar + sarı küre: hafif yukarı-aşağı */
-    .bg-tac-kure {
-      clip-path: polygon(26% 1%, 74% 1%, 74% 22%, 26% 22%);
-      transform-origin: 50% 18%;
-      animation: bgKureYukariAsagi 3.1s ease-in-out infinite;
-    }
-
-    .anim-durdu .bg-parca {
+    .anim-durdu .birdgirl-img {
       animation-play-state: paused !important;
     }
 
-    @keyframes bgTulRuzgar {
-      0%, 100% { transform: rotate(0deg) scaleX(1); }
-      35%      { transform: rotate(1.9deg) translateX(3px) scaleX(1.025); }
-      70%      { transform: rotate(-1.7deg) translateX(-3px) scaleX(0.98); }
-    }
-
-    @keyframes bgNefes {
-      0%, 100% { transform: translateY(0px) scaleY(1); }
-      50%      { transform: translateY(-3px) scaleY(1.007); }
-    }
-
-    @keyframes bgSacSalla {
-      0%, 100% { transform: rotate(0deg) translateX(0px); }
-      30%      { transform: rotate(1.6deg) translateX(2.5px); }
-      75%      { transform: rotate(-1.8deg) translateX(-2.5px); }
-    }
-
-    @keyframes bgKupeSalla {
-      0%, 100% { transform: rotate(0deg); }
-      30%      { transform: rotate(7deg); }
-      70%      { transform: rotate(-6deg); }
-    }
-
-    @keyframes bgElHareket {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50%      { transform: translateY(-5px) rotate(-1.5deg); }
-    }
-
-    @keyframes bgKureYukariAsagi {
-      0%, 100% { transform: translateY(0px); }
-      50%      { transform: translateY(-5.5px); }
+    @keyframes birdgirlSmoothIdle {
+      0%, 100% { transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg); }
+      50%      { transform: translateY(-7px) scaleX(1.012) scaleY(1.015) rotate(0.45deg); }
     }
 
     @media (max-width: 640px) {
@@ -290,7 +222,6 @@
     .ayar-satir { display: flex; align-items: center; justify-content: space-between; background: var(--slot-bg); border: 2px solid var(--outline); border-radius: 14px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
     .modal-kapat { font-family: inherit; padding: 10px; border-radius: 14px; border: 2.5px solid var(--outline); background: var(--yellow-btn); color: var(--outline); font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
 
-    /* İSİM EKRANI - Adınıgir.png + FALLBACK */
     #isimEkrani {
       min-height: calc(100vh - 32px);
       display: none;
@@ -529,12 +460,7 @@
   <section class="ekran" id="girisEkrani">
     <div class="baslik-satiri">
       <div class="birdgirl-sahne" id="birdgirlSahne" aria-hidden="true">
-        <div class="bg-parca bg-tuller"></div>
-        <div class="bg-parca bg-govde"></div>
-        <div class="bg-parca bg-sac"></div>
-        <div class="bg-parca bg-kupe"></div>
-        <div class="bg-parca bg-el"></div>
-        <div class="bg-parca bg-tac-kure"></div>
+        <img src="Birdgirl.png" alt="" class="birdgirl-img" onerror="this.parentElement.style.display='none'" />
       </div>
       <div class="baslik-png-kutu">
         <img src="Oyunadı.png" alt="Zeze's Dress Up" />
@@ -590,7 +516,7 @@
       <div class="modal-govde">
         <div class="ayar-satir"><span>Sabit & Dokunuş Işıltıları</span><input type="checkbox" id="pariltiToggle" checked onchange="pariltiDurumDegistir(this.checked)" /></div>
         <div class="ayar-satir"><span>Sahne Parıltısı</span><input type="checkbox" id="sahnePariltiToggle" checked onchange="sahnePariltiDegistir(this.checked)" /></div>
-        <div class="ayar-satir"><span>Rüzgâr & İdle Animasyonu</span><input type="checkbox" id="animasyonToggle" checked onchange="animasyonDurumDegistir(this.checked)" /></div>
+        <div class="ayar-satir"><span>Nefes Animasyonu</span><input type="checkbox" id="animasyonToggle" checked onchange="animasyonDurumDegistir(this.checked)" /></div>
         <button type="button" class="modal-kapat" onclick="ayarlarKapat()">Tamam</button>
       </div>
     </div>
@@ -663,7 +589,6 @@
       ] }
     ];
 
-    // Ayakkabılar pantolon/etek (Alt) altında kalsın diye sıra güncellendi
     const CIZIM_SIRASI = [
       "Ten", "Çorap", "Ayakkabı", "Alt", "Üst",
       "Göz", "İris", "Kaş", "Burun", "Dudak", "Küpe", "Saç"
@@ -685,7 +610,6 @@
       { ad: "İnci",       daire: "#f7f3fa", ton: "#f3eef8", parlaklik: 1.52 }
     ];
 
-    // Beyaza kaçmadan doygun ve okunaklı pastel iris tonları
     const PASTEL_IRIS_TONLARI = [
       { ad: "Orijinal",    daire: "#6b8fd4", ton: null,      parlaklik: 1 },
       { ad: "Buz Mavisi",  daire: "#5fa8dc", ton: "#68aee0", parlaklik: 0.92 },
@@ -1103,78 +1027,36 @@
       targetCtx.drawImage(irisCanvas, 0, 0);
     }
 
-    function katmanGrubunuCiz(katmanListesi, hedefCtx, opts = {}) {
-      const {
-        offsetX = 0,
-        offsetY = 0,
-        scaleX = 1,
-        scaleY = 1,
-        rotation = 0,
-        pivotX = CANVAS_W * 0.5,
-        pivotY = CANVAS_H * 0.22
-      } = opts;
-
-      const gozSecIdx = secili["Göz"];
-      const gozParca = (gozSecIdx !== undefined && gozSecIdx >= 0) ? (yuklenenler["Göz"] || [])[gozSecIdx] : null;
-
-      hedefCtx.save();
-      hedefCtx.translate(pivotX + offsetX, pivotY + offsetY);
-      hedefCtx.rotate(rotation);
-      hedefCtx.scale(scaleX, scaleY);
-      hedefCtx.translate(-pivotX, -pivotY);
-
-      for (const katAd of katmanListesi) {
-        const secIdx = secili[katAd];
-        if (secIdx === undefined || secIdx < 0) continue;
-        const parca = (yuklenenler[katAd] || [])[secIdx];
-        if (!parca || !parca.img) continue;
-
-        if (katAd === "Saç") {
-          pastelSacCiz(hedefCtx, parca.img, PASTEL_SAC_TONLARI[aktifSacRenkIdx]);
-        } else if (katAd === "İris") {
-          irisCiz(hedefCtx, parca.img, gozParca ? gozParca.img : null, PASTEL_IRIS_TONLARI[aktifIrisRenkIdx]);
-        } else {
-          hedefCtx.drawImage(parca.img, 0, 0, birlesikCanvas.width, birlesikCanvas.height);
-        }
-      }
-      hedefCtx.restore();
-    }
-
     function birlesikKarakteriOlustur(zamanMs = 0) {
       birlesikCtx.clearRect(0, 0, birlesikCanvas.width, birlesikCanvas.height);
       yumusakAyarla(birlesikCtx);
 
-      const t = animasyonAktif ? zamanMs * 0.0022 : 0;
-      const nefes = animasyonAktif ? Math.sin(t) : 0;
-      const ruzgar = animasyonAktif ? Math.sin(t * 0.75 + 0.8) : 0;
+      const nefes = animasyonAktif ? Math.sin(zamanMs * 0.002) : 0;
+      const offsetY = nefes * 3.5;
+      const scaleX = 1 + nefes * 0.003;
+      const scaleY = 1 - nefes * 0.0035;
+      const pivotX = CANVAS_W * 0.5;
+      const pivotY = CANVAS_H * 0.92;
 
-      const govdeKatmanlari = ["Ten", "Çorap", "Ayakkabı", "Alt", "Üst"];
-      const yuzKatmanlari = ["Göz", "İris", "Kaş", "Burun", "Dudak", "Küpe"];
-      const sacKatmanlari = ["Saç"];
+      const gozSecIdx = secili["Göz"];
+      const gozParca = (gozSecIdx !== undefined && gozSecIdx >= 0) ? (yuklenenler["Göz"] || [])[gozSecIdx] : null;
 
-      katmanGrubunuCiz(govdeKatmanlari, birlesikCtx, {
-        offsetY: nefes * 4,
-        scaleX: 1 + nefes * 0.003,
-        scaleY: 1 - nefes * 0.004,
-        pivotX: CANVAS_W * 0.5,
-        pivotY: CANVAS_H * 0.92
-      });
+      birlesikCtx.save();
+      birlesikCtx.translate(pivotX, pivotY + offsetY);
+      birlesikCtx.scale(scaleX, scaleY);
+      birlesikCtx.translate(-pivotX, -pivotY);
 
-      katmanGrubunuCiz(yuzKatmanlari, birlesikCtx, {
-        offsetX: ruzgar * 2.2,
-        offsetY: nefes * 5.5,
-        rotation: ruzgar * 0.006,
-        pivotX: CANVAS_W * 0.5,
-        pivotY: CANVAS_H * 0.22
-      });
+      for (const katAd of CIZIM_SIRASI) {
+        const secIdx = secili[katAd];
+        if (secIdx === undefined || secIdx < 0) continue;
+        const parca = (yuklenenler[katAd] || [])[secIdx];
+        if (!parca || !parca.img) continue;
+        if (katAd === "Saç") pastelSacCiz(birlesikCtx, parca.img, PASTEL_SAC_TONLARI[aktifSacRenkIdx]);
+        else if (katAd === "İris") irisCiz(birlesikCtx, parca.img, gozParca ? gozParca.img : null, PASTEL_IRIS_TONLARI[aktifIrisRenkIdx]);
+        else birlesikCtx.drawImage(parca.img, 0, 0, birlesikCanvas.width, birlesikCanvas.height);
+      }
 
-      katmanGrubunuCiz(sacKatmanlari, birlesikCtx, {
-        offsetX: ruzgar * 8,
-        offsetY: (animasyonAktif ? Math.cos(t * 1.5) : 0) * 3,
-        rotation: ruzgar * 0.022,
-        pivotX: CANVAS_W * 0.5,
-        pivotY: CANVAS_H * 0.14
-      });
+      birlesikCtx.restore();
     }
 
     function karakteriCiz() {
