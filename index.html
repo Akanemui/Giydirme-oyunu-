@@ -536,7 +536,7 @@
         "Ayakkabi1.png", "Ayakkabi2.png", "Ayakkabi3.png", "Ayakkabi4.png", "Ayakkabi5.png", "Ayakkabi12.png",
         "Ayakkabı1.png", "Ayakkabı2.png", "Ayakkabı3.png", "Ayakkabı4.png", "Ayakkabı5.png",
         "ayakkabi1.png", "ayakkabi2.png", "ayakkabi3.png", "ayakkabı1.png", "ayakkabı2.png",
-        "Ayakkabi1.PNG", "Ayakkabi2.PNG", "Ayakkabı1.PNG", "Ayakkabı2.PNG"
+        "Ayakkabi1.PNG", "Ayakkabi2.PNG", "Ayakkabi1.PNG", "Ayakkabi2.PNG"
       ] }
     ];
 
@@ -610,6 +610,7 @@
     const yuklenenler = {}, secili = {};
     let aktifKategori = "Ten", aktifSayfa = 0, aktifSacRenkIdx = 0, aktifIrisRenkIdx = 0, yuklendi = false;
     let kameraModu = "oto";
+    let kirpikInceY = 0;
     let sonTozZaman = 0, sonTozX = 0, sonTozY = 0;
 
     function ekranGoster(hedef) {
@@ -644,7 +645,7 @@
       localStorage.removeItem("zeze_isim");
       document.getElementById("girisIsimInput").value = "";
       document.getElementById("karakterAdi").value = "Zeze";
-      aktifKategori = "Ten"; aktifSayfa = 0; aktifSacRenkIdx = 0; aktifIrisRenkIdx = 0; kameraModu = "oto";
+      aktifKategori = "Ten"; aktifSayfa = 0; aktifSacRenkIdx = 0; aktifIrisRenkIdx = 0; kirpikInceY = 0; kameraModu = "oto";
       if (yuklendi) {
         for (const k of KATEGORILER) secili[k.ad] = varsayilanSecim(k, yuklenenler[k.ad] || []);
         renkPaletiOlustur(); paletGorunurluguGuncelle(); kameraDugmeleriniGuncelle(); dolabiCiz(); karakteriCiz();
@@ -810,11 +811,12 @@
     }
 
     function paletGorunurluguGuncelle() {
-      const acik = aktifKategori === "Saç" || aktifKategori === "İris";
+      const acik = aktifKategori === "Saç" || aktifKategori === "İris" || aktifKategori === "Kirpik";
       document.getElementById("sacPaletKutu").classList.toggle("acik", acik);
-      document.getElementById("paletBaslik").textContent = aktifKategori === "İris"
-        ? "İris Rengi (Pastel Tonlar)"
-        : "Saç Rengi (Pastel Tonlar)";
+      document.getElementById("paletBaslik").textContent =
+        aktifKategori === "İris" ? "İris Rengi (Pastel Tonlar)" :
+        aktifKategori === "Kirpik" ? "Kirpik Konum İnce Ayarı" :
+        "Saç Rengi (Pastel Tonlar)";
     }
 
     function sekmeMenusuOlustur() {
@@ -873,6 +875,27 @@
 
     function renkPaletiOlustur() {
       const palet = document.getElementById("sacRenkPaleti"); palet.innerHTML = "";
+      if (aktifKategori === "Kirpik") {
+        [
+          { yazi: "▲ Yukarı", fark: -2 },
+          { yazi: "Sıfırla", fark: 0 },
+          { yazi: "▼ Aşağı", fark: 2 }
+        ].forEach((b) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hap-btn";
+          btn.style.border = "2px solid var(--outline)";
+          btn.style.background = "#fff";
+          btn.textContent = b.yazi;
+          btn.addEventListener("click", () => {
+            kirpikInceY = b.fark === 0 ? 0 : kirpikInceY + b.fark;
+            karakteriCiz();
+          });
+          palet.appendChild(btn);
+        });
+        return;
+      }
+
       const irisModu = aktifKategori === "İris";
       const liste = irisModu ? PASTEL_IRIS_TONLARI : PASTEL_SAC_TONLARI;
       const aktifIdx = irisModu ? aktifIrisRenkIdx : aktifSacRenkIdx;
@@ -966,29 +989,54 @@
       targetCtx.drawImage(irisCanvas, 0, 0);
     }
 
-    function katmanSiniriniBul(img) {
+    function gozKapagiAnalizEt(img, solYari) {
       const tmp = document.createElement("canvas");
       tmp.width = CANVAS_W; tmp.height = CANVAS_H;
       const tctx = tmp.getContext("2d");
       yumusakAyarla(tctx);
       tctx.drawImage(img, 0, 0, CANVAS_W, CANVAS_H);
       const data = tctx.getImageData(0, 0, CANVAS_W, CANVAS_H).data;
-      let minX = CANVAS_W, minY = CANVAS_H, maxX = -1, maxY = -1;
-      for (let y = 0; y < CANVAS_H; y += 3) {
-        for (let x = 0; x < CANVAS_W; x += 3) {
-          if (data[(y * CANVAS_W + x) * 4 + 3] > 28) {
-            if (x < minX) minX = x; if (y < minY) minY = y;
-            if (x > maxX) maxX = x; if (y > maxY) maxY = y;
+
+      const xBas = solYari ? 0 : Math.floor(CANVAS_W * 0.5);
+      const xBit = solYari ? Math.floor(CANVAS_W * 0.5) : CANVAS_W;
+
+      let minX = CANVAS_W, maxX = -1, minY = CANVAS_H, maxY = -1;
+      const sutunUstY = new Map();
+
+      for (let x = xBas; x < xBit; x++) {
+        for (let y = 0; y < CANVAS_H; y++) {
+          const idx = (y * CANVAS_W + x) * 4;
+          const a = data[idx + 3];
+          if (a > 40) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+            if (!sutunUstY.has(x)) sutunUstY.set(x, y);
           }
         }
       }
+
       if (maxX <= minX || maxY <= minY) return null;
+
+      const w = maxX - minX;
+      const h = maxY - minY;
+      const icX = solYari ? Math.round(maxX - w * 0.15) : Math.round(minX + w * 0.15);
+      const disX = solYari ? Math.round(minX + w * 0.15) : Math.round(maxX - w * 0.15);
+      const ortaX = Math.round((minX + maxX) * 0.5);
+
+      const yIc = sutunUstY.get(icX) ?? minY;
+      const yDis = sutunUstY.get(disX) ?? minY;
+      const yTepe = sutunUstY.get(ortaX) ?? minY;
+
+      const aci = Math.atan2(yDis - yIc, disX - icX);
+
       return {
-        minX, minY, maxX, maxY,
-        w: maxX - minX,
-        h: maxY - minY,
+        minX, maxX, minY, maxY,
+        w, h,
         cx: (minX + maxX) * 0.5,
-        cy: (minY + maxY) * 0.5
+        yTepe,
+        aci
       };
     }
 
@@ -1003,26 +1051,31 @@
         return;
       }
 
-      const gozBox = katmanSiniriniBul(gozImg);
-      const kirpikBox = katmanSiniriniBul(kirpikImg);
-      if (!gozBox || !kirpikBox) {
+      [true, false].forEach((solYari) => {
+        const goz = gozKapagiAnalizEt(gozImg, solYari);
+        const kirpik = gozKapagiAnalizEt(kirpikImg, solYari);
+        if (!goz || !kirpik) return;
+
+        const olcekX = Math.max(0.78, Math.min(1.28, (goz.w * 1.04) / kirpik.w));
+        const olcekY = Math.max(0.78, Math.min(1.25, olcekX));
+        const aciFarki = Math.max(-0.22, Math.min(0.22, (goz.aci - kirpik.aci) * 0.75));
+
+        const hedefX = goz.cx;
+        const hedefY = goz.yTepe + kirpikInceY;
+
+        kirpikCtx.save();
+        kirpikCtx.beginPath();
+        if (solYari) kirpikCtx.rect(0, 0, CANVAS_W * 0.5, CANVAS_H);
+        else kirpikCtx.rect(CANVAS_W * 0.5, 0, CANVAS_W * 0.5, CANVAS_H);
+        kirpikCtx.clip();
+
+        kirpikCtx.translate(hedefX, hedefY);
+        kirpikCtx.rotate(aciFarki);
+        kirpikCtx.scale(olcekX, olcekY);
+        kirpikCtx.translate(-kirpik.cx, -kirpik.yTepe);
         kirpikCtx.drawImage(kirpikImg, 0, 0, CANVAS_W, CANVAS_H);
-        targetCtx.drawImage(kirpikCanvas, 0, 0);
-        return;
-      }
-
-      const olcekX = Math.max(0.86, Math.min(1.16, gozBox.w / kirpikBox.w));
-      const olcekY = Math.max(0.86, Math.min(1.14, olcekX));
-      const hedefX = gozBox.cx;
-      const hedefY = gozBox.minY + gozBox.h * 0.14;
-      const kaynakY = kirpikBox.minY + kirpikBox.h * 0.24;
-
-      kirpikCtx.save();
-      kirpikCtx.translate(hedefX, hedefY);
-      kirpikCtx.scale(olcekX, olcekY);
-      kirpikCtx.translate(-kirpikBox.cx, -kaynakY);
-      kirpikCtx.drawImage(kirpikImg, 0, 0, CANVAS_W, CANVAS_H);
-      kirpikCtx.restore();
+        kirpikCtx.restore();
+      });
 
       targetCtx.drawImage(kirpikCanvas, 0, 0);
     }
@@ -1098,7 +1151,7 @@
       document.getElementById("sifirlaBtn").classList.add("aktif");
       document.getElementById("rastgeleBtn").classList.remove("aktif");
       for (const k of KATEGORILER) secili[k.ad] = varsayilanSecim(k, yuklenenler[k.ad] || []);
-      aktifSacRenkIdx = 0; aktifIrisRenkIdx = 0; renkPaletiOlustur(); dolabiCiz(); karakteriCiz();
+      aktifSacRenkIdx = 0; aktifIrisRenkIdx = 0; kirpikInceY = 0; renkPaletiOlustur(); dolabiCiz(); karakteriCiz();
     });
     document.getElementById("indirBtn").addEventListener("click", () => {
       birlesikKarakteriOlustur();
