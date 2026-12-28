@@ -102,17 +102,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 26px;
-      overflow: hidden;
       filter: drop-shadow(0 12px 20px rgba(90, 60, 58, 0.2));
       user-select: none;
       pointer-events: none;
+      transition: opacity 0.25s ease;
     }
 
-    .birdgirl-video {
+    .birdgirl-sahne.anim-durdu {
+      opacity: 0.65;
+    }
+
+    .birdgirl-gif {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
 
@@ -463,17 +466,13 @@
   <section class="ekran" id="girisEkrani">
     <div class="baslik-satiri">
       <div class="birdgirl-sahne" id="birdgirlSahne" aria-hidden="true">
-        <video
-          id="birdgirlVideo"
-          class="birdgirl-video"
-          src="Birdgirl.mp4"
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="metadata"
+        <img
+          id="birdgirlGif"
+          class="birdgirl-gif"
+          src="karakter_idle_seffaf.gif"
+          alt=""
           onerror="this.parentElement.style.display='none'"
-        ></video>
+        />
       </div>
       <div class="baslik-png-kutu">
         <img src="Oyunadı.png" alt="Zeze's Dress Up" />
@@ -675,11 +674,6 @@
       document.getElementById("isimEkrani").style.display = hedef === "isim" ? "flex" : "none";
       document.getElementById("yukleniyorEkrani").style.display = hedef === "yukleniyor" ? "flex" : "none";
       document.getElementById("oyunEkrani").style.display = hedef === "oyun" ? "block" : "none";
-      const vid = document.getElementById("birdgirlVideo");
-      if (vid) {
-        if (hedef === "giris" && animasyonAktif) vid.play().catch(() => {});
-        else vid.pause();
-      }
     }
 
     function anaMenuyeDon() {
@@ -694,11 +688,7 @@
 
     function animasyonDurumDegistir(acik) {
       animasyonAktif = acik;
-      const vid = document.getElementById("birdgirlVideo");
-      if (vid) {
-        if (acik) vid.play().catch(() => {});
-        else vid.pause();
-      }
+      document.getElementById("birdgirlSahne").classList.toggle("anim-durdu", !acik);
     }
 
     function varsayilanSecim(k, liste) {
