@@ -604,7 +604,7 @@
 
     const CIZIM_SIRASI = [
       "Ten", "Çorap", "Ayakkabı", "Alt", "Elbise", "Üst",
-      "Göz", "İris", "Kaş", "Burun", "Dudak", "Küpe", "Saç"
+      "Göz", "İris", "Kaş", "Burun", "Dudak", "Saç", "Küpe"
     ];
 
     const YUZ_KATEGORILERI = new Set(["Göz", "İris", "Kaş", "Burun", "Dudak", "Küpe"]);
@@ -613,15 +613,15 @@
 
     const PASTEL_SAC_TONLARI = [
       { ad: "Orijinal",   daire: "#b68f80", ton: null,      parlaklik: 1 },
-      { ad: "Toz Pembe",  daire: "#ffc4dc", ton: "#ffbed9", parlaklik: 1.38 },
-      { ad: "Sakura",     daire: "#ffe0ed", ton: "#ffd9e9", parlaklik: 1.46 },
-      { ad: "Lavanta",    daire: "#e4d2ff", ton: "#dec9ff", parlaklik: 1.42 },
-      { ad: "Buz Mavisi", daire: "#cbeeff", ton: "#c2eaff", parlaklik: 1.44 },
-      { ad: "Nane",       daire: "#ccf6e6", ton: "#c4f3e1", parlaklik: 1.42 },
-      { ad: "Krem Sarı",  daire: "#fff2c2", ton: "#ffeeB3", parlaklik: 1.46 },
-      { ad: "Şeftali",    daire: "#ffd9c4", ton: "#ffd1b8", parlaklik: 1.42 },
-      { ad: "Sütlü Bal",  daire: "#edd1b5", ton: "#e8c8a7", parlaklik: 1.34 },
-      { ad: "İnci",       daire: "#f7f3fa", ton: "#f3eef8", parlaklik: 1.52 }
+      { ad: "Toz Pembe",  daire: "#ffc4dc", ton: "#ff9bc6", parlaklik: 1.06 },
+      { ad: "Sakura",     daire: "#ffe0ed", ton: "#ffc2dc", parlaklik: 1.12 },
+      { ad: "Lavanta",    daire: "#e4d2ff", ton: "#cbb0fa", parlaklik: 1.08 },
+      { ad: "Buz Mavisi", daire: "#cbeeff", ton: "#9fdcff", parlaklik: 1.08 },
+      { ad: "Nane",       daire: "#ccf6e6", ton: "#9ce6cb", parlaklik: 1.06 },
+      { ad: "Krem Sarı",  daire: "#fff2c2", ton: "#f6dc88", parlaklik: 1.12 },
+      { ad: "Şeftali",    daire: "#ffd9c4", ton: "#f8b998", parlaklik: 1.08 },
+      { ad: "Sütlü Bal",  daire: "#edd1b5", ton: "#d8b48e", parlaklik: 1.02 },
+      { ad: "İnci",       daire: "#f7f3fa", ton: "#e6dced", parlaklik: 1.18 }
     ];
 
     const PASTEL_IRIS_TONLARI = [
@@ -994,11 +994,11 @@
       sacCtx.clearRect(0, 0, sacCanvas.width, sacCanvas.height);
       yumusakAyarla(sacCtx);
       sacCtx.globalCompositeOperation = "source-over";
-      sacCtx.filter = "brightness(" + r.parlaklik + ") saturate(0.75)";
+      sacCtx.filter = "brightness(" + r.parlaklik + ") saturate(0.95)";
       sacCtx.drawImage(img, 0, 0, sacCanvas.width, sacCanvas.height);
       sacCtx.filter = "none";
-      sacCtx.globalCompositeOperation = "screen"; sacCtx.globalAlpha = 0.62; sacCtx.fillStyle = r.ton; sacCtx.fillRect(0, 0, sacCanvas.width, sacCanvas.height);
-      sacCtx.globalCompositeOperation = "lighten"; sacCtx.globalAlpha = 0.45; sacCtx.fillStyle = r.ton; sacCtx.fillRect(0, 0, sacCanvas.width, sacCanvas.height);
+      sacCtx.globalCompositeOperation = "multiply"; sacCtx.globalAlpha = 0.72; sacCtx.fillStyle = r.ton; sacCtx.fillRect(0, 0, sacCanvas.width, sacCanvas.height);
+      sacCtx.globalCompositeOperation = "screen"; sacCtx.globalAlpha = 0.14; sacCtx.fillStyle = r.ton; sacCtx.fillRect(0, 0, sacCanvas.width, sacCanvas.height);
       sacCtx.globalAlpha = 1; sacCtx.globalCompositeOperation = "destination-in"; sacCtx.drawImage(img, 0, 0, sacCanvas.width, sacCanvas.height);
       targetCtx.drawImage(sacCanvas, 0, 0);
     }
