@@ -272,9 +272,32 @@
     }
     .devam-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--outline); }
 
-    #oyunEkrani { display: none; min-height: calc(100vh - 32px); }
+    #oyunEkrani { display: none; min-height: calc(100vh - 32px); position: relative; }
+    .home-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 3px solid var(--outline);
+      background: linear-gradient(180deg, #fff6fa 0%, #ffd8e8 100%);
+      color: var(--outline);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 0 3px var(--mint-trim), 0 4px 0 var(--outline);
+      transition: transform 0.12s ease;
+    }
+    .home-btn:hover { transform: translateY(-2px); }
+    .home-btn:active { transform: translateY(2px); box-shadow: 0 0 0 3px var(--mint-trim), 0 2px 0 var(--outline); }
+
     .oyun-alani { max-width: 1120px; min-height: calc(100vh - 32px); margin: 0 auto; display: grid; grid-template-columns: minmax(330px, 470px) 1fr; gap: 22px; align-items: center; }
-    @media (max-width: 840px) { .oyun-alani { grid-template-columns: 1fr; gap: 18px; min-height: auto; } }
+    @media (max-width: 840px) { .oyun-alani { grid-template-columns: 1fr; gap: 18px; min-height: auto; padding-top: 44px; } }
 
     .dolap-sarmal { display: flex; align-items: stretch; filter: drop-shadow(var(--shadow-soft)); }
     .sekmeler { display: flex; flex-direction: column; gap: 6px; padding: 26px 0; margin-right: -3px; z-index: 2; max-height: 640px; overflow-y: auto; scrollbar-width: none; }
@@ -450,6 +473,8 @@
   </div>
 
   <section class="ekran" id="oyunEkrani">
+    <button type="button" class="home-btn" id="homeBtn" onclick="anaMenuyeDon()" title="Ana Menü">🏠 Home</button>
+
     <div class="oyun-alani">
       <div class="dolap-sarmal">
         <div class="sekmeler" id="sekmeListesi"></div>
@@ -485,7 +510,7 @@
           <button type="button" class="kaydet-btn" id="indirBtn">💾</button>
         </div>
         <div class="palet-kutu" id="sacPaletKutu">
-          <div class="palet-baslik">Saç Rengi (Pastel Tonlar)</div>
+          <div class="palet-baslik" id="paletBaslik">Saç Rengi (Pastel Tonlar)</div>
           <div class="renk-daireleri" id="sacRenkPaleti"></div>
         </div>
         <div class="durum-bilgi" id="durum">Parçalar yükleniyor...</div>
@@ -496,26 +521,27 @@
   <script>
     const KATEGORILER = [
       { ad: "Ten",      sekmeRenk: "#f4d5c3", bosSecenek: false, adaylar: ["Ten1.png", "Ten2.png", "Ten3.png", "Ten4.png", "Ten5.png", "Ten6.png", "ten1.png", "ten2.png", "ten3.png", "ten4.png", "ten5.png", "ten6.png"] },
-      { ad: "Göz",      sekmeRenk: "#fbd6e6", bosSecenek: false, adaylar: ["Goz1.png", "Goz2.png", "Goz3.png", "Göz1.png", "Göz2.png", "Göz3.png", "goz1.png", "goz2.png"] },
-      { ad: "Kirpik",   sekmeRenk: "#e8d6f5", bosSecenek: false, adaylar: ["Kirpik1.png", "Kirpik2.png", "Kirpik3.png", "kirpik1.png", "kirpik2.png", "kirpik3.png"] },
+      { ad: "Göz",      sekmeRenk: "#fbd6e6", bosSecenek: false, adaylar: ["Goz1.png", "Goz2.png", "Goz3.png", "Göz1.png", "Göz2.png", "Göz3.png", "Göz4.png", "Göz5.png", "goz1.png", "goz2.png"] },
+      { ad: "İris",     sekmeRenk: "#bfe3ff", bosSecenek: true,  adaylar: ["İris1.png", "İris2.png", "Iris1.png", "Iris2.png", "iris1.png", "iris2.png"] },
+      { ad: "Kirpik",   sekmeRenk: "#e8d6f5", bosSecenek: false, adaylar: ["Kirpik1.png", "Kirpik2.png", "Kirpik3.png", "Kirpik4.png", "kirpik1.png", "kirpik2.png", "kirpik3.png", "kirpik4.png"] },
       { ad: "Kaş",      sekmeRenk: "#f3decb", bosSecenek: false, adaylar: ["Kas1.png", "Kas2.png", "Kas3.png", "Kaş1.png", "Kaş2.png", "Kaş3.png", "kas1.png", "kas2.png"] },
       { ad: "Burun",    sekmeRenk: "#f7e3d4", bosSecenek: false, adaylar: ["Burun1.png", "Burun2.png", "Burun3.png", "burun1.png", "burun2.png"] },
       { ad: "Dudak",    sekmeRenk: "#f9c6cf", bosSecenek: false, adaylar: ["Dudak1.png", "Dudak2.png", "Dudak3.png", "dudak1.png", "dudak2.png", "dudak3.png"] },
       { ad: "Küpe",     sekmeRenk: "#c8ebf5", bosSecenek: true,  adaylar: ["Kupe1.png", "Kupe2.png", "Küpe1.png", "Küpe2.png", "kupe1.png"] },
       { ad: "Saç",      sekmeRenk: "#fbd2b8", bosSecenek: false, adaylar: ["Sac1.png", "Sac2.png", "Sac3.png", "Saç1.png", "Saç2.png", "Saç3.png", "sac1.png", "sac2.png"] },
-      { ad: "Üst",      sekmeRenk: "#f8cde3", bosSecenek: false, adaylar: ["Ust1.png", "Ust2.png", "Ust3.png", "Üst1.png", "Üst2.png", "Üst3.png", "Üst4.png", "Üst5.png"] },
-      { ad: "Alt",      sekmeRenk: "#dcd5f7", bosSecenek: false, adaylar: ["Alt1.png", "Alt2.png", "Alt3.png", "Etek1.png", "Etek2.png", "Etek3.png", "etek1.png", "etek2.png", "etek3.png"] },
+      { ad: "Üst",      sekmeRenk: "#f8cde3", bosSecenek: false, adaylar: ["Ust1.png", "Ust2.png", "Ust3.png", "Üst1.png", "Üst2.png", "Üst3.png", "Üst4.png", "Üst5.png", "Üst6.png", "ust1.png", "ust2.png"] },
+      { ad: "Alt",      sekmeRenk: "#dcd5f7", bosSecenek: false, adaylar: ["Alt1.png", "Alt2.png", "Alt3.png", "Etek1.png", "Etek2.png", "Etek3.png", "etek3.png", "Etek4.png", "Etek5.png", "Pantolon1.png", "etek1.png", "etek2.png"] },
       { ad: "Çorap",    sekmeRenk: "#fbf0b9", bosSecenek: false, adaylar: ["Corap1.png", "Corap2.png", "Corap3.png", "Çorap1.png", "Çorap2.png", "Çorap3.png", "corap1.png"] },
       { ad: "Ayakkabı", sekmeRenk: "#cbeed6", bosSecenek: false, adaylar: ["Ayakkabi1.png", "Ayakkabi2.png", "Ayakkabi12.png", "Ayakkabı1.png", "Ayakkabı2.png", "ayakkabi1.png", "ayakkabi2.png"] }
     ];
 
     const CIZIM_SIRASI = [
       "Ten", "Çorap", "Alt", "Üst", "Ayakkabı",
-      "Göz", "Kirpik", "Kaş", "Burun", "Dudak", "Küpe", "Saç"
+      "Göz", "İris", "Kirpik", "Kaş", "Burun", "Dudak", "Küpe", "Saç"
     ];
 
-    const YUZ_KATEGORILERI = new Set(["Göz", "Kirpik", "Kaş", "Burun", "Dudak", "Küpe"]);
-    const CIKARILABILIR_KATEGORILER = new Set(["Küpe", "Üst", "Alt", "Çorap", "Ayakkabı"]);
+    const YUZ_KATEGORILERI = new Set(["Göz", "İris", "Kirpik", "Kaş", "Burun", "Dudak", "Küpe"]);
+    const CIKARILABILIR_KATEGORILER = new Set(["İris", "Küpe", "Üst", "Alt", "Çorap", "Ayakkabı"]);
 
     const PASTEL_SAC_TONLARI = [
       { ad: "Orijinal",   daire: "#b68f80", ton: null,      parlaklik: 1 },
@@ -530,6 +556,18 @@
       { ad: "İnci",       daire: "#f7f3fa", ton: "#f3eef8", parlaklik: 1.52 }
     ];
 
+    const PASTEL_IRIS_TONLARI = [
+      { ad: "Orijinal",   daire: "#9ec8ff", ton: null,      parlaklik: 1 },
+      { ad: "Buz Mavisi", daire: "#c6ecff", ton: "#bce9ff", parlaklik: 1.32 },
+      { ad: "Lavanta",    daire: "#e2d0ff", ton: "#dcc7ff", parlaklik: 1.30 },
+      { ad: "Sakura",     daire: "#ffd6e7", ton: "#ffcce2", parlaklik: 1.32 },
+      { ad: "Nane",       daire: "#c8f5e5", ton: "#bff2e0", parlaklik: 1.28 },
+      { ad: "Şeftali",    daire: "#ffd8c2", ton: "#ffd0b5", parlaklik: 1.30 },
+      { ad: "Bal Sarısı", daire: "#fff0ba", ton: "#ffeba8", parlaklik: 1.32 },
+      { ad: "Adaçayı",    daire: "#d7ecd8", ton: "#cfe8d0", parlaklik: 1.26 },
+      { ad: "Lila Gri",   daire: "#e6e2f2", ton: "#dfd9ef", parlaklik: 1.34 }
+    ];
+
     const ISILTI_RENKLERI = ["#9be39b", "#ff8ec2", "#ffe680"];
     const SAYFA_BOYUTU = 12;
     const CANVAS_W = 1200;
@@ -541,6 +579,14 @@
     sacCanvas.width = CANVAS_W; sacCanvas.height = CANVAS_H;
     const sacCtx = sacCanvas.getContext("2d");
 
+    const irisCanvas = document.createElement("canvas");
+    irisCanvas.width = CANVAS_W; irisCanvas.height = CANVAS_H;
+    const irisCtx = irisCanvas.getContext("2d");
+
+    const gozMaskeCanvas = document.createElement("canvas");
+    gozMaskeCanvas.width = CANVAS_W; gozMaskeCanvas.height = CANVAS_H;
+    const gozMaskeCtx = gozMaskeCanvas.getContext("2d");
+
     const birlesikCanvas = document.createElement("canvas");
     birlesikCanvas.width = CANVAS_W; birlesikCanvas.height = CANVAS_H;
     const birlesikCtx = birlesikCanvas.getContext("2d");
@@ -551,7 +597,7 @@
     }
 
     const yuklenenler = {}, secili = {};
-    let aktifKategori = "Ten", aktifSayfa = 0, aktifSacRenkIdx = 0, yuklendi = false;
+    let aktifKategori = "Ten", aktifSayfa = 0, aktifSacRenkIdx = 0, aktifIrisRenkIdx = 0, yuklendi = false;
     let kameraModu = "oto";
     let sonTozZaman = 0, sonTozX = 0, sonTozY = 0;
 
@@ -560,6 +606,11 @@
       document.getElementById("isimEkrani").style.display = hedef === "isim" ? "flex" : "none";
       document.getElementById("yukleniyorEkrani").style.display = hedef === "yukleniyor" ? "flex" : "none";
       document.getElementById("oyunEkrani").style.display = hedef === "oyun" ? "block" : "none";
+    }
+
+    function anaMenuyeDon() {
+      periTozuPatlat(window.innerWidth / 2, 90, 20);
+      ekranGoster("giris");
     }
 
     function ayarlarAc() { document.getElementById("ayarlarModal").classList.add("acik"); }
@@ -582,10 +633,10 @@
       localStorage.removeItem("zeze_isim");
       document.getElementById("girisIsimInput").value = "";
       document.getElementById("karakterAdi").value = "Zeze";
-      aktifKategori = "Ten"; aktifSayfa = 0; aktifSacRenkIdx = 0; kameraModu = "oto";
+      aktifKategori = "Ten"; aktifSayfa = 0; aktifSacRenkIdx = 0; aktifIrisRenkIdx = 0; kameraModu = "oto";
       if (yuklendi) {
         for (const k of KATEGORILER) secili[k.ad] = varsayilanSecim(k, yuklenenler[k.ad] || []);
-        sacPaletiOlustur(); paletGorunurluguGuncelle(); kameraDugmeleriniGuncelle(); dolabiCiz(); karakteriCiz();
+        renkPaletiOlustur(); paletGorunurluguGuncelle(); kameraDugmeleriniGuncelle(); dolabiCiz(); karakteriCiz();
       }
       periTozuPatlat(window.innerWidth / 2, window.innerHeight / 2, 36);
     }
@@ -743,11 +794,17 @@
         yuklenenler[k.ad] = liste;
         secili[k.ad] = varsayilanSecim(k, liste);
       }
-      sekmeMenusuOlustur(); sacPaletiOlustur(); paletGorunurluguGuncelle(); kameraDugmeleriniGuncelle(); dolabiCiz(); karakteriCiz();
+      sekmeMenusuOlustur(); renkPaletiOlustur(); paletGorunurluguGuncelle(); kameraDugmeleriniGuncelle(); dolabiCiz(); karakteriCiz();
       document.getElementById("durum").textContent = toplam ? toplam + " çizim yüklendi" : "Parça bulunamadı.";
     }
 
-    function paletGorunurluguGuncelle() { document.getElementById("sacPaletKutu").classList.toggle("acik", aktifKategori === "Saç"); }
+    function paletGorunurluguGuncelle() {
+      const acik = aktifKategori === "Saç" || aktifKategori === "İris";
+      document.getElementById("sacPaletKutu").classList.toggle("acik", acik);
+      document.getElementById("paletBaslik").textContent = aktifKategori === "İris"
+        ? "İris Rengi (Pastel Tonlar)"
+        : "Saç Rengi (Pastel Tonlar)";
+    }
 
     function sekmeMenusuOlustur() {
       const list = document.getElementById("sekmeListesi"); list.innerHTML = "";
@@ -760,7 +817,7 @@
         else { const s = document.createElement("span"); s.textContent = k.ad; btn.appendChild(s); }
         btn.addEventListener("click", () => {
           aktifKategori = k.ad; aktifSayfa = 0;
-          paletGorunurluguGuncelle(); kameraDugmeleriniGuncelle(); sekmeMenusuOlustur(); dolabiCiz(); karakteriCiz();
+          paletGorunurluguGuncelle(); renkPaletiOlustur(); kameraDugmeleriniGuncelle(); sekmeMenusuOlustur(); dolabiCiz(); karakteriCiz();
         });
         list.appendChild(btn);
       });
@@ -803,13 +860,21 @@
       document.getElementById("sayfaGosterge").textContent = (aktifSayfa + 1) + " / " + toplamSayfa;
     }
 
-    function sacPaletiOlustur() {
+    function renkPaletiOlustur() {
       const palet = document.getElementById("sacRenkPaleti"); palet.innerHTML = "";
-      PASTEL_SAC_TONLARI.forEach((r, idx) => {
+      const irisModu = aktifKategori === "İris";
+      const liste = irisModu ? PASTEL_IRIS_TONLARI : PASTEL_SAC_TONLARI;
+      const aktifIdx = irisModu ? aktifIrisRenkIdx : aktifSacRenkIdx;
+
+      liste.forEach((r, idx) => {
         const top = document.createElement("button"); top.type = "button";
-        top.className = "renk-top" + (idx === aktifSacRenkIdx ? " aktif" : "");
+        top.className = "renk-top" + (idx === aktifIdx ? " aktif" : "");
         top.style.backgroundColor = r.daire; top.title = r.ad;
-        top.addEventListener("click", () => { aktifSacRenkIdx = idx; sacPaletiOlustur(); karakteriCiz(); });
+        top.addEventListener("click", () => {
+          if (irisModu) aktifIrisRenkIdx = idx;
+          else aktifSacRenkIdx = idx;
+          renkPaletiOlustur(); karakteriCiz();
+        });
         palet.appendChild(top);
       });
     }
@@ -829,15 +894,75 @@
       targetCtx.drawImage(sacCanvas, 0, 0);
     }
 
+    function gozBeyaziMaskesiHazirla(gozImg) {
+      gozMaskeCtx.clearRect(0, 0, gozMaskeCanvas.width, gozMaskeCanvas.height);
+      yumusakAyarla(gozMaskeCtx);
+      gozMaskeCtx.globalCompositeOperation = "source-over";
+      gozMaskeCtx.drawImage(gozImg, 0, 0, gozMaskeCanvas.width, gozMaskeCanvas.height);
+
+      const imgData = gozMaskeCtx.getImageData(0, 0, gozMaskeCanvas.width, gozMaskeCanvas.height);
+      const data = imgData.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const a = data[i + 3];
+        if (a < 20) continue;
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const maxC = Math.max(r, g, b);
+        const minC = Math.min(r, g, b);
+        const koyuCizgi = maxC < 120;
+        const renkliIris = (maxC - minC) > 38;
+        if (koyuCizgi || renkliIris) {
+          data[i + 3] = 0;
+        } else {
+          data[i] = 255;
+          data[i + 1] = 255;
+          data[i + 2] = 255;
+          data[i + 3] = 255;
+        }
+      }
+      gozMaskeCtx.putImageData(imgData, 0, 0);
+    }
+
+    function irisCiz(targetCtx, irisImg, gozImg, r) {
+      yumusakAyarla(targetCtx);
+      irisCtx.clearRect(0, 0, irisCanvas.width, irisCanvas.height);
+      yumusakAyarla(irisCtx);
+
+      if (r && r.ton) {
+        irisCtx.globalCompositeOperation = "source-over";
+        irisCtx.filter = "brightness(" + r.parlaklik + ") saturate(0.78)";
+        irisCtx.drawImage(irisImg, 0, 0, irisCanvas.width, irisCanvas.height);
+        irisCtx.filter = "none";
+        irisCtx.globalCompositeOperation = "screen"; irisCtx.globalAlpha = 0.55; irisCtx.fillStyle = r.ton; irisCtx.fillRect(0, 0, irisCanvas.width, irisCanvas.height);
+        irisCtx.globalCompositeOperation = "lighten"; irisCtx.globalAlpha = 0.35; irisCtx.fillStyle = r.ton; irisCtx.fillRect(0, 0, irisCanvas.width, irisCanvas.height);
+        irisCtx.globalAlpha = 1; irisCtx.globalCompositeOperation = "destination-in"; irisCtx.drawImage(irisImg, 0, 0, irisCanvas.width, irisCanvas.height);
+      } else {
+        irisCtx.globalCompositeOperation = "source-over";
+        irisCtx.drawImage(irisImg, 0, 0, irisCanvas.width, irisCanvas.height);
+      }
+
+      if (gozImg) {
+        gozBeyaziMaskesiHazirla(gozImg);
+        irisCtx.globalCompositeOperation = "destination-in";
+        irisCtx.drawImage(gozMaskeCanvas, 0, 0);
+        irisCtx.globalCompositeOperation = "source-over";
+      }
+
+      targetCtx.drawImage(irisCanvas, 0, 0);
+    }
+
     function birlesikKarakteriOlustur() {
       birlesikCtx.clearRect(0, 0, birlesikCanvas.width, birlesikCanvas.height);
       yumusakAyarla(birlesikCtx);
+      const gozSecIdx = secili["Göz"];
+      const gozParca = (gozSecIdx !== undefined && gozSecIdx >= 0) ? (yuklenenler["Göz"] || [])[gozSecIdx] : null;
+
       for (const katAd of CIZIM_SIRASI) {
         const secIdx = secili[katAd];
         if (secIdx === undefined || secIdx < 0) continue;
         const parca = (yuklenenler[katAd] || [])[secIdx];
         if (!parca || !parca.img) continue;
         if (katAd === "Saç") pastelSacCiz(birlesikCtx, parca.img, PASTEL_SAC_TONLARI[aktifSacRenkIdx]);
+        else if (katAd === "İris") irisCiz(birlesikCtx, parca.img, gozParca ? gozParca.img : null, PASTEL_IRIS_TONLARI[aktifIrisRenkIdx]);
         else birlesikCtx.drawImage(parca.img, 0, 0, birlesikCanvas.width, birlesikCanvas.height);
       }
     }
@@ -867,7 +992,8 @@
     function rastgeleKombinYap() {
       for (const k of KATEGORILER) { const l = yuklenenler[k.ad] || []; if (l.length) secili[k.ad] = Math.floor(Math.random() * l.length); }
       aktifSacRenkIdx = Math.floor(Math.random() * PASTEL_SAC_TONLARI.length);
-      sacPaletiOlustur(); dolabiCiz(); karakteriCiz();
+      aktifIrisRenkIdx = Math.floor(Math.random() * PASTEL_IRIS_TONLARI.length);
+      renkPaletiOlustur(); dolabiCiz(); karakteriCiz();
     }
 
     document.getElementById("tamBoyBtn").addEventListener("click", () => {
@@ -894,7 +1020,7 @@
       document.getElementById("sifirlaBtn").classList.add("aktif");
       document.getElementById("rastgeleBtn").classList.remove("aktif");
       for (const k of KATEGORILER) secili[k.ad] = varsayilanSecim(k, yuklenenler[k.ad] || []);
-      aktifSacRenkIdx = 0; sacPaletiOlustur(); dolabiCiz(); karakteriCiz();
+      aktifSacRenkIdx = 0; aktifIrisRenkIdx = 0; renkPaletiOlustur(); dolabiCiz(); karakteriCiz();
     });
     document.getElementById("indirBtn").addEventListener("click", () => {
       birlesikKarakteriOlustur();
