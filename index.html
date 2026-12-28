@@ -96,39 +96,29 @@
 
     .birdgirl-sahne {
       position: relative;
-      width: clamp(148px, 24vw, 230px);
+      width: clamp(152px, 24vw, 236px);
       aspect-ratio: 3 / 5;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
+      border-radius: 26px;
+      overflow: hidden;
       filter: drop-shadow(0 12px 20px rgba(90, 60, 58, 0.2));
       user-select: none;
       pointer-events: none;
     }
 
-    .birdgirl-img {
+    .birdgirl-video {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       display: block;
-      transform-origin: 50% 92%;
-      will-change: transform;
-      animation: birdgirlSmoothIdle 5.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-    }
-
-    .anim-durdu .birdgirl-img {
-      animation-play-state: paused !important;
-    }
-
-    @keyframes birdgirlSmoothIdle {
-      0%, 100% { transform: translateY(0px) scaleX(1) scaleY(1) rotate(0deg); }
-      50%      { transform: translateY(-7px) scaleX(1.012) scaleY(1.015) rotate(0.45deg); }
     }
 
     @media (max-width: 640px) {
       .baslik-satiri { flex-direction: column; gap: 6px; }
-      .birdgirl-sahne { width: min(46vw, 175px); }
+      .birdgirl-sahne { width: min(48vw, 185px); }
     }
 
     .baslik-png-kutu {
@@ -473,7 +463,17 @@
   <section class="ekran" id="girisEkrani">
     <div class="baslik-satiri">
       <div class="birdgirl-sahne" id="birdgirlSahne" aria-hidden="true">
-        <img src="Birdgirl.png" alt="" class="birdgirl-img" onerror="this.parentElement.style.display='none'" />
+        <video
+          id="birdgirlVideo"
+          class="birdgirl-video"
+          src="Birdgirl.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="metadata"
+          onerror="this.parentElement.style.display='none'"
+        ></video>
       </div>
       <div class="baslik-png-kutu">
         <img src="Oyunadı.png" alt="Zeze's Dress Up" />
@@ -584,7 +584,7 @@
   <script>
     const KATEGORILER = [
       { ad: "Ten",      sekmeRenk: "#f4d5c3", bosSecenek: false, adaylar: ["Ten1.png", "Ten2.png", "Ten3.png", "Ten4.png", "Ten5.png", "Ten6.png", "ten1.png", "ten2.png", "ten3.png", "ten4.png", "ten5.png", "ten6.png"] },
-      { ad: "Göz",      sekmeRenk: "#fbd6e6", bosSecenek: false, adaylar: ["Goz1.png", "Goz2.png", "Goz3.png", "Göz1.png", "Göz2.png", "Göz3.png", "Göz4.png", "Göz5.png", "goz1.png", "goz2.png"] },
+      { ad: "Göz",      sekmeRenk: "#fbd6e6", bosSecenek: false, adaylar: ["Goz1.png", "Goz2.png", "Goz3.png", "Göz1.png", "Göz2.png", "Göz3.png", "Göz4.png", "Göz5.png", "Göz6.png", "Göz7.png", "Göz8.png", "Goz6.png", "Goz7.png", "Goz8.png", "goz1.png", "goz2.png", "goz6.png", "goz7.png", "goz8.png"] },
       { ad: "İris",     sekmeRenk: "#bfe3ff", bosSecenek: true,  adaylar: ["İris1.png", "İris2.png", "Iris1.png", "Iris2.png", "iris1.png", "iris2.png"] },
       { ad: "Kaş",      sekmeRenk: "#f3decb", bosSecenek: false, adaylar: ["Kas1.png", "Kas2.png", "Kas3.png", "Kaş1.png", "Kaş2.png", "Kaş3.png", "kas1.png", "kas2.png"] },
       { ad: "Burun",    sekmeRenk: "#f7e3d4", bosSecenek: false, adaylar: ["Burun1.png", "Burun2.png", "Burun3.png", "burun1.png", "burun2.png"] },
@@ -667,7 +667,7 @@
     const yuklenenler = {}, secili = {};
     let aktifKategori = "Ten", aktifSayfa = 0, aktifSacRenkIdx = 0, aktifIrisRenkIdx = 0, yuklendi = false;
     let kameraModu = "oto";
-    let animasyonAktif = false;
+    let animasyonAktif = true;
     let sonTozZaman = 0, sonTozX = 0, sonTozY = 0;
 
     function ekranGoster(hedef) {
@@ -675,6 +675,11 @@
       document.getElementById("isimEkrani").style.display = hedef === "isim" ? "flex" : "none";
       document.getElementById("yukleniyorEkrani").style.display = hedef === "yukleniyor" ? "flex" : "none";
       document.getElementById("oyunEkrani").style.display = hedef === "oyun" ? "block" : "none";
+      const vid = document.getElementById("birdgirlVideo");
+      if (vid) {
+        if (hedef === "giris" && animasyonAktif) vid.play().catch(() => {});
+        else vid.pause();
+      }
     }
 
     function anaMenuyeDon() {
@@ -689,7 +694,11 @@
 
     function animasyonDurumDegistir(acik) {
       animasyonAktif = acik;
-      document.getElementById("birdgirlSahne").classList.toggle("anim-durdu", !acik);
+      const vid = document.getElementById("birdgirlVideo");
+      if (vid) {
+        if (acik) vid.play().catch(() => {});
+        else vid.pause();
+      }
     }
 
     function varsayilanSecim(k, liste) {
