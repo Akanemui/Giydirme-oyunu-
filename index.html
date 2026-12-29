@@ -526,7 +526,7 @@
   <section class="ekran" id="isimEkrani">
     <div class="isim-kart" id="isimKart">
       <img
-        src="Adınıgir.png?v=4"
+        src="Adinigir.png?v=4"
         alt=""
         class="isim-kutu-gorsel"
         onload="document.getElementById('isimKart').classList.add('gorselli')"
@@ -905,7 +905,7 @@
         img.crossOrigin = "anonymous";
         img.onload = () => res(img);
         img.onerror = () => res(null);
-        img.src = src + "?v=" + Date.now();
+        img.src = src + "?v=4";
       });
     }
 
@@ -915,8 +915,10 @@
         adim++;
         if (onProgress) onProgress(adim, KATEGORILER.length);
         const liste = [], gorulen = new Set();
-        for (const dosya of k.adaylar) {
-          const img = await tekResimYukle(dosya);
+        const yuklenenlerKat = await Promise.all(
+          k.adaylar.map(async (dosya) => ({ dosya, img: await tekResimYukle(dosya) }))
+        );
+        for (const { dosya, img } of yuklenenlerKat) {
           if (img) {
             const key = img.naturalWidth + "x" + img.naturalHeight + ":" + dosya.toLowerCase();
             if (!gorulen.has(key)) { gorulen.add(key); liste.push({ img, onizleme: onizlemeVerisiOlustur(img) }); toplam++; }
