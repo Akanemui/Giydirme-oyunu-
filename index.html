@@ -225,11 +225,18 @@
     .modal-kart { background: var(--panel-bg); border: 3.5px solid var(--outline); border-radius: 26px; max-width: 390px; width: 100%; overflow: hidden; box-shadow: 0 0 0 4px var(--mint-trim), 0 8px 0 var(--outline); }
     .modal-baslik { background: var(--header-pink); color: #fff; padding: 12px 18px; font-size: 19px; font-weight: 700; text-align: center; border-bottom: 3px solid var(--outline); text-shadow: -1.5px -1.5px 0 var(--outline), 1.5px -1.5px 0 var(--outline), -1.5px 1.5px 0 var(--outline), 1.5px 1.5px 0 var(--outline); }
     .modal-govde { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-    .ayar-satir { display: flex; align-items: center; justify-content: space-between; background: var(--slot-bg); border: 2px solid var(--outline); border-radius: 14px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
+    .ayar-satir { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--slot-bg); border: 2px solid var(--outline); border-radius: 14px; padding: 10px 14px; font-size: 15px; font-weight: 700; }
+    .ayar-ses-sutun { flex-direction: column; align-items: stretch; gap: 8px; }
+    .ayar-ses-ust { display: flex; align-items: center; justify-content: space-between; }
+    .ses-slider {
+      width: 100%;
+      accent-color: #f06ba0;
+      cursor: pointer;
+    }
     .modal-kapat { font-family: inherit; padding: 10px; border-radius: 14px; border: 2.5px solid var(--outline); background: var(--yellow-btn); color: var(--outline); font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
 
     #isimEkrani {
-      min-height: calc(100vh - 32px); 
+      min-height: calc(100vh - 32px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -252,7 +259,7 @@
     .isim-kart.gorselli {
       background: transparent;
       border: none;
-      box-shadow: var(--shadow-soft);
+      box-shadow: none;
     }
     .isim-kutu-gorsel {
       position: absolute;
@@ -346,8 +353,38 @@
     .home-btn:hover { transform: translateY(-2px); }
     .home-btn:active { transform: translateY(2px); box-shadow: 0 0 0 3px var(--mint-trim), 0 2px 0 var(--outline); }
 
+    .oyun-ayarlar-btn {
+      position: fixed;
+      top: 12px;
+      right: 16px;
+      z-index: 40;
+      background: transparent;
+      border: none;
+      padding: 0;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      filter: drop-shadow(0 5px 12px rgba(90, 60, 58, 0.22));
+      transition: transform 0.12s ease;
+    }
+    .oyun-ayarlar-btn img {
+      width: 210%;
+      max-width: none;
+      height: auto;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+    .oyun-ayarlar-btn:hover { transform: translateY(-2px); }
+    .oyun-ayarlar-btn:active { transform: translateY(3px); }
+
     .oyun-alani { max-width: 1120px; min-height: calc(100vh - 32px); margin: 0 auto; display: grid; grid-template-columns: minmax(330px, 470px) 1fr; gap: 22px; align-items: center; }
-    @media (max-width: 840px) { .oyun-alani { grid-template-columns: 1fr; gap: 18px; min-height: auto; padding-top: 44px; } }
+    @media (max-width: 840px) { .oyun-alani { grid-template-columns: 1fr; gap: 18px; min-height: auto; padding-top: 52px; } }
 
     .dolap-sarmal { display: flex; align-items: stretch; filter: drop-shadow(var(--shadow-soft)); }
     .sekmeler { display: flex; flex-direction: column; gap: 6px; padding: 26px 0; margin-right: -3px; z-index: 2; max-height: 640px; overflow-y: auto; scrollbar-width: none; }
@@ -489,6 +526,8 @@
   </style>
 </head>
 <body>
+  <audio id="oyunMuzik" src="zezedress.mp3" loop preload="auto"></audio>
+
   <div class="parilti-alani" id="pariltiAlani" aria-hidden="true"></div>
   <div class="patlama-alani" id="patlamaAlani" aria-hidden="true"></div>
 
@@ -513,7 +552,7 @@
     </button>
 
     <div class="alt-kutucuklar">
-      <button type="button" class="ayarlar-png-btn" onclick="ayarlarAc()">
+      <button type="button" class="ayarlar-png-btn" onclick="ayarlarAc()" title="Ayarlar">
         <img src="Ayarlar.png" alt="Ayarlar" />
       </button>
       <button type="button" class="mini-kutu-btn" onclick="oyunuSifirla()">
@@ -555,6 +594,17 @@
     <div class="modal-kart">
       <div class="modal-baslik">Ayarlar</div>
       <div class="modal-govde">
+        <div class="ayar-satir">
+          <span>Arka Plan Müziği</span>
+          <input type="checkbox" id="muzikToggle" checked onchange="muzikDurumDegistir(this.checked)" />
+        </div>
+        <div class="ayar-satir ayar-ses-sutun">
+          <div class="ayar-ses-ust">
+            <span>Müzik Ses Seviyesi</span>
+            <span id="sesYuzdeYazi">%65</span>
+          </div>
+          <input type="range" id="muzikSesRange" class="ses-slider" min="0" max="100" value="65" oninput="muzikSesDegistir(this.value)" />
+        </div>
         <div class="ayar-satir"><span>Sabit & Dokunuş Işıltıları</span><input type="checkbox" id="pariltiToggle" checked onchange="pariltiDurumDegistir(this.checked)" /></div>
         <div class="ayar-satir"><span>Sahne Parıltısı</span><input type="checkbox" id="sahnePariltiToggle" checked onchange="sahnePariltiDegistir(this.checked)" /></div>
         <div class="ayar-satir"><span>Giriş Karakteri Animasyonu</span><input type="checkbox" id="animasyonToggle" checked onchange="animasyonDurumDegistir(this.checked)" /></div>
@@ -565,6 +615,9 @@
 
   <section class="ekran" id="oyunEkrani">
     <button type="button" class="home-btn" id="homeBtn" onclick="anaMenuyeDon()" title="Ana Menü">🏠 Home</button>
+    <button type="button" class="oyun-ayarlar-btn" id="oyunAyarlarBtn" onclick="ayarlarAc()" title="Ayarlar">
+      <img src="Ayarlar.png" alt="Ayarlar" />
+    </button>
 
     <div class="oyun-alani">
       <div class="dolap-sarmal">
@@ -671,6 +724,9 @@
     const CANVAS_H = 1500;
     const canvas = document.getElementById("sahne");
     const ctx = canvas.getContext("2d");
+    const oyunMuzik = document.getElementById("oyunMuzik");
+    oyunMuzik.volume = 0.65;
+    let muzikAcik = true;
 
     const sacCanvas = document.createElement("canvas");
     sacCanvas.width = CANVAS_W; sacCanvas.height = CANVAS_H;
@@ -699,11 +755,47 @@
     let animasyonAktif = true;
     let sonTozZaman = 0, sonTozX = 0, sonTozY = 0;
 
+    function muzigiBaslat() {
+      if (!muzikAcik || !oyunMuzik.paused) return;
+      oyunMuzik.play().catch(() => {});
+    }
+
+    function muzikDurumDegistir(acik) {
+      muzikAcik = acik;
+      if (acik) {
+        if (oyunMuzik.volume === 0) {
+          oyunMuzik.volume = 0.65;
+          document.getElementById("muzikSesRange").value = 65;
+          document.getElementById("sesYuzdeYazi").textContent = "%65";
+        }
+        oyunMuzik.play().catch(() => {});
+      } else {
+        oyunMuzik.pause();
+      }
+    }
+
+    function muzikSesDegistir(deger) {
+      const oran = Math.max(0, Math.min(100, Number(deger) || 0));
+      oyunMuzik.volume = oran / 100;
+      document.getElementById("sesYuzdeYazi").textContent = "%" + oran;
+      const toggle = document.getElementById("muzikToggle");
+      if (oran === 0) {
+        muzikAcik = false;
+        toggle.checked = false;
+        oyunMuzik.pause();
+      } else if (!muzikAcik) {
+        muzikAcik = true;
+        toggle.checked = true;
+        oyunMuzik.play().catch(() => {});
+      }
+    }
+
     function ekranGoster(hedef) {
       document.getElementById("girisEkrani").style.display = hedef === "giris" ? "flex" : "none";
       document.getElementById("isimEkrani").style.display = hedef === "isim" ? "flex" : "none";
       document.getElementById("yukleniyorEkrani").style.display = hedef === "yukleniyor" ? "flex" : "none";
       document.getElementById("oyunEkrani").style.display = hedef === "oyun" ? "block" : "none";
+      if (hedef === "oyun") muzigiBaslat();
     }
 
     function anaMenuyeDon() {
@@ -797,6 +889,7 @@
     }
 
     document.addEventListener("pointerdown", (e) => {
+      muzigiBaslat();
       sonTozZaman = performance.now();
       sonTozX = e.clientX;
       sonTozY = e.clientY;
@@ -816,6 +909,7 @@
     }, { passive: true });
 
     window.baslatTiklandi = function (e) {
+      muzigiBaslat();
       const btn = document.getElementById("startBtn");
       const r = btn.getBoundingClientRect();
       const x = (e && e.clientX) || (r.left + r.width / 2);
@@ -838,6 +932,7 @@
     }
 
     async function isimOnayla() {
+      muzigiBaslat();
       const v = document.getElementById("girisIsimInput").value.trim() || "Zeze";
       localStorage.setItem("zeze_isim", v);
       document.getElementById("karakterAdi").value = v;
@@ -905,7 +1000,7 @@
         img.crossOrigin = "anonymous";
         img.onload = () => res(img);
         img.onerror = () => res(null);
-        img.src = src + "?v=4";
+        img.src = src + "?v=5";
       });
     }
 
