@@ -141,7 +141,7 @@
     .start-png-btn:hover { transform: translateY(-2px); }
     .start-png-btn:active { transform: translateY(4px); }
 
-    .alt-kutucuklar { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 6px; }
+    .alt-kutucuklar { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 6px; flex-wrap: wrap; }
 
     .ayarlar-png-btn {
       background: transparent; border: none; padding: 0; width: 74px; height: 74px; border-radius: 50%;
@@ -196,6 +196,58 @@
       font-size: 22px;
     }
 
+    /* Üst Yıldız ve Galeri Barı */
+    .ust-yildiz-bar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 3px solid var(--outline);
+      background: linear-gradient(180deg, #fff8fb 0%, #ffe0ee 100%);
+      box-shadow: 0 0 0 3px var(--mint-trim), 0 4px 0 var(--outline);
+    }
+    .yildiz-rozet {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--yellow-btn);
+      border: 2px solid var(--outline);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--outline);
+    }
+    .galeri-ac-btn {
+      font-family: inherit;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--outline);
+      background: linear-gradient(180deg, #ffc3dc 0%, #f39ab8 100%);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-shadow: -1px -1px 0 var(--outline), 1px -1px 0 var(--outline), -1px 1px 0 var(--outline), 1px 1px 0 var(--outline);
+      touch-action: manipulation;
+    }
+    .galeri-ac-btn:active { transform: translateY(1px); }
+
+    @media (max-width: 680px) {
+      .ust-yildiz-bar {
+        top: 64px;
+      }
+      .oyun-alani {
+        padding-top: 106px !important;
+      }
+    }
+
     #yukleniyorEkrani {
       min-height: calc(100vh - 32px); display: none; align-items: center; justify-content: center;
       padding: 20px 12px; text-align: center;
@@ -223,6 +275,49 @@
     .ayar-ses-ust { display: flex; align-items: center; justify-content: space-between; }
     .ses-slider { width: 100%; accent-color: #f06ba0; cursor: pointer; }
     .modal-kapat { font-family: inherit; padding: 10px; border-radius: 14px; border: 2.5px solid var(--outline); background: var(--yellow-btn); color: var(--outline); font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
+
+    /* Mini Oyun Galerisi Modalı */
+    .galeri-kart { max-width: 680px; width: 100%; max-height: 86vh; display: flex; flex-direction: column; }
+    .galeri-govde { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .galeri-izgara {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 12px;
+    }
+    .galeri-kart-oge {
+      background: var(--slot-bg);
+      border: 2.5px solid var(--outline);
+      border-radius: 18px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 3px 0 var(--outline);
+    }
+    .galeri-kart-oge img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: contain;
+      background: linear-gradient(180deg, #ffeaf3 0%, #f6d4e3 100%);
+      border-radius: 12px;
+      border: 2px solid var(--outline);
+    }
+    .galeri-ad { font-size: 14px; font-weight: 700; color: var(--outline); text-align: center; word-break: break-word; }
+    .galeri-tarih { font-size: 11px; opacity: 0.75; text-align: center; }
+    .galeri-aksiyonlar { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
+    .galeri-mini-btn {
+      font-family: inherit;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 2px solid var(--outline);
+      background: var(--yellow-btn);
+      color: var(--outline);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .galeri-mini-btn.sil { background: #ff9ec4; color: #fff; }
+    .galeri-bos { text-align: center; padding: 28px 12px; font-size: 15px; font-weight: 700; opacity: 0.85; }
 
     /* How to Play Otomatik & Soru İşareti Modalı */
     .howtoplay-arka {
@@ -355,8 +450,8 @@
     .oyun-ayarlar-btn:hover { transform: translateY(-2px); }
     .oyun-ayarlar-btn:active { transform: translateY(3px); }
 
-    .oyun-alani { max-width: 1120px; min-height: calc(100vh - 32px); margin: 0 auto; display: grid; grid-template-columns: minmax(330px, 470px) 1fr; gap: 22px; align-items: center; }
-    @media (max-width: 840px) { .oyun-alani { grid-template-columns: 1fr; gap: 18px; min-height: auto; padding-top: 52px; } }
+    .oyun-alani { max-width: 1120px; min-height: calc(100vh - 32px); margin: 0 auto; display: grid; grid-template-columns: minmax(330px, 470px) 1fr; gap: 22px; align-items: center; padding-top: 52px; }
+    @media (max-width: 840px) { .oyun-alani { grid-template-columns: 1fr; gap: 18px; min-height: auto; padding-top: 56px; } }
 
     .dolap-sarmal { display: flex; align-items: stretch; filter: drop-shadow(var(--shadow-soft)); }
     .sekmeler { display: flex; flex-direction: column; gap: 6px; padding: 26px 0; margin-right: -3px; z-index: 2; max-height: 640px; overflow-y: auto; scrollbar-width: none; }
@@ -424,9 +519,24 @@
       display: block; background: transparent; filter: drop-shadow(0 10px 18px rgba(90, 60, 58, 0.2));
     }
 
-    .isim-kaydet-bar { display: flex; align-items: center; gap: 8px; z-index: 4; }
+    .isim-kaydet-bar { display: flex; align-items: center; gap: 8px; z-index: 4; flex-wrap: wrap; justify-content: center; }
     .isim-kutu { background: #ffeaf3; border: 3px solid var(--outline); border-radius: 16px; padding: 7px 14px; font-family: inherit; font-size: 15px; font-weight: 700; color: var(--outline); text-align: center; width: 185px; box-shadow: 0 3px 0 var(--outline); outline: none; }
     .kaydet-btn { width: 42px; height: 42px; background: #c7a9d9; border: 3px solid var(--outline); border-radius: 13px; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 var(--outline); touch-action: manipulation; }
+    .finish-btn {
+      font-family: inherit;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 14px;
+      border: 3px solid var(--outline);
+      background: linear-gradient(180deg, #ffe79e 0%, var(--yellow-btn) 100%);
+      color: var(--outline);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 0 2px var(--mint-trim), 0 3px 0 var(--outline);
+      touch-action: manipulation;
+    }
+    .finish-btn:active { transform: translateY(2px); }
 
     .palet-kutu { display: none; background: #ffeaf3; border: 2.5px solid var(--outline); border-radius: 20px; padding: 10px 14px; flex-direction: column; gap: 8px; align-items: center; box-shadow: 0 4px 0 rgba(90, 60, 58, 0.15); z-index: 4; }
     .palet-kutu.acik { display: flex; }
@@ -455,6 +565,17 @@
     </div>
   </div>
 
+  <!-- Mini Oyun Galerisi Modalı -->
+  <div class="modal-arka" id="galeriModal" role="dialog" aria-modal="true" aria-label="Karakter Galerisi">
+    <div class="modal-kart galeri-kart">
+      <div class="modal-baslik">🎀 Karakter Galerisi</div>
+      <div class="galeri-govde">
+        <div class="galeri-izgara" id="galeriIzgara"></div>
+        <button type="button" class="modal-kapat" onclick="galeriKapat()">Kapat</button>
+      </div>
+    </div>
+  </div>
+
   <section class="ekran" id="girisEkrani">
     <div class="baslik-satiri">
       <div class="birdgirl-sahne" id="birdgirlSahne" aria-hidden="true">
@@ -474,6 +595,10 @@
         <img src="Ayarlar.png" alt="Ayarlar" />
       </button>
       <button type="button" class="soru-isareti-btn" id="girisSoruBtn" onclick="howToPlayAc()" title="How to Play" aria-label="How to Play">?</button>
+      <button type="button" class="mini-kutu-btn" onclick="galeriAc()">
+        <span class="mini-ikon">🖼️</span>
+        <span class="mini-yazi">Galeri (<span class="yildiz-deger">0</span> ★)</span>
+      </button>
       <button type="button" class="mini-kutu-btn" onclick="oyunuSifirla()">
         <span class="mini-ikon">↺</span>
         <span class="mini-yazi">Oyunu Sıfırla</span>
@@ -530,6 +655,12 @@
 
   <section class="ekran" id="oyunEkrani">
     <button type="button" class="home-btn" id="homeBtn" onclick="anaMenuyeDon()" title="Ana Menü">🏠 Home</button>
+
+    <div class="ust-yildiz-bar" id="ustYildizBar">
+      <span class="yildiz-rozet">★ <span class="yildiz-deger" id="yildizSayaci">0</span></span>
+      <button type="button" class="galeri-ac-btn" id="galeriAcBtn" onclick="galeriAc()">Galeri</button>
+    </div>
+
     <button type="button" class="soru-isareti-btn oyun-soru-btn" id="oyunSoruBtn" onclick="howToPlayAc()" title="How to Play" aria-label="How to Play">?</button>
     <button type="button" class="oyun-ayarlar-btn" id="oyunAyarlarBtn" onclick="ayarlarAc()" title="Ayarlar">
       <img src="Ayarlar.png" alt="Ayarlar" />
@@ -567,7 +698,8 @@
         </div>
         <div class="isim-kaydet-bar">
           <input type="text" class="isim-kutu" id="karakterAdi" value="Zeze" maxlength="20" />
-          <button type="button" class="kaydet-btn" id="indirBtn">💾</button>
+          <button type="button" class="kaydet-btn" id="indirBtn" title="PNG İndir">💾</button>
+          <button type="button" class="finish-btn" id="finishBtn" title="Galeriye Kaydet ve Yıldız Kazan">Finish ★</button>
         </div>
         <div class="palet-kutu" id="sacPaletKutu">
           <div class="palet-baslik" id="paletBaslik">Saç Rengi (Pastel Tonlar)</div>
@@ -652,6 +784,17 @@
     oyunMuzik.volume = 0.65;
     let muzikAcik = true;
 
+    const YILDIZ_KEY = "zeze_yildiz_sayisi";
+    const GALERI_KEY = "zeze_karakter_galerisi";
+    let yildizSayisi = Number(localStorage.getItem(YILDIZ_KEY) || "0") || 0;
+    let karakterGalerisi = [];
+    try {
+      const raw = JSON.parse(localStorage.getItem(GALERI_KEY) || "[]");
+      if (Array.isArray(raw)) karakterGalerisi = raw;
+    } catch (_) {
+      karakterGalerisi = [];
+    }
+
     const sacCanvas = document.createElement("canvas");
     sacCanvas.width = CANVAS_W; sacCanvas.height = CANVAS_H;
     const sacCtx = sacCanvas.getContext("2d");
@@ -677,6 +820,135 @@
     let sonTozZaman = 0, sonTozX = 0, sonTozY = 0;
     let sonSayfaRender = { kategori: "", sayfa: -1 };
 
+    function yildizArayuzuGuncelle() {
+      document.querySelectorAll(".yildiz-deger").forEach((el) => {
+        el.textContent = String(yildizSayisi);
+      });
+    }
+
+    function galeriKaydetStorage() {
+      try {
+        localStorage.setItem(GALERI_KEY, JSON.stringify(karakterGalerisi));
+      } catch (_) {
+        // Depolama doluysa en eski kaydı çıkarıp tekrar dene
+        if (karakterGalerisi.length > 1) {
+          karakterGalerisi.pop();
+          try { localStorage.setItem(GALERI_KEY, JSON.stringify(karakterGalerisi)); } catch (_) {}
+        }
+      }
+    }
+
+    function galeriAc() {
+      galeriListesiniCiz();
+      document.getElementById("galeriModal").classList.add("acik");
+    }
+    function galeriKapat() {
+      document.getElementById("galeriModal").classList.remove("acik");
+    }
+
+    function galeriListesiniCiz() {
+      const izgara = document.getElementById("galeriIzgara");
+      if (!karakterGalerisi.length) {
+        izgara.innerHTML = '<div class="galeri-bos">Henüz kayıtlı karakter yok. Kombinini tamamlayıp <strong>Finish ★</strong> butonuna bas!</div>';
+        return;
+      }
+      const frag = document.createDocumentFragment();
+      karakterGalerisi.forEach((item, idx) => {
+        const kart = document.createElement("div");
+        kart.className = "galeri-kart-oge";
+
+        const img = document.createElement("img");
+        img.src = item.gorsel;
+        img.alt = item.ad;
+
+        const ad = document.createElement("div");
+        ad.className = "galeri-ad";
+        ad.textContent = "★ " + item.ad;
+
+        const tarih = document.createElement("div");
+        tarih.className = "galeri-tarih";
+        tarih.textContent = item.tarih || "";
+
+        const aksiyonlar = document.createElement("div");
+        aksiyonlar.className = "galeri-aksiyonlar";
+
+        const yukleBtn = document.createElement("button");
+        yukleBtn.type = "button";
+        yukleBtn.className = "galeri-mini-btn";
+        yukleBtn.textContent = "Giydir";
+        yukleBtn.addEventListener("click", () => {
+          if (item.secili) {
+            Object.assign(secili, item.secili);
+            if (typeof item.sacRenkIdx === "number") aktifSacRenkIdx = item.sacRenkIdx;
+            if (typeof item.irisRenkIdx === "number") aktifIrisRenkIdx = item.irisRenkIdx;
+            document.getElementById("karakterAdi").value = item.ad || "Zeze";
+            dolapVeSahneYenile(true);
+            karakterPeriTozuPatlat(18);
+          }
+          galeriKapat();
+        });
+
+        const indirBtn = document.createElement("button");
+        indirBtn.type = "button";
+        indirBtn.className = "galeri-mini-btn";
+        indirBtn.textContent = "PNG";
+        indirBtn.addEventListener("click", () => {
+          const a = document.createElement("a");
+          a.download = (item.ad || "zeze-karakter") + ".png";
+          a.href = item.gorsel;
+          a.click();
+        });
+
+        const silBtn = document.createElement("button");
+        silBtn.type = "button";
+        silBtn.className = "galeri-mini-btn sil";
+        silBtn.textContent = "Sil";
+        silBtn.addEventListener("click", () => {
+          karakterGalerisi.splice(idx, 1);
+          galeriKaydetStorage();
+          galeriListesiniCiz();
+        });
+
+        aksiyonlar.append(yukleBtn, indirBtn, silBtn);
+        kart.append(img, ad, tarih, aksiyonlar);
+        frag.appendChild(kart);
+      });
+      izgara.replaceChildren(frag);
+    }
+
+    function karakteriGaleriyeKaydetVeYildizKazan() {
+      birlesikKarakteriOlustur();
+      const ad = (document.getElementById("karakterAdi").value.trim() || "Zeze").slice(0, 20);
+      const onizlemeCanvas = document.createElement("canvas");
+      onizlemeCanvas.width = 480;
+      onizlemeCanvas.height = 600;
+      const octx = onizlemeCanvas.getContext("2d");
+      yumusakAyarla(octx);
+      octx.drawImage(birlesikCanvas, 0, 0, 480, 600);
+      const gorsel = onizlemeCanvas.toDataURL("image/png");
+
+      const kayit = {
+        id: Date.now(),
+        ad,
+        tarih: new Date().toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }),
+        gorsel,
+        secili: { ...secili },
+        sacRenkIdx: aktifSacRenkIdx,
+        irisRenkIdx: aktifIrisRenkIdx
+      };
+
+      karakterGalerisi.unshift(kayit);
+      if (karakterGalerisi.length > 24) karakterGalerisi.length = 24;
+      galeriKaydetStorage();
+
+      yildizSayisi += 1;
+      localStorage.setItem(YILDIZ_KEY, String(yildizSayisi));
+      yildizArayuzuGuncelle();
+
+      karakterPeriTozuPatlat(26);
+      document.getElementById("durum").textContent = `"${ad}" galeriye kaydedildi! +1 ★ kazandın (Toplam: ${yildizSayisi} ★)`;
+    }
+
     function howToPlayAc() {
       document.getElementById("howToPlayModal").classList.add("acik");
     }
@@ -686,9 +958,13 @@
     document.getElementById("howToPlayModal").addEventListener("click", (e) => {
       if (e.target.id === "howToPlayModal") howToPlayKapat();
     });
+    document.getElementById("galeriModal").addEventListener("click", (e) => {
+      if (e.target.id === "galeriModal") galeriKapat();
+    });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         howToPlayKapat();
+        galeriKapat();
         ayarlarKapat();
       }
     });
@@ -1189,6 +1465,8 @@
       karakterPeriTozuPatlat(24);
     }
 
+    yildizArayuzuGuncelle();
+
     document.getElementById("tamBoyBtn").addEventListener("click", () => { kameraModu = "tam"; kameraDugmeleriniGuncelle(); karakteriCiz(); });
     document.getElementById("yuzYakinBtn").addEventListener("click", () => { kameraModu = "yuz"; kameraDugmeleriniGuncelle(); karakteriCiz(); });
     document.getElementById("oncekiSayfaBtn").addEventListener("click", () => {
@@ -1218,6 +1496,7 @@
       const ad = (document.getElementById("karakterAdi").value.trim() || "zeze-karakter").replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]/g, "_");
       const a = document.createElement("a"); a.download = ad + ".png"; a.href = birlesikCanvas.toDataURL("image/png"); a.click();
     });
+    document.getElementById("finishBtn").addEventListener("click", karakteriGaleriyeKaydetVeYildizKazan);
   </script>
 </body>
 </html>
