@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="9PXrTUrha7fsmz" />
+  <meta
+    name="description"
+    content="Play Zeze Dressing Game online: customize skin tone, facial features, hair, outfits, and accessories with sparkles and sound. Iris selection is disabled for the first 3 eye items because they already include irises."
+  />
   <title>Zeze Dressing Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -159,6 +164,38 @@
     .mini-ikon { font-size: 20px; line-height: 1; }
     .mini-yazi { font-size: 15px; font-weight: 700; }
 
+    .soru-isareti-btn {
+      font-family: inherit;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 3px solid var(--outline);
+      background: linear-gradient(180deg, #fff6fa 0%, #ffd8e8 100%);
+      color: var(--outline);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 0 3px var(--mint-trim), 0 4px 0 var(--outline);
+      transition: transform 0.12s ease;
+      touch-action: manipulation;
+    }
+    .soru-isareti-btn:hover { transform: translateY(-2px); }
+    .soru-isareti-btn:active { transform: translateY(3px); box-shadow: 0 0 0 3px var(--mint-trim), 0 2px 0 var(--outline); }
+
+    .oyun-soru-btn {
+      position: fixed;
+      top: 16px;
+      right: 84px;
+      z-index: 40;
+      width: 48px;
+      height: 48px;
+      font-size: 22px;
+    }
+
     #yukleniyorEkrani {
       min-height: calc(100vh - 32px); display: none; align-items: center; justify-content: center;
       padding: 20px 12px; text-align: center;
@@ -186,6 +223,85 @@
     .ayar-ses-ust { display: flex; align-items: center; justify-content: space-between; }
     .ses-slider { width: 100%; accent-color: #f06ba0; cursor: pointer; }
     .modal-kapat { font-family: inherit; padding: 10px; border-radius: 14px; border: 2.5px solid var(--outline); background: var(--yellow-btn); color: var(--outline); font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
+
+    /* How to Play Otomatik & Soru İşareti Modalı */
+    .howtoplay-arka {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(90, 60, 58, 0.52);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .howtoplay-arka.acik { display: flex; }
+    .howtoplay-kutu {
+      position: relative;
+      width: min(92vw, 520px);
+      max-height: 88vh;
+      background: #fff4f9;
+      border: 3.5px solid var(--outline);
+      border-radius: 26px;
+      padding: 12px;
+      box-shadow: 0 0 0 4px var(--mint-trim), 0 10px 0 var(--outline), var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .howtoplay-kutu img {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 18px;
+      user-select: none;
+    }
+    .howtoplay-kapat-x {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid var(--outline);
+      background: var(--header-pink);
+      color: #fff;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--outline);
+      touch-action: manipulation;
+    }
+    .howtoplay-kapat-x:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--outline); }
+
+    .howtoplay-seo-metin {
+      max-width: 780px;
+      margin: 18px auto 12px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      border: 2.5px solid var(--outline);
+      background: rgba(255, 243, 248, 0.92);
+      color: var(--outline);
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      position: relative;
+      z-index: 5;
+    }
+    .howtoplay-seo-metin h2 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .howtoplay-seo-metin p {
+      margin: 0;
+    }
 
     #isimEkrani { min-height: calc(100vh - 32px); display: none; align-items: center; justify-content: center; padding: 20px 12px; }
     .isim-kart {
@@ -328,6 +444,17 @@
   <div class="parilti-alani" id="pariltiAlani" aria-hidden="true"></div>
   <div class="patlama-alani" id="patlamaAlani" aria-hidden="true"></div>
 
+  <!-- Oyuna Girildiğinde Otomatik Açılan & Köşesinde X Bulunan How to Play Modalı -->
+  <div class="howtoplay-arka acik" id="howToPlayModal" role="dialog" aria-modal="true" aria-label="How to Play">
+    <div class="howtoplay-kutu">
+      <button type="button" class="howtoplay-kapat-x" id="howToPlayKapatBtn" onclick="howToPlayKapat()" aria-label="Kapat">✕</button>
+      <img
+        src="Howtoplay.png"
+        alt="How to Play Zeze Dressing Game: pick skin tone, facial features, hair, outfits, and accessories; tap to add sparkles and toggle sound anytime. Note: Iris selection is disabled for the first 3 eye items because they already include irises."
+      />
+    </div>
+  </div>
+
   <section class="ekran" id="girisEkrani">
     <div class="baslik-satiri">
       <div class="birdgirl-sahne" id="birdgirlSahne" aria-hidden="true">
@@ -346,11 +473,20 @@
       <button type="button" class="ayarlar-png-btn" onclick="ayarlarAc()" title="Ayarlar">
         <img src="Ayarlar.png" alt="Ayarlar" />
       </button>
+      <button type="button" class="soru-isareti-btn" id="girisSoruBtn" onclick="howToPlayAc()" title="How to Play" aria-label="How to Play">?</button>
       <button type="button" class="mini-kutu-btn" onclick="oyunuSifirla()">
         <span class="mini-ikon">↺</span>
         <span class="mini-yazi">Oyunu Sıfırla</span>
       </button>
     </div>
+
+    <section class="howtoplay-seo-metin" aria-label="How to Play">
+      <h2>How to Play</h2>
+      <p>
+        Pick skin tone, facial features, hair, outfits, and accessories; tap to add sparkles and toggle sound anytime.
+        Note: Iris selection is disabled for the first 3 eye items because they already include irises.
+      </p>
+    </section>
   </section>
 
   <section class="ekran" id="isimEkrani">
@@ -394,6 +530,7 @@
 
   <section class="ekran" id="oyunEkrani">
     <button type="button" class="home-btn" id="homeBtn" onclick="anaMenuyeDon()" title="Ana Menü">🏠 Home</button>
+    <button type="button" class="soru-isareti-btn oyun-soru-btn" id="oyunSoruBtn" onclick="howToPlayAc()" title="How to Play" aria-label="How to Play">?</button>
     <button type="button" class="oyun-ayarlar-btn" id="oyunAyarlarBtn" onclick="ayarlarAc()" title="Ayarlar">
       <img src="Ayarlar.png" alt="Ayarlar" />
     </button>
@@ -539,6 +676,22 @@
     let kameraModu = "oto", animasyonAktif = true;
     let sonTozZaman = 0, sonTozX = 0, sonTozY = 0;
     let sonSayfaRender = { kategori: "", sayfa: -1 };
+
+    function howToPlayAc() {
+      document.getElementById("howToPlayModal").classList.add("acik");
+    }
+    function howToPlayKapat() {
+      document.getElementById("howToPlayModal").classList.remove("acik");
+    }
+    document.getElementById("howToPlayModal").addEventListener("click", (e) => {
+      if (e.target.id === "howToPlayModal") howToPlayKapat();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        howToPlayKapat();
+        ayarlarKapat();
+      }
+    });
 
     function aktifSeciliParca(katAd) {
       const idx = secili[katAd];
