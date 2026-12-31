@@ -310,7 +310,7 @@
       display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform 0.12s ease; touch-action: manipulation;
     }
     .mini-kutu-btn.pass-btn {
-      background: linear-gradient(180deg, #fff7cc 0%, #ffd982 100%);
+      background: linear-gradient(180deg, #ffe2eb 0%, #ff9ebb 100%);
     }
     .mini-kutu-btn:hover { transform: translateY(-2px); }
     .mini-kutu-btn:active { transform: translateY(3px); box-shadow: 0 0 0 3px var(--mint-trim), 0 2px 0 var(--outline); }
@@ -404,7 +404,7 @@
       gap: 5px;
     }
     .oyun-galeri-alt-btn.pass-vurgu {
-      background: linear-gradient(180deg, #fff7cc 0%, #ffd982 100%);
+      background: linear-gradient(180deg, #ffe2eb 0%, #ff9ebb 100%);
     }
     .oyun-galeri-alt-btn:hover { transform: translateY(-2px); }
     .oyun-galeri-alt-btn:active { transform: translateY(2px); box-shadow: 0 0 0 3px var(--mint-trim), 0 2px 0 var(--outline); }
@@ -544,7 +544,7 @@
     .kurdele-bar-ic { width: 15%; height: 100%; border-radius: 999px; background: repeating-linear-gradient(-45deg, #ff9ec4, #ff9ec4 10px, #fff7fb 10px, #fff7fb 20px); transition: width 0.25s ease; }
     .loader-yuzde { font-size: 13px; font-weight: 700; color: #d9578c; letter-spacing: 0.5px; }
 
-    .modal-arka { display: none; position: fixed; inset: 0; background: rgba(90, 60, 58, 0.42); z-index: 80; align-items: center; justify-content: center; padding: 16px; }
+    .modal-arka { display: none; position: fixed; inset: 0; background: rgba(90, 60, 58, 0.48); z-index: 80; align-items: center; justify-content: center; padding: 16px; }
     .modal-arka.acik { display: flex; }
     .modal-kart { background: var(--panel-bg); border: 3.5px solid var(--outline); border-radius: 26px; max-width: 400px; width: 100%; overflow: hidden; box-shadow: 0 0 0 4px var(--mint-trim), 0 8px 0 var(--outline); }
     .modal-baslik { background: var(--header-pink); color: #fff; padding: 12px 18px; font-size: 19px; font-weight: 700; text-align: center; border-bottom: 3px solid var(--outline); text-shadow: -1.5px -1.5px 0 var(--outline), 1.5px -1.5px 0 var(--outline), -1.5px 1.5px 0 var(--outline), 1.5px 1.5px 0 var(--outline); }
@@ -555,23 +555,37 @@
     .ses-slider { width: 100%; accent-color: #f06ba0; cursor: pointer; }
     .modal-kapat { font-family: inherit; padding: 10px; border-radius: 14px; border: 2.5px solid var(--outline); background: var(--yellow-btn); color: var(--outline); font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 3px 0 var(--outline); }
 
-    /* STAR PASS MODAL STİLLERİ */
+    /* ==========================================================================
+       YENİ BEAUTY OF RED PASS MODAL TASARIMI (Sol Vitrin + Sağ 3 Sütunlu Yol)
+       ========================================================================== */
     .pass-modal-kart {
-      max-width: 880px;
-      width: 100%;
-      max-height: 90vh;
+      max-width: 1020px;
+      width: 96vw;
+      height: min(88vh, 620px);
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, #fff4f9 0%, #fbd6e7 100%);
+      background: linear-gradient(135deg, #ffeaf2 0%, #ffd2e4 50%, #f8bfd8 100%);
+      border: 4px solid var(--outline);
+      border-radius: 30px;
+      box-shadow: 0 0 0 5px var(--mint-trim), 0 10px 0 var(--outline), 0 22px 45px rgba(90, 60, 58, 0.32);
+      overflow: hidden;
     }
     .pass-modal-baslik {
-      background: linear-gradient(180deg, #ff8eb9 0%, #e85d96 100%);
+      background: linear-gradient(90deg, #e63968 0%, #ff6b98 55%, #e63968 100%);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 12px 18px;
+      padding: 10px 18px;
+      border-bottom: 3.5px solid var(--outline);
+    }
+    .pass-ust-sol-baslik {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 700;
     }
     .pass-ust-bakiye {
       display: inline-flex;
@@ -588,46 +602,229 @@
       color: var(--outline);
       border: 2.5px solid var(--outline);
       border-radius: 999px;
-      padding: 3px 11px;
+      padding: 3px 12px;
       font-size: 14px;
       font-weight: 700;
       box-shadow: 0 2px 0 var(--outline);
     }
-    .pass-govde {
-      padding: 16px;
-      overflow-y: auto;
+    .pass-ust-kapat-x {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid var(--outline);
+      background: var(--yellow-btn);
+      color: var(--outline);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: none;
+    }
+    .pass-ust-kapat-x:active { transform: translateY(2px); box-shadow: none; }
+
+    .pass-vitrin-duzen {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 315px 1fr;
+      overflow: hidden;
+      min-height: 0;
+    }
+    @media (max-width: 820px) {
+      .pass-modal-kart { height: 92vh; }
+      .pass-vitrin-duzen {
+        grid-template-columns: 1fr;
+        grid-template-rows: 220px 1fr;
+      }
+    }
+
+    /* Sol Vitrin (Beauty of Red + Passimage.png) */
+    .pass-sol-vitrin {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 194, 214, 0.55) 48%, rgba(230, 57, 104, 0.28) 100%);
+      border-right: 3.5px solid var(--outline);
+      padding: 14px 14px 12px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-    .pass-aciklama {
-      background: #fff9fc;
-      border: 2.5px dashed var(--outline);
-      border-radius: 16px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.45;
+      align-items: center;
+      justify-content: space-between;
       text-align: center;
+      overflow: hidden;
     }
-    .pass-ilerleme-izgara {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-      gap: 14px;
+    @media (max-width: 820px) {
+      .pass-sol-vitrin {
+        border-right: none;
+        border-bottom: 3.5px solid var(--outline);
+        flex-direction: row;
+        padding: 10px 14px;
+        gap: 12px;
+      }
     }
-    .pass-kademe-kart {
+    .pass-sol-ust-yazi {
       position: relative;
-      background: #fff7fb;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .pass-sezon-rozet {
+      background: linear-gradient(180deg, #ff5c8a 0%, #c9184a 100%);
+      color: #fff;
+      border: 2px solid var(--outline);
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 0 var(--outline);
+    }
+    .pass-beauty-baslik {
+      margin: 2px 0 0;
+      font-family: "Pacifico", cursive;
+      font-size: clamp(24px, 3vw, 31px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: #d62851;
+      text-shadow:
+        -2px -2px 0 #fff,
+         2px -2px 0 #fff,
+        -2px  2px 0 #fff,
+         2px  2px 0 #fff,
+         0 3px 0 rgba(90, 60, 58, 0.25);
+    }
+    .pass-kiz-cerceve {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0;
+    }
+    .pass-kiz-gorsel {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 16px rgba(155, 25, 62, 0.34));
+      user-select: none;
+      pointer-events: none;
+    }
+    .pass-sol-alt-not {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 249, 252, 0.92);
+      border: 2px solid var(--outline);
+      border-radius: 14px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--outline);
+      box-shadow: 0 3px 0 var(--outline);
+    }
+    @media (max-width: 820px) {
+      .pass-sol-alt-not { display: none; }
+      .pass-kiz-cerceve { max-width: 145px; height: 100%; }
+    }
+
+    /* Sağ 3 Sütunlu Ödül Yolu Alanı */
+    .pass-sag-yol-bolumu {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .pass-yol-ust-cubuk {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pass-yol-bilgi-hap {
+      background: #fff9fc;
+      border: 2px solid var(--outline);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--outline);
+    }
+    .pass-kaydir-butonlar {
+      display: inline-flex;
+      gap: 6px;
+    }
+    .pass-kaydir-ok {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2.5px solid var(--outline);
+      background: var(--yellow-btn);
+      color: var(--outline);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--outline);
+    }
+    .pass-kaydir-ok:active { transform: translateY(2px); box-shadow: none; }
+
+    /* Tam 3 Sütun Görünümlü Yatay Kaydırılabilir Ödül Yolu */
+    .pass-ilerleme-izgara {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 24px) / 3);
+      gap: 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      padding: 4px 2px 8px;
+    }
+    @media (max-width: 560px) {
+      .pass-ilerleme-izgara {
+        grid-auto-columns: calc((100% - 12px) / 2);
+      }
+    }
+    .pass-ilerleme-izgara::-webkit-scrollbar { height: 8px; }
+    .pass-ilerleme-izgara::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 999px;
+      border: 1.5px solid var(--outline);
+    }
+    .pass-ilerleme-izgara::-webkit-scrollbar-thumb {
+      background: #ff6b98;
+      border-radius: 999px;
+      border: 1.5px solid var(--outline);
+    }
+
+    .pass-kademe-kart {
+      scroll-snap-align: start;
+      position: relative;
+      background: linear-gradient(180deg, #fff9fc 0%, #ffe6f0 100%);
       border: 3px solid var(--outline);
       border-radius: 22px;
-      padding: 11px 10px;
+      padding: 12px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 4px 0 var(--outline);
+      box-shadow: 0 5px 0 var(--outline);
       transition: transform 0.14s ease;
+      height: 100%;
     }
     .pass-kademe-kart.para-kademe {
       background: linear-gradient(180deg, #eef6ff 0%, #dbe9ff 100%);
@@ -635,41 +832,52 @@
     .pass-kademe-kart.acik-hazir {
       border-color: #d62851;
       box-shadow: 0 0 0 3px #ffd166, 0 5px 0 var(--outline);
-      transform: translateY(-2px);
     }
     .pass-kademe-kart.alindi {
       background: #f1e6ec;
-      opacity: 0.9;
+      opacity: 0.92;
     }
+
     .pass-hedef-rozet {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       background: var(--yellow-btn);
-      border: 2px solid var(--outline);
+      border: 2.5px solid var(--outline);
       border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 13px;
+      padding: 3px 13px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--outline);
+      box-shadow: 0 2px 0 var(--outline);
     }
 
-    /* Lacivert Sahne + Spot Işığı Vitrin Kutusu */
+    /* Lacivert Sahne + Pembe Yıldız + Spot Işığı Vitrin Kutusu */
     .pass-gorsel-kutu {
       position: relative;
-      width: 134px;
-      height: 134px;
-      border-radius: 20px;
+      width: 100%;
+      flex: 1;
+      min-height: 120px;
+      border-radius: 18px;
       background: radial-gradient(circle at 50% 24%, #1e3778 0%, #0e1b46 58%, #070e28 100%);
       border: 2.5px solid var(--outline);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
+      padding: 8px;
       overflow: hidden;
       box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55), 0 3px 0 rgba(90, 60, 58, 0.2);
     }
-    /* Tepeden vuran konik sahne spot ışığı */
+    .pass-pembe-yildiz {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      z-index: 3;
+      font-size: 16px;
+      line-height: 1;
+      filter: drop-shadow(0 0 6px rgba(255, 117, 160, 0.9));
+      pointer-events: none;
+    }
     .pass-gorsel-kutu::before {
       content: "";
       position: absolute;
@@ -687,7 +895,6 @@
       pointer-events: none;
       z-index: 1;
     }
-    /* Sahne zemini ışık halesi */
     .pass-gorsel-kutu::after {
       content: "";
       position: absolute;
@@ -716,15 +923,17 @@
     .pass-gorsel-kutu img {
       position: relative;
       z-index: 2;
-      width: 96%;
-      height: 96%;
+      max-width: 92%;
+      max-height: 92%;
+      width: auto;
+      height: auto;
       object-fit: contain;
       pointer-events: none;
       filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px rgba(255, 244, 190, 0.35));
       transition: transform 0.18s ease;
     }
     .pass-kademe-kart.acik-hazir .pass-gorsel-kutu img {
-      transform: scale(1.04);
+      transform: scale(1.05);
       filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 14px rgba(255, 235, 140, 0.65));
     }
     .pass-kademe-kart.kilitli-durum .pass-gorsel-kutu img {
@@ -740,8 +949,8 @@
     .pass-claim-btn {
       width: 100%;
       font-family: inherit;
-      padding: 7px 8px;
-      border-radius: 12px;
+      padding: 8px 8px;
+      border-radius: 13px;
       border: 2.5px solid var(--outline);
       font-size: 13px;
       font-weight: 700;
@@ -1437,6 +1646,7 @@
 </head>
 <body>
   <audio id="oyunMuzik" src="zezedress.mp3" loop preload="auto"></audio>
+  <audio id="sureliMuzik" src="Zezetimingmusic.mp3" loop preload="auto"></audio>
 
   <div class="parilti-alani" id="pariltiAlani" aria-hidden="true"></div>
   <div class="patlama-alani" id="patlamaAlani" aria-hidden="true"></div>
@@ -1467,22 +1677,47 @@
     </div>
   </div>
 
-  <!-- STAR PASS MODAL -->
-  <div class="modal-arka" id="starPassModal" role="dialog" aria-modal="true" aria-label="Star Pass">
+  <!-- STAR PASS MODAL (BEAUTY OF RED YENİ UI) -->
+  <div class="modal-arka" id="starPassModal" role="dialog" aria-modal="true" aria-label="Beauty of Red Star Pass">
     <div class="modal-kart pass-modal-kart">
       <div class="modal-baslik pass-modal-baslik">
-        <span id="passModalBaslik">🌟 Star Pass</span>
+        <span class="pass-ust-sol-baslik" id="passModalBaslik">🌹 Beauty of Red Pass</span>
         <div class="pass-ust-bakiye">
           <span class="pass-bakiye-hap"><img src="Yıldız.png" alt="Star" class="yildiz-png mini" onload="seffafBoslukKirp(this)" onerror="this.outerHTML='★'" /> <span class="yildiz-deger">0</span></span>
           <span class="pass-bakiye-hap"><img src="Para.png" alt="Coin" class="para-png mini" onload="seffafBoslukKirp(this)" onerror="this.outerHTML='🪙'" /> <span class="para-deger">0</span></span>
+          <button type="button" class="pass-ust-kapat-x" id="passKapatBtn" onclick="starPassKapat()" aria-label="Close">✕</button>
         </div>
       </div>
-      <div class="pass-govde">
-        <div class="pass-aciklama" id="passAciklama">
-          Süreli oyunda yıldız biriktir! Her <strong>15★</strong>'da yeni özel eşya, aralarda ise <strong>45 Para</strong> ödülünü <strong>Claim</strong> ile topla!
+
+      <div class="pass-vitrin-duzen">
+        <!-- Sol Vitrin: Beauty of Red Başlığı + Passimage.png -->
+        <div class="pass-sol-vitrin">
+          <div class="pass-sol-ust-yazi">
+            <span class="pass-sezon-rozet" id="passSezonRozet">SEASON PASS</span>
+            <h2 class="pass-beauty-baslik" id="passBeautyBaslik">Beauty of Red</h2>
+          </div>
+
+          <div class="pass-kiz-cerceve">
+            <img src="Passimage.png" alt="Beauty of Red" class="pass-kiz-gorsel" onload="seffafBoslukKirp(this)" />
+          </div>
+
+          <div class="pass-sol-alt-not" id="passAciklama">
+            Süreli oyunda yıldız biriktir! Her <strong>15★</strong>'da özel <strong>Beauty of Red</strong> eşyası, aralarda <strong>45 Para</strong> ödülünü <strong>Claim</strong> ile topla!
+          </div>
         </div>
-        <div class="pass-ilerleme-izgara" id="passIlerlemeIzgara"></div>
-        <button type="button" class="modal-kapat" id="passKapatBtn" onclick="starPassKapat()">Kapat</button>
+
+        <!-- Sağ 3 Sütunlu Ödül Yolu -->
+        <div class="pass-sag-yol-bolumu">
+          <div class="pass-yol-ust-cubuk">
+            <span class="pass-yol-bilgi-hap" id="passYolBilgiHap">✨ Ödül Yolu (21 Kademe)</span>
+            <div class="pass-kaydir-butonlar">
+              <button type="button" class="pass-kaydir-ok" onclick="passYolKaydir(-1)" aria-label="Previous">◀</button>
+              <button type="button" class="pass-kaydir-ok" onclick="passYolKaydir(1)" aria-label="Next">▶</button>
+            </div>
+          </div>
+
+          <div class="pass-ilerleme-izgara" id="passIlerlemeIzgara"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1576,8 +1811,8 @@
       <button type="button" class="soru-isareti-btn" id="girisSoruBtn" onclick="howToPlayAc(true)" title="How to Play" aria-label="How to Play">?</button>
       <button type="button" class="mini-kutu-btn pass-btn" onclick="starPassAc()">
         <span class="pass-bildirim-nokta" id="girisPassNokta">!</span>
-        <span class="mini-ikon">🌟</span>
-        <span class="mini-yazi"><span id="girisPassEtiket">Star Pass</span> (<span class="para-deger">0</span> <img src="Para.png" alt="Coin" class="para-png kucuk" onload="seffafBoslukKirp(this)" onerror="this.outerHTML='🪙'" />)</span>
+        <span class="mini-ikon">🌹</span>
+        <span class="mini-yazi"><span id="girisPassEtiket">Beauty of Red</span> (<span class="para-deger">0</span> <img src="Para.png" alt="Coin" class="para-png kucuk" onload="seffafBoslukKirp(this)" onerror="this.outerHTML='🪙'" />)</span>
       </button>
       <button type="button" class="mini-kutu-btn" onclick="galeriAc()">
         <span class="mini-ikon">🖼️</span>
@@ -1657,7 +1892,7 @@
     <div class="sag-ust-aksiyonlar">
       <button type="button" class="oyun-galeri-alt-btn pass-vurgu" id="oyunPassAltBtn" onclick="starPassAc()">
         <span class="pass-bildirim-nokta" id="oyunPassNokta">!</span>
-        <span id="oyunPassBtnMetin">🌟 Star Pass</span>
+        <span id="oyunPassBtnMetin">🌹 Beauty of Red</span>
       </button>
       <button type="button" class="oyun-galeri-alt-btn" id="oyunGaleriAltBtn" onclick="galeriAc()">🖼️ Galeri</button>
       <button type="button" class="oyun-galeri-alt-btn" id="etiketRehberTetikBtn" onclick="etiketRehberPopToggle()">🏷️ Etiketler</button>
@@ -1737,7 +1972,7 @@
     let aktifDil = localStorage.getItem(DIL_KEY) === "en" ? "en" : "tr";
     let oyunModu = "sureli";
 
-    // STAR PASS TANIMLARI
+    // STAR PASS TANIMLARI (BEAUTY OF RED)
     const STAR_PASS_ESYALARI = [
       { id: "pass_ayakkabi", hedef: 15,  kategori: "Ayakkabı", tabloGorsel: "Passayakkabı.png", dolapGorsel: "Passayakkabı.png", adTr: "Pass Ayakkabı", adEn: "Pass Shoes",   tarzlar: ["şık", "zarif"] },
       { id: "pass_corap",    hedef: 30,  kategori: "Çorap",    tabloGorsel: "Passçorap.png",    dolapGorsel: "Passçorap.png",    adTr: "Pass Çorap",    adEn: "Pass Socks",   tarzlar: ["tatlı", "süslü"] },
@@ -1795,22 +2030,23 @@
         modSureliAlt: "2 Dakika • Görev & Yıldız + Para Ödülü",
         modSerbestBaslik: "🎀 Serbest Oyun",
         modSerbestAlt: "Süre Yok • Özgürce Tasarla",
-        girisPass: "Star Pass",
+        girisPass: "Beauty of Red",
         girisGaleri: "Galeri",
         girisSifirla: "Oyunu Sıfırla",
         seoBaslik: "Nasıl Oynanır",
-        seoMetin: "Ten rengini, yüz hatlarını, saçını, kıyafetlerini ve aksesuarlarını seç; Süreli Oyun'da yıldız ve para kazanarak Star Pass ödüllerini topla ve dolaptaki kilitli eşyaları aç!",
+        seoMetin: "Ten rengini, yüz hatlarını, saçını, kıyafetlerini ve aksesuarlarını seç; Süreli Oyun'da yıldız ve para kazanarak Beauty of Red Pass ödüllerini topla ve dolaptaki kilitli eşyaları aç!",
         birDahaGosterme: "Bir daha gösterme",
-        passModalBaslik: "🌟 Star Pass",
-        passAciklama: "Yıldız topladıkça yeni kademeler açılır! İlk eşya <strong>15★</strong>'da açılır ve her eşya <strong>+15★</strong> artar. Her iki eşya arasında <strong>45 Para</strong> ödülünü <strong>Claim</strong> ile alabilir, paranla dolaptaki kilitli eşyaları açabilirsin!",
+        passModalBaslik: "🌹 Beauty of Red Pass",
+        passYolBilgi: `✨ Ödül Yolu (${STAR_PASS_ADIMLARI.length} Kademe)`,
+        passAciklama: "Süreli oyunda yıldız biriktir! Her <strong>15★</strong>'da özel <strong>Beauty of Red</strong> eşyası, aralarda <strong>45 Para</strong> ödülünü <strong>Claim</strong> ile topla!",
         passClaimHazir: "Claim ✨",
         passClaimAlindi: "Alındı ✓",
         passClaimKilitli: (y) => `${y}★ Gerekli`,
-        passDolabaEklendi: (ad, kat) => `🌟 "${ad}" alındı ve ${kat} dolabına eklendi!`,
+        passDolabaEklendi: (ad, kat) => `🌹 "${ad}" alındı ve ${kat} dolabına eklendi!`,
         passParaAlindi: (m) => `🪙 +${m} Para hesabına eklendi!`,
         satinAlBaslik: "🔓 Eşya Kilidini Aç",
         satinAlSoru: (fiyat, bakiye) => `Bu eşyanın kilidini <strong>${fiyat} Para</strong> karşılığında açmak istiyor musun?<br><span style="opacity:0.8">Mevcut Paran: ${bakiye}</span>`,
-        satinAlYetersiz: (fiyat, bakiye) => `Bu eşya için <strong>${fiyat} Para</strong> gerekiyor (Mevcut: ${bakiye}). Süreli oyundan veya Star Pass'ten para kazanabilirsin!`,
+        satinAlYetersiz: (fiyat, bakiye) => `Bu eşya için <strong>${fiyat} Para</strong> gerekiyor (Mevcut: ${bakiye}). Süreli oyundan veya Beauty of Red Pass'ten para kazanabilirsin!`,
         satinAlVazgec: "Vazgeç",
         satinAlOnay: (fiyat) => `Satın Al (${fiyat})`,
         satinAlBasarili: "🔓 Eşya kilidi açıldı ve giyildi!",
@@ -1838,7 +2074,7 @@
         ayarParilti: "Sabit & Dokunuş Işıltıları",
         ayarSahneParilti: "Sahne Parıltısı",
         ayarAnimasyon: "Giriş Karakteri Animasyonu",
-        oyunPassBtn: "🌟 Star Pass",
+        oyunPassBtn: "🌹 Beauty of Red",
         oyunGaleriBtn: "🖼️ Galeri",
         oyunEtiketBtn: "🏷️ Etiketler",
         etiketPopBaslik: "🏷️ Tarz İşaretleri",
@@ -1916,22 +2152,23 @@
         modSureliAlt: "2 Minutes • Style Task, Stars & Coins",
         modSerbestBaslik: "🎀 Free Play",
         modSerbestAlt: "No Timer • Dress Up Freely",
-        girisPass: "Star Pass",
+        girisPass: "Beauty of Red",
         girisGaleri: "Gallery",
         girisSifirla: "Reset Game",
         seoBaslik: "How to Play",
-        seoMetin: "Pick skin tone, facial features, hair, outfits, and accessories; earn stars and coins in Timed Mode to claim Star Pass items and unlock wardrobe pieces!",
+        seoMetin: "Pick skin tone, facial features, hair, outfits, and accessories; earn stars and coins in Timed Mode to claim Beauty of Red Pass items and unlock wardrobe pieces!",
         birDahaGosterme: "Don't show again",
-        passModalBaslik: "🌟 Star Pass",
-        passAciklama: "Collect stars to unlock new tiers! The first item unlocks at <strong>15★</strong> and increases by <strong>+15★</strong> each. Claim <strong>45 Coins</strong> between every two items to unlock locked wardrobe pieces!",
+        passModalBaslik: "🌹 Beauty of Red Pass",
+        passYolBilgi: `✨ Reward Track (${STAR_PASS_ADIMLARI.length} Tiers)`,
+        passAciklama: "Collect stars in Timed Mode! Every <strong>15★</strong> unlocks a special <strong>Beauty of Red</strong> piece, plus claim <strong>45 Coins</strong> in between!",
         passClaimHazir: "Claim ✨",
         passClaimAlindi: "Claimed ✓",
         passClaimKilitli: (y) => `${y}★ Required`,
-        passDolabaEklendi: (ad, kat) => `🌟 Claimed "${ad}" and added to ${kat}!`,
+        passDolabaEklendi: (ad, kat) => `🌹 Claimed "${ad}" and added to ${kat}!`,
         passParaAlindi: (m) => `🪙 +${m} Coins added to your balance!`,
         satinAlBaslik: "🔓 Unlock Item",
         satinAlSoru: (fiyat, bakiye) => `Unlock this item for <strong>${fiyat} Coins</strong>?<br><span style="opacity:0.8">Your Coins: ${bakiye}</span>`,
-        satinAlYetersiz: (fiyat, bakiye) => `You need <strong>${fiyat} Coins</strong> to unlock this item (Current: ${bakiye}). Earn coins in Timed Mode or Star Pass!`,
+        satinAlYetersiz: (fiyat, bakiye) => `You need <strong>${fiyat} Coins</strong> to unlock this item (Current: ${bakiye}). Earn coins in Timed Mode or Beauty of Red Pass!`,
         satinAlVazgec: "Cancel",
         satinAlOnay: (fiyat) => `Unlock (${fiyat})`,
         satinAlBasarili: "🔓 Item unlocked and equipped!",
@@ -1959,7 +2196,7 @@
         ayarParilti: "Ambient & Touch Sparkles",
         ayarSahneParilti: "Stage Sparkles",
         ayarAnimasyon: "Title Character Animation",
-        oyunPassBtn: "🌟 Star Pass",
+        oyunPassBtn: "🌹 Beauty of Red",
         oyunGaleriBtn: "🖼️ Gallery",
         oyunEtiketBtn: "🏷️ Tags",
         etiketPopBaslik: "🏷️ Style Tags",
@@ -2257,9 +2494,26 @@
     const CANVAS_H = 1500;
     const canvas = document.getElementById("sahne");
     const ctx = canvas.getContext("2d");
+
     const oyunMuzik = document.getElementById("oyunMuzik");
+    const sureliMuzik = document.getElementById("sureliMuzik");
     oyunMuzik.volume = 0.65;
+    sureliMuzik.volume = 0.65;
     let muzikAcik = true;
+
+    function aktifMuzikElementi() {
+      const oyunAcik = document.getElementById("oyunEkrani").style.display === "block";
+      return (oyunAcik && oyunModu === "sureli") ? sureliMuzik : oyunMuzik;
+    }
+
+    function pasifMuzigiDurdur() {
+      const aktif = aktifMuzikElementi();
+      const diger = aktif === sureliMuzik ? oyunMuzik : sureliMuzik;
+      if (!diger.paused) {
+        diger.pause();
+        diger.currentTime = 0;
+      }
+    }
 
     const YILDIZ_KEY = "zeze_yildiz_sayisi";
     const PARA_KEY = "zeze_para_sayisi_v1";
@@ -2382,8 +2636,8 @@
       document.getElementById("howToPlayBirDahaYazi").textContent = t.birDahaGosterme;
 
       document.getElementById("passModalBaslik").textContent = t.passModalBaslik;
+      document.getElementById("passYolBilgiHap").textContent = t.passYolBilgi;
       document.getElementById("passAciklama").innerHTML = t.passAciklama;
-      document.getElementById("passKapatBtn").textContent = t.kapat;
       document.getElementById("satinAlBaslik").textContent = t.satinAlBaslik;
       document.getElementById("satinAlIptalBtn").textContent = t.satinAlVazgec;
 
@@ -2554,7 +2808,7 @@
       document.getElementById("howToPlayModal").classList.remove("acik");
     }
 
-    // STAR PASS FONKSİYONLARI
+    // BEAUTY OF RED STAR PASS FONKSİYONLARI
     function starPassAc() {
       starPassCiz();
       document.getElementById("starPassModal").classList.add("acik");
@@ -2562,6 +2816,12 @@
 
     function starPassKapat() {
       document.getElementById("starPassModal").classList.remove("acik");
+    }
+
+    function passYolKaydir(yon) {
+      const izgara = document.getElementById("passIlerlemeIzgara");
+      if (!izgara) return;
+      izgara.scrollBy({ left: yon * izgara.clientWidth, behavior: "smooth" });
     }
 
     function starPassCiz() {
@@ -2586,6 +2846,12 @@
 
         const gorselKutu = document.createElement("div");
         gorselKutu.className = "pass-gorsel-kutu";
+
+        const pembeYildiz = document.createElement("span");
+        pembeYildiz.className = "pass-pembe-yildiz";
+        pembeYildiz.textContent = "🩷";
+        gorselKutu.appendChild(pembeYildiz);
+
         const img = document.createElement("img");
         img.src = adim.tabloGorsel;
         img.alt = aktifDil === "en" ? adim.adEn : adim.adTr;
@@ -3360,31 +3626,46 @@
     }
 
     function muzigiBaslat() {
-      if (!muzikAcik || !oyunMuzik.paused) return;
-      oyunMuzik.play().catch(() => {});
+      pasifMuzigiDurdur();
+      const hedefMuzik = aktifMuzikElementi();
+      if (!muzikAcik || !hedefMuzik.paused) return;
+      hedefMuzik.play().catch(() => {});
     }
 
     function muzikDurumDegistir(acik) {
       muzikAcik = acik;
+      pasifMuzigiDurdur();
+      const hedefMuzik = aktifMuzikElementi();
       if (acik) {
-        if (oyunMuzik.volume === 0) {
+        if (hedefMuzik.volume === 0) {
           oyunMuzik.volume = 0.65;
+          sureliMuzik.volume = 0.65;
           document.getElementById("muzikSesRange").value = 65;
           document.getElementById("sesYuzdeYazi").textContent = "%65";
         }
-        oyunMuzik.play().catch(() => {});
+        hedefMuzik.play().catch(() => {});
       } else {
         oyunMuzik.pause();
+        sureliMuzik.pause();
       }
     }
 
     function muzikSesDegistir(deger) {
       const oran = Math.max(0, Math.min(100, Number(deger) || 0));
       oyunMuzik.volume = oran / 100;
+      sureliMuzik.volume = oran / 100;
       document.getElementById("sesYuzdeYazi").textContent = "%" + oran;
       const toggle = document.getElementById("muzikToggle");
-      if (oran === 0) { muzikAcik = false; toggle.checked = false; oyunMuzik.pause(); }
-      else if (!muzikAcik) { muzikAcik = true; toggle.checked = true; oyunMuzik.play().catch(() => {}); }
+      if (oran === 0) {
+        muzikAcik = false;
+        toggle.checked = false;
+        oyunMuzik.pause();
+        sureliMuzik.pause();
+      } else if (!muzikAcik) {
+        muzikAcik = true;
+        toggle.checked = true;
+        muzigiBaslat();
+      }
     }
 
     function ekranGoster(hedef) {
@@ -3392,9 +3673,8 @@
       document.getElementById("isimEkrani").style.display = hedef === "isim" ? "flex" : "none";
       document.getElementById("yukleniyorEkrani").style.display = hedef === "yukleniyor" ? "flex" : "none";
       document.getElementById("oyunEkrani").style.display = hedef === "oyun" ? "block" : "none";
-      if (hedef === "oyun") {
-        muzigiBaslat();
-      } else {
+      muzigiBaslat();
+      if (hedef !== "oyun") {
         tumZamanlayicilariTemizle();
       }
     }
@@ -3930,210 +4210,153 @@
       const data = imgData.data;
 
       let sumR = 0, sumG = 0, sumB = 0, count = 0;
-      for (let y = Math.floor(CANVAS_H * 0.34); y < Math.floor(CANVAS_H * 0.62); y += 3) {
-        for (let x = Math.floor(CANVAS_W * 0.38); x < Math.floor(CANVAS_W * 0.62); x += 3) {
-          const idx = (y * CANVAS_W + x) * 4;
-          if (data[idx + 3] < 200) continue;
-          const r = data[idx], g = data[idx + 1], b = data[idx + 2];
-          if (r > b + 18 && r > 120 && !(b > r + 10)) {
+      for (let y = Math.floor(CANVAS_H * 0.16); y < Math.floor(CANVAS_H * 0.44); y += 2) {
+        for (let x = Math.floor(CANVAS_W * 0.40); x < Math.floor(CANVAS_W * 0.60); x += 2) {
+          const i = (y * CANVAS_W + x) * 4;
+          const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+          if (a > 240 && r > 120 && g > 80 && r > b + 12) {
             sumR += r; sumG += g; sumB += b; count++;
           }
         }
       }
 
-      const skinR = count > 20 ? Math.round(sumR / count) : 244;
-      const skinG = count > 20 ? Math.round(sumG / count) : 208;
-      const skinB = count > 20 ? Math.round(sumB / count) : 186;
+      if (count > 30) {
+        const skinR = Math.round(sumR / count);
+        const skinG = Math.round(sumG / count);
+        const skinB = Math.round(sumB / count);
 
-      const yBas = Math.floor(CANVAS_H * 0.32);
-      const ySon = Math.floor(CANVAS_H * 0.67);
-      const xBas = Math.floor(CANVAS_W * 0.28);
-      const xSon = Math.floor(CANVAS_W * 0.72);
-
-      for (let y = yBas; y < ySon; y++) {
-        for (let x = xBas; x < xSon; x++) {
-          const idx = (y * CANVAS_W + x) * 4;
-          if (data[idx + 3] < 40) continue;
-          const r = data[idx], g = data[idx + 1], b = data[idx + 2];
-
-          const maviBaskin = (b > r + 12 && b > 85) || (b > r + 6 && g > r + 8 && b > 110);
-          if (maviBaskin) {
-            const parlaklikOran = Math.max(0.76, Math.min(1.06, (r + g + b) / (3 * 165)));
-            data[idx]     = Math.min(255, Math.round(skinR * parlaklikOran));
-            data[idx + 1] = Math.min(255, Math.round(skinG * parlaklikOran));
-            data[idx + 2] = Math.min(255, Math.round(skinB * parlaklikOran));
+        for (let y = Math.floor(CANVAS_H * 0.25); y < Math.floor(CANVAS_H * 0.72); y++) {
+          for (let x = Math.floor(CANVAS_W * 0.30); x < Math.floor(CANVAS_W * 0.70); x++) {
+            const i = (y * CANVAS_W + x) * 4;
+            const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+            if (a < 30) continue;
+            const cizgiMi = r < 115 && g < 90 && b < 90;
+            const tenMi = Math.abs(r - skinR) < 42 && Math.abs(g - skinG) < 38 && Math.abs(b - skinB) < 38;
+            if (!cizgiMi && !tenMi) {
+              data[i] = skinR;
+              data[i + 1] = skinG;
+              data[i + 2] = skinB;
+            }
           }
         }
+        tctx.putImageData(imgData, 0, 0);
       }
 
-      tctx.putImageData(imgData, 0, 0);
       tenCamasirsizOnbellek.set(tenImg, c);
       return c;
     }
 
-    function kiyafetGiyiliMi() {
-      const ust = aktifSeciliParca("Üst");
-      const alt = aktifSeciliParca("Alt");
-      const elbise = aktifSeciliParca("Elbise");
-      return Boolean((ust && ust.img) || (alt && alt.img) || (elbise && elbise.img));
-    }
-
-    function gozBeyaziMaskesiAl(gozImg) {
+    function gozSkleraMaskesiAl(gozImg) {
       const onbellekli = gozMaskeOnbellek.get(gozImg);
       if (onbellekli) return onbellekli;
 
-      const c = document.createElement("canvas");
-      c.width = CANVAS_W; c.height = CANVAS_H;
-      const mctx = c.getContext("2d"); yumusakAyarla(mctx);
+      const maskeCanvas = document.createElement("canvas");
+      maskeCanvas.width = CANVAS_W;
+      maskeCanvas.height = CANVAS_H;
+      const mctx = maskeCanvas.getContext("2d");
+      yumusakAyarla(mctx);
       mctx.drawImage(gozImg, 0, 0, CANVAS_W, CANVAS_H);
+
       const imgData = mctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
       const data = imgData.data;
+
       for (let i = 0; i < data.length; i += 4) {
         const a = data[i + 3];
-        if (a < 20) continue;
-        const r = data[i], g = data[i + 1], b = data[i + 2];
-        const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
-        if (maxC < 120 || (maxC - minC) > 38) {
+        if (a < 25) {
           data[i + 3] = 0;
-        } else {
-          data[i] = 255; data[i + 1] = 255; data[i + 2] = 255; data[i + 3] = 255;
+          continue;
         }
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const parlaklik = (r + g + b) / 3;
+        const fark = Math.max(r, g, b) - Math.min(r, g, b);
+        const gozAkiMi = parlaklik > 195 && fark < 38;
+        data[i] = 255;
+        data[i + 1] = 255;
+        data[i + 2] = 255;
+        data[i + 3] = gozAkiMi ? a : 0;
       }
+
       mctx.putImageData(imgData, 0, 0);
-      gozMaskeOnbellek.set(gozImg, c);
-      return c;
+      gozMaskeOnbellek.set(gozImg, maskeCanvas);
+      return maskeCanvas;
     }
 
-    function irisCiz(targetCtx, irisImg, gozImg, r) {
+    function pastelIrisCiz(targetCtx, irisImg, r, gozImg) {
       yumusakAyarla(targetCtx);
-      irisCtx.clearRect(0, 0, irisCanvas.width, irisCanvas.height); yumusakAyarla(irisCtx);
+      irisCtx.clearRect(0, 0, irisCanvas.width, irisCanvas.height);
+      yumusakAyarla(irisCtx);
+      irisCtx.globalCompositeOperation = "source-over";
+      irisCtx.drawImage(irisImg, 0, 0, irisCanvas.width, irisCanvas.height);
 
       if (r && r.ton) {
-        irisCtx.globalCompositeOperation = "source-over";
-        irisCtx.filter = "brightness(" + r.parlaklik + ") contrast(1.08) saturate(1.15)";
-        irisCtx.drawImage(irisImg, 0, 0, irisCanvas.width, irisCanvas.height);
-        irisCtx.filter = "none";
-        irisCtx.globalCompositeOperation = "multiply"; irisCtx.globalAlpha = 0.78; irisCtx.fillStyle = r.ton;
-        irisCtx.fillRect(0, 0, irisCanvas.width, irisCanvas.height);
-        irisCtx.globalAlpha = 1; irisCtx.globalCompositeOperation = "destination-in";
-        irisCtx.drawImage(irisImg, 0, 0, irisCanvas.width, irisCanvas.height);
-        irisCtx.globalCompositeOperation = "source-over";
-      } else {
-        irisCtx.globalCompositeOperation = "source-over";
-        irisCtx.drawImage(irisImg, 0, 0, irisCanvas.width, irisCanvas.height);
+        const hex = r.ton.replace("#", "");
+        const tr = parseInt(hex.substring(0, 2), 16) / 255;
+        const tg = parseInt(hex.substring(2, 4), 16) / 255;
+        const tb = parseInt(hex.substring(4, 6), 16) / 255;
+        const parlaklik = r.parlaklik || 0.92;
+
+        const imgData = irisCtx.getImageData(0, 0, irisCanvas.width, irisCanvas.height);
+        const data = imgData.data;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const a = data[i + 3];
+          if (a === 0) continue;
+
+          const origR = data[i] / 255;
+          const origG = data[i + 1] / 255;
+          const origB = data[i + 2] / 255;
+          const lum = 0.299 * origR + 0.587 * origG + 0.114 * origB;
+
+          if (lum > 0.88) continue;
+
+          if (lum < 0.24) {
+            const bebekOrani = lum / 0.24;
+            data[i]     = Math.min(255, Math.round((origR * 0.45 + tr * bebekOrani * 0.45) * 255));
+            data[i + 1] = Math.min(255, Math.round((origG * 0.45 + tg * bebekOrani * 0.45) * 255));
+            data[i + 2] = Math.min(255, Math.round((origB * 0.45 + tb * bebekOrani * 0.45) * 255));
+          } else {
+            const irisLum = Math.min(1.05, (0.28 + lum * 0.78) * parlaklik);
+            data[i]     = Math.min(255, Math.round(tr * irisLum * 255));
+            data[i + 1] = Math.min(255, Math.round(tg * irisLum * 255));
+            data[i + 2] = Math.min(255, Math.round(tb * irisLum * 255));
+          }
+        }
+
+        irisCtx.putImageData(imgData, 0, 0);
       }
 
       if (gozImg) {
-        const maske = gozBeyaziMaskesiAl(gozImg);
+        const maske = gozSkleraMaskesiAl(gozImg);
         irisCtx.globalCompositeOperation = "destination-in";
-        irisCtx.drawImage(maske, 0, 0);
+        irisCtx.drawImage(maske, 0, 0, irisCanvas.width, irisCanvas.height);
         irisCtx.globalCompositeOperation = "source-over";
       }
 
       targetCtx.drawImage(irisCanvas, 0, 0);
     }
 
-    function kawaiiParkeVeHaliCiz(targetCtx) {
-      const w = targetCtx.canvas.width;
-      const h = targetCtx.canvas.height;
-
-      const duvarGrad = targetCtx.createLinearGradient(0, 0, 0, h * 0.76);
-      duvarGrad.addColorStop(0, "#fff2f8");
-      duvarGrad.addColorStop(1, "#f7dbe8");
-      targetCtx.fillStyle = duvarGrad;
-      targetCtx.fillRect(0, 0, w, h * 0.78);
-
-      const zeminY = h * 0.74;
-      targetCtx.fillStyle = "#dfb996";
-      targetCtx.fillRect(0, zeminY, w, h - zeminY);
-
-      const tahtaSayisi = 6;
-      const tahtaYukseklik = (h - zeminY) / tahtaSayisi;
-      const tonlar = ["#e6c4a4", "#d9b18c", "#ebd0b5", "#d3a982"];
-
-      for (let i = 0; i < tahtaSayisi; i++) {
-        const y = zeminY + i * tahtaYukseklik;
-        targetCtx.fillStyle = tonlar[i % tonlar.length];
-        targetCtx.fillRect(0, y, w, tahtaYukseklik);
-
-        targetCtx.strokeStyle = "rgba(90, 60, 58, 0.22)";
-        targetCtx.lineWidth = 3;
-        targetCtx.beginPath();
-        targetCtx.moveTo(0, y);
-        targetCtx.lineTo(w, y);
-        targetCtx.stroke();
-
-        const ekX = ((i * 340 + 180) % (w - 140)) + 70;
-        targetCtx.beginPath();
-        targetCtx.moveTo(ekX, y);
-        targetCtx.lineTo(ekX, y + tahtaYukseklik);
-        targetCtx.stroke();
-      }
-
-      const cx = w * 0.5;
-      const cy = h * 0.875;
-      const rx = w * 0.40;
-      const ry = h * 0.088;
-
-      targetCtx.save();
-      targetCtx.fillStyle = "rgba(90, 60, 58, 0.16)";
-      targetCtx.beginPath();
-      targetCtx.ellipse(cx, cy + 12, rx * 1.01, ry * 1.02, 0, 0, Math.PI * 2);
-      targetCtx.fill();
-
-      const haliGrad = targetCtx.createRadialGradient(cx, cy - 12, rx * 0.1, cx, cy, rx);
-      haliGrad.addColorStop(0, "#ffe8f2");
-      haliGrad.addColorStop(0.75, "#f9b8d4");
-      haliGrad.addColorStop(1, "#e892b9");
-      targetCtx.fillStyle = haliGrad;
-      targetCtx.strokeStyle = "#5a3c3a";
-      targetCtx.lineWidth = 6;
-      targetCtx.beginPath();
-      targetCtx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-      targetCtx.fill();
-      targetCtx.stroke();
-
-      for (let i = 0; i < 140; i++) {
-        const aci = (i * 2.39996) % (Math.PI * 2);
-        const rOran = Math.sqrt((i % 140) / 140) * 0.9;
-        const px = cx + Math.cos(aci) * rx * rOran;
-        const py = cy + Math.sin(aci) * ry * rOran;
-        targetCtx.fillStyle = i % 3 === 0 ? "rgba(255,255,255,0.45)" : "rgba(232,146,185,0.35)";
-        targetCtx.beginPath();
-        targetCtx.arc(px, py, (i % 4) + 2, 0, Math.PI * 2);
-        targetCtx.fill();
-      }
-
-      targetCtx.setLineDash([14, 10]);
-      targetCtx.strokeStyle = "rgba(255, 255, 255, 0.72)";
-      targetCtx.lineWidth = 6;
-      targetCtx.beginPath();
-      targetCtx.ellipse(cx, cy, rx * 0.92, ry * 0.88, 0, 0, Math.PI * 2);
-      targetCtx.stroke();
-      targetCtx.setLineDash([]);
-      targetCtx.restore();
-    }
-
     function birlesikKarakteriOlustur() {
-      birlesikCtx.clearRect(0, 0, birlesikCanvas.width, birlesikCanvas.height); yumusakAyarla(birlesikCtx);
+      birlesikCtx.clearRect(0, 0, birlesikCanvas.width, birlesikCanvas.height);
+      yumusakAyarla(birlesikCtx);
+      const irisAcik = irisIzinliMi();
       const gozParca = aktifGozParca();
-      const irisAktif = irisIzinliMi();
-      const kiyafetVar = kiyafetGiyiliMi();
+      const kiyafetGiydi = Boolean(
+        aktifSeciliParca("Üst")?.img ||
+        aktifSeciliParca("Alt")?.img ||
+        aktifSeciliParca("Elbise")?.img
+      );
 
       for (const katAd of CIZIM_SIRASI) {
-        if (katAd === "İris" && !irisAktif) continue;
+        if (katAd === "İris" && !irisAcik) continue;
         const parca = aktifSeciliParca(katAd);
         if (!parca || !parca.img) continue;
-
         if (katAd === "Ten") {
-          const tenKaynak = kiyafetVar ? tenCamasirsizAl(parca.img) : parca.img;
+          const tenKaynak = kiyafetGiydi ? tenCamasirsizAl(parca.img) : parca.img;
           birlesikCtx.drawImage(tenKaynak, 0, 0, birlesikCanvas.width, birlesikCanvas.height);
         } else if (katAd === "Saç") {
           pastelSacCiz(birlesikCtx, parca.img, PASTEL_SAC_TONLARI[aktifSacRenkIdx]);
         } else if (katAd === "İris") {
-          irisCiz(birlesikCtx, parca.img, gozParca ? gozParca.img : null, PASTEL_IRIS_TONLARI[aktifIrisRenkIdx]);
-        } else if (YUZ_KATEGORILERI.has(katAd)) {
-          birlesikCtx.drawImage(parca.img, 0, 0, birlesikCanvas.width, birlesikCanvas.height);
+          pastelIrisCiz(birlesikCtx, parca.img, PASTEL_IRIS_TONLARI[aktifIrisRenkIdx], gozParca ? gozParca.img : null);
         } else {
           birlesikCtx.drawImage(parca.img, 0, 0, birlesikCanvas.width, birlesikCanvas.height);
         }
@@ -4142,9 +4365,42 @@
 
     function karakteriCiz() {
       birlesikKarakteriOlustur();
-      ctx.clearRect(0, 0, canvas.width, canvas.height); yumusakAyarla(ctx);
-      kawaiiParkeVeHaliCiz(ctx);
-      ctx.drawImage(birlesikCanvas, 0, 0, canvas.width, canvas.height);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      yumusakAyarla(ctx);
+      ctx.drawImage(birlesikCanvas, 0, 0);
+    }
+
+    function kombinRastgele() {
+      rastgeleKullanildi = true;
+      for (const k of KATEGORILER) {
+        const liste = yuklenenler[k.ad] || [];
+        if (!liste.length) { secili[k.ad] = -1; continue; }
+        const acikIndeksler = liste
+          .map((p, idx) => ({ p, idx }))
+          .filter(({ p }) => !parcaKilitliMi(k.ad, p))
+          .map(({ idx }) => idx);
+
+        if (!acikIndeksler.length) { secili[k.ad] = -1; continue; }
+        const minIdx = k.bosSecenek && acikIndeksler.length > 1 ? 1 : 0;
+        const havuz = acikIndeksler.slice(minIdx);
+        secili[k.ad] = havuz[Math.floor(Math.random() * havuz.length)];
+      }
+      if (!irisIzinliMi()) secili["İris"] = -1;
+      aktifSacRenkIdx = Math.floor(Math.random() * PASTEL_SAC_TONLARI.length);
+      aktifIrisRenkIdx = Math.floor(Math.random() * PASTEL_IRIS_TONLARI.length);
+      dolapVeSahneYenile(true);
+      karakterPeriTozuPatlat(26);
+      document.getElementById("durum").textContent = tObj().rastgeleMesaj;
+    }
+
+    function kombinSifirla() {
+      rastgeleKullanildi = false;
+      for (const k of KATEGORILER) {
+        if (!YUZ_KATEGORILERI.has(k.ad) && k.ad !== "Ten" && k.ad !== "Saç") secili[k.ad] = -1;
+      }
+      if (!irisIzinliMi()) secili["İris"] = -1;
+      dolapVeSahneYenile(true);
+      karakterPeriTozuPatlat(20);
     }
 
     document.getElementById("oncekiSayfaBtn").addEventListener("click", () => {
@@ -4156,58 +4412,30 @@
       aktifSayfa = (aktifSayfa + 1) % toplam; dolabiCiz(true);
     });
     document.getElementById("sifirlaBtn").addEventListener("click", () => {
-      yerlestirmeModunuKapat();
-      rastgeleKullanildi = false;
-      for (const k of KATEGORILER) secili[k.ad] = varsayilanSecim(k, yuklenenler[k.ad] || []);
-      aktifSacRenkIdx = 0; aktifIrisRenkIdx = 0;
-      dolapVeSahneYenile(true);
+      document.getElementById("sifirlaBtn").classList.add("aktif");
+      document.getElementById("rastgeleBtn").classList.remove("aktif");
+      kombinSifirla();
     });
-
-    function rastgeleKombin() {
-      yerlestirmeModunuKapat();
-      rastgeleKullanildi = true;
-      for (const k of KATEGORILER) {
-        const tumListe = yuklenenler[k.ad] || [];
-        const acikIndeksler = [];
-        tumListe.forEach((p, idx) => {
-          if (!parcaKilitliMi(k.ad, p)) acikIndeksler.push(idx);
-        });
-        if (!acikIndeksler.length) {
-          secili[k.ad] = -1;
-          continue;
-        }
-        secili[k.ad] = acikIndeksler[Math.floor(Math.random() * acikIndeksler.length)];
-      }
-      if (!irisIzinliMi()) secili["İris"] = -1;
-      aktifSacRenkIdx = Math.floor(Math.random() * PASTEL_SAC_TONLARI.length);
-      aktifIrisRenkIdx = Math.floor(Math.random() * PASTEL_IRIS_TONLARI.length);
-      dolapVeSahneYenile(true);
-      karakterPeriTozuPatlat(24);
-      document.getElementById("durum").textContent = tObj().rastgeleMesaj;
-    }
-
-    document.getElementById("rastgeleBtn").addEventListener("click", rastgeleKombin);
-    document.getElementById("hizliRastgeleBtn").addEventListener("click", rastgeleKombin);
+    document.getElementById("rastgeleBtn").addEventListener("click", () => {
+      document.getElementById("rastgeleBtn").classList.add("aktif");
+      document.getElementById("sifirlaBtn").classList.remove("aktif");
+      kombinRastgele();
+    });
+    document.getElementById("hizliRastgeleBtn").addEventListener("click", kombinRastgele);
     document.getElementById("indirBtn").addEventListener("click", () => {
-      karakteriCiz();
+      birlesikKarakteriOlustur();
       const a = document.createElement("a");
       a.download = (document.getElementById("karakterAdi").value.trim() || "zeze-karakter") + ".png";
-      a.href = canvas.toDataURL("image/png"); a.click();
+      a.href = birlesikCanvas.toDataURL("image/png"); a.click();
     });
-    document.getElementById("finishBtn").addEventListener("click", () => {
-      karakteriGaleriyeKaydetVeYildizKazan();
-    });
-    document.getElementById("sahneyeEkleBtn").addEventListener("click", () => {
-      karakteriSahneyeYerlestir();
-    });
+    document.getElementById("finishBtn").addEventListener("click", karakteriGaleriyeKaydetVeYildizKazan);
+    document.getElementById("sahneyeEkleBtn").addEventListener("click", karakteriSahneyeYerlestir);
     document.getElementById("yeniOlusturBtn").addEventListener("click", () => {
       yerlestirmeModunuKapat();
-      rastgeleKullanildi = false;
-      for (const k of KATEGORILER) secili[k.ad] = varsayilanSecim(k, yuklenenler[k.ad] || []);
-      aktifSacRenkIdx = 0; aktifIrisRenkIdx = 0;
-      dolapVeSahneYenile(true);
+      kombinSifirla();
       if (oyunModu === "sureli") {
         yeniGorevOlustur(true);
+        dolabiCiz(true);
       } else {
         tumZamanlayicilariTemizle();
         balonuKapat();
@@ -4216,9 +4444,10 @@
     });
 
     window.addEventListener("DOMContentLoaded", () => {
-      dilArayuzuUygula();
+      document.documentElement.lang = aktifDil;
       bakiyeKaydetVeGuncelle();
       adminArayuzuGuncelle();
+      dilArayuzuUygula();
       howToPlayAc(false);
     });
   </script>
