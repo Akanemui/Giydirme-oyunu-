@@ -394,7 +394,7 @@
     .galeri-mini-btn.sil { background: #ff9ec4; color: #fff; }
     .galeri-bos { text-align: center; padding: 28px 12px; font-size: 15px; font-weight: 700; opacity: 0.85; }
 
-    /* Kutusuz / çerçevesiz How to Play katmanı + dış sağ üst köşede ✕ */
+    /* How to Play: Kutusuz görsel + tam sağ üst kavisli köşeye oturan ✕ butonu */
     .howtoplay-arka {
       display: none;
       position: fixed;
@@ -403,13 +403,13 @@
       z-index: 120;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 20px 16px 76px;
     }
     .howtoplay-arka.acik { display: flex; }
     .howtoplay-kutu {
       position: relative;
       max-width: 92vw;
-      max-height: 90vh;
+      max-height: 82vh;
       background: transparent;
       border: none;
       box-shadow: none;
@@ -417,19 +417,18 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
     }
     .howtoplay-gorsel-kutu {
       position: relative;
       display: inline-block;
       line-height: 0;
       max-width: 100%;
-      max-height: 78vh;
+      max-height: 76vh;
     }
     .howtoplay-gorsel-kutu img {
       display: block;
-      max-width: 92vw;
-      max-height: 78vh;
+      max-width: min(88vw, 440px);
+      max-height: 76vh;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -441,9 +440,9 @@
       position: absolute;
       top: 0;
       right: 0;
-      transform: translate(50%, -50%);
-      width: 40px;
-      height: 40px;
+      transform: translate(32%, -32%);
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: 3px solid var(--outline);
       background: var(--header-pink);
@@ -456,34 +455,45 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 4px 0 var(--outline);
+      box-shadow: 0 3px 0 var(--outline);
       touch-action: manipulation;
       z-index: 2;
     }
     .howtoplay-kapat-x:active {
-      transform: translate(50%, -50%) translateY(2px);
-      box-shadow: 0 2px 0 var(--outline);
+      transform: translate(32%, -32%) translateY(2px);
+      box-shadow: 0 1px 0 var(--outline);
     }
     .howtoplay-alt-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
       display: flex;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
       justify-content: center;
+      z-index: 125;
     }
     .howtoplay-bir-daha-gosterme {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
+      gap: 10px;
+      padding: 10px 18px;
       border-radius: 999px;
-      border: 2.5px solid var(--outline);
-      background: rgba(255, 244, 249, 0.96);
+      border: 3px solid var(--outline);
+      background: rgba(255, 244, 249, 0.97);
       color: var(--outline);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 3px 0 var(--outline);
+      box-shadow: 0 4px 0 var(--outline);
+      white-space: nowrap;
+    }
+    .howtoplay-bir-daha-gosterme input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--header-pink);
+      cursor: pointer;
+      margin: 0;
     }
 
     .howtoplay-seo-metin {
@@ -851,12 +861,12 @@
           alt="How to Play Zeze Dressing Game: pick skin tone, facial features, hair, outfits, and accessories; tap to add sparkles and toggle sound anytime. Note: Iris selection is disabled for the first 3 eye items because they already include irises."
         />
       </div>
-      <div class="howtoplay-alt-bar">
-        <label class="howtoplay-bir-daha-gosterme" for="howToPlayBirDahaGosterme">
-          <input type="checkbox" id="howToPlayBirDahaGosterme" onchange="howToPlayTercihKaydet(this.checked)" />
-          <span>Bir daha gösterme</span>
-        </label>
-      </div>
+    </div>
+    <div class="howtoplay-alt-bar">
+      <label class="howtoplay-bir-daha-gosterme" for="howToPlayBirDahaGosterme">
+        <input type="checkbox" id="howToPlayBirDahaGosterme" onchange="howToPlayTercihKaydet(this.checked)" />
+        <span>Bir daha gösterme</span>
+      </label>
     </div>
   </div>
 
