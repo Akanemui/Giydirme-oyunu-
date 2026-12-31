@@ -394,11 +394,12 @@
     .galeri-mini-btn.sil { background: #ff9ec4; color: #fff; }
     .galeri-bos { text-align: center; padding: 28px 12px; font-size: 15px; font-weight: 700; opacity: 0.85; }
 
+    /* Kutusuz / çerçevesiz How to Play katmanı */
     .howtoplay-arka {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(90, 60, 58, 0.52);
+      background: rgba(90, 60, 58, 0.56);
       z-index: 120;
       align-items: center;
       justify-content: center;
@@ -407,29 +408,30 @@
     .howtoplay-arka.acik { display: flex; }
     .howtoplay-kutu {
       position: relative;
-      width: min(92vw, 520px);
-      max-height: 88vh;
-      background: #fff4f9;
-      border: 3.5px solid var(--outline);
-      border-radius: 26px;
-      padding: 12px;
-      box-shadow: 0 0 0 4px var(--mint-trim), 0 10px 0 var(--outline), var(--shadow-soft);
+      width: min(92vw, 560px);
+      max-height: 90vh;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: 12px;
     }
     .howtoplay-kutu img {
       width: 100%;
-      max-height: 80vh;
+      max-height: 78vh;
       object-fit: contain;
       display: block;
-      border-radius: 18px;
+      border-radius: 0;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
       user-select: none;
     }
     .howtoplay-kapat-x {
       position: absolute;
-      top: -14px;
-      right: -14px;
+      top: -12px;
+      right: -12px;
       width: 40px;
       height: 40px;
       border-radius: 50%;
@@ -448,6 +450,27 @@
       touch-action: manipulation;
     }
     .howtoplay-kapat-x:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--outline); }
+    .howtoplay-alt-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .howtoplay-bir-daha-gosterme {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2.5px solid var(--outline);
+      background: rgba(255, 244, 249, 0.96);
+      color: var(--outline);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--outline);
+    }
 
     .howtoplay-seo-metin {
       max-width: 780px;
@@ -805,13 +828,19 @@
   <div class="parilti-alani" id="pariltiAlani" aria-hidden="true"></div>
   <div class="patlama-alani" id="patlamaAlani" aria-hidden="true"></div>
 
-  <div class="howtoplay-arka acik" id="howToPlayModal" role="dialog" aria-modal="true" aria-label="How to Play">
+  <div class="howtoplay-arka" id="howToPlayModal" role="dialog" aria-modal="true" aria-label="How to Play">
     <div class="howtoplay-kutu">
       <button type="button" class="howtoplay-kapat-x" id="howToPlayKapatBtn" onclick="howToPlayKapat()" aria-label="Kapat">✕</button>
       <img
         src="Howtoplay.png"
         alt="How to Play Zeze Dressing Game: pick skin tone, facial features, hair, outfits, and accessories; tap to add sparkles and toggle sound anytime. Note: Iris selection is disabled for the first 3 eye items because they already include irises."
       />
+      <div class="howtoplay-alt-bar">
+        <label class="howtoplay-bir-daha-gosterme" for="howToPlayBirDahaGosterme">
+          <input type="checkbox" id="howToPlayBirDahaGosterme" onchange="howToPlayTercihKaydet(this.checked)" />
+          <span>Bir daha gösterme</span>
+        </label>
+      </div>
     </div>
   </div>
 
@@ -874,7 +903,7 @@
       <button type="button" class="ayarlar-png-btn" onclick="ayarlarAc()" title="Ayarlar">
         <img src="Ayarlar.png" alt="Ayarlar" />
       </button>
-      <button type="button" class="soru-isareti-btn" id="girisSoruBtn" onclick="howToPlayAc()" title="How to Play" aria-label="How to Play">?</button>
+      <button type="button" class="soru-isareti-btn" id="girisSoruBtn" onclick="howToPlayAc(true)" title="How to Play" aria-label="How to Play">?</button>
       <button type="button" class="mini-kutu-btn" onclick="galeriAc()">
         <span class="mini-ikon">🖼️</span>
         <span class="mini-yazi">Galeri (<span class="yildiz-deger">0</span> ★)</span>
@@ -935,7 +964,7 @@
 
   <section class="ekran" id="oyunEkrani">
     <button type="button" class="home-btn" id="homeBtn" onclick="anaMenuyeDon()" title="Ana Menü">🏠 Home</button>
-    <button type="button" class="soru-isareti-btn oyun-soru-btn" id="oyunSoruBtn" onclick="howToPlayAc()" title="How to Play" aria-label="How to Play">?</button>
+    <button type="button" class="soru-isareti-btn oyun-soru-btn" id="oyunSoruBtn" onclick="howToPlayAc(true)" title="How to Play" aria-label="How to Play">?</button>
     <button type="button" class="oyun-ayarlar-btn" id="oyunAyarlarBtn" onclick="ayarlarAc()" title="Ayarlar">
       <img src="Ayarlar.png" alt="Ayarlar" />
     </button>
@@ -1102,6 +1131,7 @@
     const YILDIZ_KEY = "zeze_yildiz_sayisi";
     const GALERI_KEY = "zeze_karakter_galerisi";
     const PNG_ETIKET_KEY = "zeze_png_etiket_v1";
+    const HOW_TO_PLAY_HIDE_KEY = "zeze_howtoplay_gizle_v1";
 
     let yildizSayisi = Number(localStorage.getItem(YILDIZ_KEY) || "0") || 0;
     let karakterGalerisi = [];
@@ -1146,6 +1176,27 @@
     let animasyonAktif = true;
     let sonTozZaman = 0, sonTozX = 0, sonTozY = 0;
     let sonSayfaRender = { kategori: "", sayfa: -1 };
+
+    function howToPlayTercihKaydet(gizle) {
+      try {
+        localStorage.setItem(HOW_TO_PLAY_HIDE_KEY, gizle ? "1" : "0");
+      } catch (_) {}
+    }
+
+    function howToPlayAc(zorla = true) {
+      let gizli = false;
+      try { gizli = localStorage.getItem(HOW_TO_PLAY_HIDE_KEY) === "1"; } catch (_) {}
+      if (!zorla && gizli) return;
+      const chk = document.getElementById("howToPlayBirDahaGosterme");
+      if (chk) chk.checked = gizli;
+      document.getElementById("howToPlayModal").classList.add("acik");
+    }
+
+    function howToPlayKapat() {
+      const chk = document.getElementById("howToPlayBirDahaGosterme");
+      if (chk) howToPlayTercihKaydet(chk.checked);
+      document.getElementById("howToPlayModal").classList.remove("acik");
+    }
 
     function rozetRehberAc() { document.getElementById("rozetRehberModal").classList.add("acik"); }
     function rozetRehberKapat() { document.getElementById("rozetRehberModal").classList.remove("acik"); }
@@ -1495,8 +1546,6 @@
       karakteriCiz();
     }
 
-    function howToPlayAc() { document.getElementById("howToPlayModal").classList.add("acik"); }
-    function howToPlayKapat() { document.getElementById("howToPlayModal").classList.remove("acik"); }
     document.getElementById("howToPlayModal").addEventListener("click", (e) => {
       if (e.target.id === "howToPlayModal") howToPlayKapat();
     });
@@ -1604,6 +1653,9 @@
 
     function oyunuSifirla() {
       localStorage.removeItem("zeze_isim");
+      try { localStorage.removeItem(HOW_TO_PLAY_HIDE_KEY); } catch (_) {}
+      const chk = document.getElementById("howToPlayBirDahaGosterme");
+      if (chk) chk.checked = false;
       yerlestirilenKarakterler = [];
       yerlesenSayaciGuncelle();
       yerlestirmeEkraniniCiz();
@@ -2148,6 +2200,7 @@
     yeniGorevOlustur();
     yildizArayuzuGuncelle();
     yerlesenSayaciGuncelle();
+    howToPlayAc(false);
 
     document.getElementById("oncekiSayfaBtn").addEventListener("click", () => {
       const t = kategoriSayfaSayisi(aktifKategori);
