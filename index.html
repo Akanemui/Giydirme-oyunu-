@@ -394,7 +394,7 @@
     .galeri-mini-btn.sil { background: #ff9ec4; color: #fff; }
     .galeri-bos { text-align: center; padding: 28px 12px; font-size: 15px; font-weight: 700; opacity: 0.85; }
 
-    /* How to Play: Kırpılmış tam boy kart + sağ üst kavisli köşeye oturan ✕ butonu */
+    /* How to Play */
     .howtoplay-arka {
       display: none;
       position: fixed;
@@ -652,6 +652,25 @@
     .esya-izgara { padding: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; min-height: 360px; align-content: start; }
     .esya-slot { position: relative; aspect-ratio: 1 / 1; background: rgba(255, 240, 247, 0.88); border: 2.5px solid var(--outline); border-radius: 16px; padding: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; overflow: visible; touch-action: manipulation; }
     .esya-slot.secili { background: #ffd9ea; box-shadow: 0 0 0 3px var(--ribbon-dark), 0 4px 0 var(--outline); }
+    .esya-slot.esya-kilitli {
+      background: rgba(218, 200, 210, 0.85);
+      cursor: not-allowed;
+    }
+    .esya-slot.esya-kilitli img.onizleme-img {
+      filter: grayscale(0.85) brightness(0.68);
+      opacity: 0.72;
+    }
+    .slot-kilit-rozet {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      pointer-events: none;
+      z-index: 4;
+      filter: drop-shadow(0 2px 3px rgba(90, 60, 58, 0.55));
+    }
     .esya-slot img.onizleme-img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; border-radius: 12px; }
     .bos-slot-yazi { font-size: 13px; font-weight: 700; color: var(--outline); opacity: 0.75; }
 
@@ -718,6 +737,11 @@
       box-shadow: 0 4px 0 var(--outline);
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .tarz-kirmizi {
+      color: #d62851;
+      font-weight: 700;
+      text-decoration: underline;
     }
     .konusma-balonu.kapali {
       opacity: 0;
@@ -876,9 +900,13 @@
           <div class="rozet-rehber-oge">✨ Süslü</div>
           <div class="rozet-rehber-oge">💎 Zarif</div>
           <div class="rozet-rehber-oge">👑 Asil</div>
+          <div class="rozet-rehber-oge">👠 Şık</div>
+          <div class="rozet-rehber-oge">👟 Sportif</div>
+          <div class="rozet-rehber-oge">🤍 Sade</div>
+          <div class="rozet-rehber-oge">🌈 Her Etiket</div>
         </div>
         <div class="rozet-rehber-not">
-          Sol üstteki <strong>★1 / ★2 / ★3</strong> rozeti, parçanın o anki göreve uyumunu gösterir. Sağdaki yuvarlak ikonlar parçanın tarz etiketleridir.
+          Değerlendirme <strong>kırmızı renkle yazan tarza</strong> göre yapılır. Sol üstteki <strong>★3</strong> rozeti o anki tarza tam uyumlu parçaları, <strong>🔒</strong> ise henüz kilitli eşyaları gösterir.
         </div>
         <button type="button" class="modal-kapat" onclick="rozetRehberKapat()">Anladım</button>
       </div>
@@ -1018,11 +1046,11 @@
           <button type="button" class="yuvarlak-btn" id="hizliRastgeleBtn">🐾</button>
         </div>
         <div class="karakter-sahne" id="karakterSahne">
-          <div class="konusma-balonu" id="konusmaBalonu">Beni okul için, tatlı tarzda giydir</div>
+          <div class="konusma-balonu" id="konusmaBalonu">Beni okul için, <span class="tarz-kirmizi">tatlı</span> tarzda giydir</div>
           <div class="yan-gorev-menu" id="yanGorevMenu">
             <button type="button" class="yan-gorev-tetik" id="yanGorevTetik" onclick="yanGorevPanelToggle()">📋 Görev</button>
             <div class="yan-gorev-panel" id="yanGorevPanel">
-              <div class="yan-gorev-satir" id="yanGorevMetin">Etkinlik: okul<br>Tarz: tatlı</div>
+              <div class="yan-gorev-satir" id="yanGorevMetin">Etkinlik: okul<br>Tarz: <span class="tarz-kirmizi">tatlı</span></div>
               <button type="button" class="yan-gorev-btn" onclick="balonuTekrarGoster()">💬 Balonu Göster</button>
               <button type="button" class="yan-gorev-btn" onclick="yeniGorevOlustur(); dolabiCiz(true);">🎲 Yeni Görev</button>
             </div>
@@ -1070,16 +1098,97 @@
       "günlük",
       "süslü",
       "zarif",
-      "asil"
+      "asil",
+      "şık",
+      "sportif",
+      "sade"
     ];
 
     const TARZ_IKONLARI = {
-      resmi:  { ikon: "🏛️", renk: "#dce8ff" },
-      tatlı:  { ikon: "🎀", renk: "#ffd9ea" },
-      günlük: { ikon: "☀️", renk: "#fff2c2" },
-      süslü:  { ikon: "✨", renk: "#f4dcff" },
-      zarif:  { ikon: "💎", renk: "#d8f5f2" },
-      asil:   { ikon: "👑", renk: "#ffe2d6" }
+      resmi:   { ikon: "🏛️", renk: "#dce8ff" },
+      tatlı:   { ikon: "🎀", renk: "#ffd9ea" },
+      günlük:  { ikon: "☀️", renk: "#fff2c2" },
+      süslü:   { ikon: "✨", renk: "#f4dcff" },
+      zarif:   { ikon: "💎", renk: "#d8f5f2" },
+      asil:    { ikon: "👑", renk: "#ffe2d6" },
+      şık:     { ikon: "👠", renk: "#ffd6e6" },
+      sportif: { ikon: "👟", renk: "#d8f7dc" },
+      sade:    { ikon: "🤍", renk: "#f2f0f5" },
+      hepsi:   { ikon: "🌈", renk: "#fff4d9" }
+    };
+
+    function dosyaAnahtariNormalize(dosyaAdi) {
+      return String(dosyaAdi || "")
+        .replace(/\.png$/i, "")
+        .toLowerCase()
+        .replace(/ş/g, "s")
+        .replace(/ı/g, "i")
+        .replace(/İ/g, "i")
+        .replace(/ö/g, "o")
+        .replace(/ü/g, "u")
+        .replace(/ç/g, "c")
+        .replace(/ğ/g, "g")
+        .trim();
+    }
+
+    // Eşya bazlı özel etiketler ve kilit durumları
+    const OZEL_ESYA_TANIMLARI = {
+      // Göz
+      "goz2": { kilitli: true,  tarzlar: ["şık", "zarif"] },
+      "goz3": { kilitli: true,  tarzlar: ["şık", "zarif"] },
+
+      // İris
+      "iris3": { kilitli: true, herEtiket: true, tarzlar: ["hepsi"] },
+      "iris4": { kilitli: true, herEtiket: true, tarzlar: ["hepsi"] },
+      "iris5": { kilitli: true, herEtiket: true, tarzlar: ["hepsi"] },
+
+      // Alt (Etek / Pantolon)
+      "etek1":     { kilitli: false, tarzlar: ["günlük", "sportif"] },
+      "etek2":     { kilitli: false, tarzlar: ["sportif"] },
+      "etek3":     { kilitli: false, tarzlar: ["şık", "resmi"] },
+      "etek4":     { kilitli: false, tarzlar: ["tatlı", "günlük"] },
+      "etek5":     { kilitli: true,  tarzlar: ["zarif", "şık"] },
+      "pantolon":  { kilitli: true,  tarzlar: ["günlük", "sade", "süslü"] },
+      "pantolon1": { kilitli: true,  tarzlar: ["günlük", "sade", "süslü"] },
+
+      // Ayakkabı
+      "ayakkabi1": { kilitli: false, tarzlar: ["sade"] },
+      "ayakkabi2": { kilitli: false, tarzlar: ["sade", "sportif"] },
+      "ayakkabi3": { kilitli: false, tarzlar: ["şık", "sade"] },
+      "ayakkabi4": { kilitli: false, tarzlar: ["tatlı", "süslü"] },
+      "ayakkabi5": { kilitli: true,  tarzlar: ["zarif", "şık", "asil"] },
+
+      // Çorap
+      "corap1": { kilitli: false, tarzlar: ["sade", "günlük"] },
+      "corap2": { kilitli: false, tarzlar: ["resmi", "şık"] },
+      "corap3": { kilitli: false, tarzlar: ["tatlı", "sade"] },
+      "corap4": { kilitli: true,  tarzlar: ["asil", "zarif"] },
+      "corap5": { kilitli: true,  tarzlar: ["zarif", "tatlı"] },
+
+      // Küpe
+      "kupe1": { kilitli: false, tarzlar: ["şık"] },
+      "kupe2": { kilitli: false, tarzlar: ["şık", "sade"] },
+      "kupe3": { kilitli: false, tarzlar: ["sade", "zarif", "süslü"] },
+      "kupe4": { kilitli: false, tarzlar: ["şık", "sportif"] },
+      "kupe5": { kilitli: true,  tarzlar: ["şık", "asil"] },
+      "kupe6": { kilitli: true,  tarzlar: ["şık", "zarif"] },
+      "kupe7": { kilitli: true,  tarzlar: ["günlük", "şık"] },
+
+      // Saç
+      "sac1": { kilitli: false, tarzlar: ["tatlı", "günlük"] },
+      "sac2": { kilitli: false, tarzlar: ["şık", "günlük"] },
+      "sac3": { kilitli: false, tarzlar: ["zarif", "günlük"] },
+      "sac4": { kilitli: false, tarzlar: ["tatlı", "şık"] },
+      "sac5": { kilitli: true,  tarzlar: ["tatlı", "süslü"] },
+      "sac6": { kilitli: true,  tarzlar: ["zarif", "süslü"] },
+      "sac7": { kilitli: false, tarzlar: ["resmi", "asil", "günlük"] },
+      "sac8": { kilitli: false, tarzlar: ["zarif", "resmi", "tatlı"] },
+
+      // Kolye
+      "kolye1": { kilitli: true,  tarzlar: ["zarif", "günlük"] },
+      "kolye2": { kilitli: true,  tarzlar: ["tatlı", "süslü"] },
+      "kolye3": { kilitli: false, tarzlar: ["günlük", "asil"] },
+      "kolye4": { kilitli: false, tarzlar: ["zarif", "asil"] }
     };
 
     const KATEGORILER = [
@@ -1094,7 +1203,7 @@
       { ad: "Toka",     sekmeRenk: "#ffe1f0", bosSecenek: true,  adaylar: ["Toka1.png", "Toka2.png", "toka1.png", "toka2.png"] },
       { ad: "Saç",      sekmeRenk: "#fbd2b8", bosSecenek: false, adaylar: ["Sac1.png", "Sac2.png", "Sac3.png", "Saç1.png", "Saç2.png", "Saç3.png", "Saç4.png", "Saç5.png", "Saç6.png", "Saç7.png", "Saç8.png", "Sac4.png", "Sac5.png", "Sac6.png", "Sac7.png", "Sac8.png", "sac1.png", "sac2.png", "sac4.png", "sac5.png", "sac6.png", "sac7.png", "sac8.png"] },
       { ad: "Üst",      sekmeRenk: "#f8cde3", bosSecenek: false, adaylar: ["Ust1.png", "Ust2.png", "Ust3.png", "Üst1.png", "Üst2.png", "Üst3.png", "Üst4.png", "Üst5.png", "Üst6.png", "ust1.png", "ust2.png"] },
-      { ad: "Alt",      sekmeRenk: "#dcd5f7", bosSecenek: false, adaylar: ["Alt1.png", "Alt2.png", "Alt3.png", "Etek1.png", "Etek2.png", "Etek3.png", "etek3.png", "Etek4.png", "Etek5.png", "Pantolon1.png", "etek1.png", "etek2.png"] },
+      { ad: "Alt",      sekmeRenk: "#dcd5f7", bosSecenek: false, adaylar: ["Alt1.png", "Alt2.png", "Alt3.png", "Etek1.png", "Etek2.png", "Etek3.png", "etek3.png", "Etek4.png", "Etek5.png", "Pantolon.png", "pantolon.png", "Pantolon1.png", "etek1.png", "etek2.png"] },
       { ad: "Elbise",   sekmeRenk: "#ffd1e6", bosSecenek: true,  adaylar: ["Elbise1.png", "Elbise2.png", "elbise1.png", "elbise2.png"] },
       { ad: "Çorap",    sekmeRenk: "#fbf0b9", bosSecenek: false, adaylar: ["Corap1.png", "Corap2.png", "Corap3.png", "Çorap1.png", "Çorap2.png", "Çorap3.png", "Çorap4.png", "Çorap5.png", "Corap4.png", "Corap5.png", "corap1.png", "corap4.png", "corap5.png"] },
       { ad: "Ayakkabı", sekmeRenk: "#cbeed6", bosSecenek: false, adaylar: [
@@ -1151,7 +1260,7 @@
 
     const YILDIZ_KEY = "zeze_yildiz_sayisi";
     const GALERI_KEY = "zeze_karakter_galerisi";
-    const PNG_ETIKET_KEY = "zeze_png_etiket_v1";
+    const PNG_ETIKET_KEY = "zeze_png_etiket_v2";
     const HOW_TO_PLAY_HIDE_KEY = "zeze_howtoplay_gizle_v1";
 
     let yildizSayisi = Number(localStorage.getItem(YILDIZ_KEY) || "0") || 0;
@@ -1192,7 +1301,6 @@
       c.imageSmoothingQuality = "high";
     }
 
-    // PNG etrafındaki şeffaf boşlukları otomatik kırpar (kart büyük kalsın ve X tam köşeye otursun)
     function seffafBoslukKirp(imgEl) {
       if (!imgEl || imgEl.dataset.kirpildi === "1") return;
       imgEl.dataset.kirpildi = "1";
@@ -1273,49 +1381,55 @@
     function balonuTekrarGoster() {
       const balon = document.getElementById("konusmaBalonu");
       if (!balon) return;
-      balon.textContent = `Beni ${aktifGorev.etkinlik} için, ${aktifGorev.tarz} tarzda giydir`;
+      balon.innerHTML = `Beni ${aktifGorev.etkinlik} için, <span class="tarz-kirmizi">${aktifGorev.tarz}</span> tarzda giydir`;
       balon.classList.remove("kapali");
       if (balonZamanlayici) clearTimeout(balonZamanlayici);
       balonZamanlayici = setTimeout(balonuKapat, 10000);
     }
 
     function sabitEtiketUret(katAd, dosyaAdi) {
-      const key = `${katAd}:${dosyaAdi.toLowerCase()}`;
+      const normAd = dosyaAnahtariNormalize(dosyaAdi);
+      const ozel = OZEL_ESYA_TANIMLARI[normAd];
+      if (ozel) {
+        return {
+          kilitli: Boolean(ozel.kilitli),
+          herEtiket: Boolean(ozel.herEtiket),
+          tarzlar: ozel.tarzlar.slice()
+        };
+      }
+
+      const key = `${katAd}:${normAd}`;
       if (pngEtiketHaritasi[key]) return pngEtiketHaritasi[key];
 
-      let hash = 2166136261;
-      for (let i = 0; i < key.length; i++) {
-        hash ^= key.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-      const h = Math.abs(hash >>> 0);
-
-      let etkinlikler = [];
       let tarzlar = [];
-
       if (katAd === "Elbise") {
-        etkinlikler = ["doğumgünü partisi", "peri masalı tiyatrosu"];
         tarzlar = ["süslü", "zarif", "asil"];
       } else if (katAd === "Üst" || katAd === "Alt") {
-        etkinlikler = ["okul", "iş yeri", "havuz günü"];
         tarzlar = ["günlük", "resmi", "tatlı"];
       } else if (katAd === "Ayakkabı") {
-        etkinlikler = ["okul", "iş yeri", "doğumgünü partisi"];
         tarzlar = ["günlük", "resmi", "zarif"];
       } else if (katAd === "Çorap") {
-        etkinlikler = ["okul", "havuz günü", "günlük"];
         tarzlar = ["tatlı", "günlük"];
       } else if (katAd === "Kolye" || katAd === "Küpe" || katAd === "Toka") {
-        etkinlikler = ["doğumgünü partisi", "peri masalı tiyatrosu", "iş yeri"];
         tarzlar = ["süslü", "zarif", "asil"];
       } else {
-        etkinlikler = [ETKINLIKLER[h % ETKINLIKLER.length]];
-        tarzlar = [TARZLAR[(h >> 3) % TARZLAR.length]];
+        let hash = 2166136261;
+        for (let i = 0; i < key.length; i++) {
+          hash ^= key.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        const h = Math.abs(hash >>> 0);
+        tarzlar = [TARZLAR[h % TARZLAR.length]];
       }
 
-      const sabit = { etkinlikler, tarzlar };
+      const sabit = { kilitli: false, herEtiket: false, tarzlar };
       pngEtiketHaritasi[key] = sabit;
       return sabit;
+    }
+
+    function parcaKilitliMi(katAd, parca) {
+      if (!parca || !parca.dosya) return false;
+      return Boolean(sabitEtiketUret(katAd, parca.dosya).kilitli);
     }
 
     function pngEtiketleriSabitle() {
@@ -1333,7 +1447,7 @@
       const tarz = TARZLAR[Math.floor(Math.random() * TARZLAR.length)];
       aktifGorev = { etkinlik, tarz };
       const yanMetin = document.getElementById("yanGorevMetin");
-      if (yanMetin) yanMetin.innerHTML = `Etkinlik: ${etkinlik}<br>Tarz: ${tarz}`;
+      if (yanMetin) yanMetin.innerHTML = `Etkinlik: ${etkinlik}<br>Tarz: <span class="tarz-kirmizi">${tarz}</span>`;
       balonuTekrarGoster();
     }
 
@@ -1458,25 +1572,27 @@
       }
     }
 
+    // Değerlendirme yalnızca tarz ve rozet ikonlarına uyumluluktan yapılır
     function uygunlukYildiziHesapla() {
-      const kontrolKategorileri = ["Üst", "Alt", "Elbise", "Ayakkabı", "Çorap", "Kolye", "Küpe", "Toka"];
+      const kontrolKategorileri = ["Üst", "Alt", "Elbise", "Ayakkabı", "Çorap", "Kolye", "Küpe", "Toka", "Saç", "Göz", "İris"];
       let toplamKontrol = 0;
       let eslesen = 0;
 
       for (const katAd of kontrolKategorileri) {
+        if (katAd === "İris" && !irisIzinliMi()) continue;
         const parca = aktifSeciliParca(katAd);
         if (!parca || !parca.dosya) continue;
-        toplamKontrol++;
         const etiket = sabitEtiketUret(katAd, parca.dosya);
-        const etkinlikUygun = etiket.etkinlikler.includes(aktifGorev.etkinlik);
-        const tarzUygun = etiket.tarzlar.includes(aktifGorev.tarz);
-        if (etkinlikUygun && tarzUygun) eslesen += 1;
-        else if (etkinlikUygun || tarzUygun) eslesen += 0.65;
+        if (!etiket.tarzlar || !etiket.tarzlar.length) continue;
+
+        toplamKontrol++;
+        const tarzUygun = etiket.herEtiket || etiket.tarzlar.includes(aktifGorev.tarz);
+        if (tarzUygun) eslesen += 1;
       }
 
       if (toplamKontrol === 0) return 1;
       const oran = eslesen / toplamKontrol;
-      if (oran >= 0.72) return 3;
+      if (oran >= 0.70) return 3;
       if (oran >= 0.35) return 2;
       return 1;
     }
@@ -1515,8 +1631,8 @@
       yildizArayuzuGuncelle();
 
       document.getElementById("kutlamaKazanilan").textContent = `${"★".repeat(kazanilanYildiz)} ${kazanilanYildiz} / 3 Yıldız`;
-      document.getElementById("kutlamaMesaj").textContent =
-        `"${aktifGorev.etkinlik} / ${aktifGorev.tarz}" görevine uygunluk puanın ${kazanilanYildiz} yıldız!`;
+      document.getElementById("kutlamaMesaj").innerHTML =
+        `İstenen <span class="tarz-kirmizi">${aktifGorev.tarz}</span> tarza uygunluk puanın ${kazanilanYildiz} yıldız!`;
       document.getElementById("kutlamaModal").classList.add("acik");
       kutlamaKonfetiPatlat();
       karakterPeriTozuPatlat(26);
@@ -1695,10 +1811,15 @@
 
     function varsayilanSecim(k, liste) {
       if (!liste.length) return -1;
-      if (k.ad === "Ten") return 0;
+      if (k.ad === "Ten") {
+        const acikIdx = liste.findIndex((p) => !parcaKilitliMi(k.ad, p));
+        return acikIdx >= 0 ? acikIdx : 0;
+      }
       if (k.ad === "Göz") {
-        const goz1Idx = liste.findIndex((x) => x.dosya && /^(göz1|goz1)\.png$/i.test(x.dosya));
-        return goz1Idx >= 0 ? goz1Idx : 0;
+        const goz1Idx = liste.findIndex((x) => x.dosya && /^(göz1|goz1)\.png$/i.test(x.dosya) && !parcaKilitliMi(k.ad, x));
+        if (goz1Idx >= 0) return goz1Idx;
+        const acikGozIdx = liste.findIndex((x) => !parcaKilitliMi(k.ad, x));
+        return acikGozIdx >= 0 ? acikGozIdx : 0;
       }
       return -1;
     }
@@ -1895,7 +2016,7 @@
         img.decoding = "async";
         img.onload = () => res(img);
         img.onerror = () => res(null);
-        img.src = src + "?v=8";
+        img.src = src + "?v=9";
       });
     }
 
@@ -1910,7 +2031,7 @@
         );
         for (const { dosya, img } of yuklenenlerKat) {
           if (img) {
-            const key = img.naturalWidth + "x" + img.naturalHeight + ":" + dosya.toLowerCase();
+            const key = img.naturalWidth + "x" + img.naturalHeight + ":" + dosyaAnahtariNormalize(dosya);
             if (!gorulen.has(key)) { gorulen.add(key); liste.push({ dosya, img, onizleme: onizlemeVerisiOlustur(img) }); toplam++; }
           }
         }
@@ -1962,13 +2083,18 @@
 
       const etiket = sabitEtiketUret(katAd, parca.dosya);
       const tarzlar = etiket.tarzlar || [];
-      const etkinlikler = etiket.etkinlikler || [];
 
-      const etkinlikUygun = etkinlikler.includes(aktifGorev.etkinlik);
-      const tarzUygun = tarzlar.includes(aktifGorev.tarz);
+      if (etiket.kilitli) {
+        const kilitEl = document.createElement("span");
+        kilitEl.className = "slot-kilit-rozet";
+        kilitEl.textContent = "🔒";
+        frag.appendChild(kilitEl);
+      }
+
+      const tarzUygun = etiket.herEtiket || tarzlar.includes(aktifGorev.tarz);
       const puanRozet = document.createElement("span");
       puanRozet.className = "slot-puan-rozet";
-      puanRozet.textContent = etkinlikUygun && tarzUygun ? "★3" : (etkinlikUygun || tarzUygun ? "★2" : "★1");
+      puanRozet.textContent = tarzUygun ? "★3" : "★1";
       frag.appendChild(puanRozet);
 
       const sutun = document.createElement("div");
@@ -2000,11 +2126,15 @@
         dilim.forEach((parca, i) => {
           const idx = bas + i;
           const slot = document.createElement("button"); slot.type = "button";
-          slot.className = "esya-slot";
+          const kilitli = parcaKilitliMi(aktifKategori, parca);
+          slot.className = "esya-slot" + (kilitli ? " esya-kilitli" : "");
           slot.dataset.idx = String(idx);
           if (parca.dosya) {
             const etiket = sabitEtiketUret(aktifKategori, parca.dosya);
-            slot.title = `Tarz: ${(etiket.tarzlar || []).join(", ")} • Etkinlik: ${(etiket.etkinlikler || []).join(", ")}`;
+            const tarzMetin = etiket.herEtiket ? "Her etiket" : (etiket.tarzlar || []).join(", ");
+            slot.title = kilitli
+              ? `🔒 Kilitli eşya • Tarz: ${tarzMetin}`
+              : `Tarz: ${tarzMetin}`;
           }
           if (parca.onizleme) { const img = document.createElement("img"); img.className = "onizleme-img"; img.src = parca.onizleme; slot.appendChild(img); }
           else { const s = document.createElement("span"); s.className = "bos-slot-yazi"; s.textContent = "Yok"; slot.appendChild(s); }
@@ -2012,6 +2142,10 @@
           slot.addEventListener("pointerdown", (e) => {
             if (e.target.closest(".esya-cikar-btn")) return;
             e.preventDefault();
+            if (kilitli) {
+              document.getElementById("durum").textContent = "🔒 Bu eşya henüz kilitli!";
+              return;
+            }
             secili[aktifKategori] = idx;
             if (aktifKategori === "Göz" && !irisIzinliMi()) secili["İris"] = -1;
             sekmeMenusuOlustur(); paletGorunurluguGuncelle(); dolabiCiz(false); karakteriCiz();
@@ -2249,7 +2383,16 @@
     }
 
     function rastgeleKombinYap() {
-      for (const k of KATEGORILER) { const l = yuklenenler[k.ad] || []; if (l.length) secili[k.ad] = Math.floor(Math.random() * l.length); }
+      for (const k of KATEGORILER) {
+        const l = yuklenenler[k.ad] || [];
+        const acikIndeksler = [];
+        l.forEach((parca, idx) => {
+          if (!parcaKilitliMi(k.ad, parca)) acikIndeksler.push(idx);
+        });
+        if (acikIndeksler.length) {
+          secili[k.ad] = acikIndeksler[Math.floor(Math.random() * acikIndeksler.length)];
+        }
+      }
       if (!irisIzinliMi()) secili["İris"] = -1;
       aktifSacRenkIdx = Math.floor(Math.random() * PASTEL_SAC_TONLARI.length);
       aktifIrisRenkIdx = Math.floor(Math.random() * PASTEL_IRIS_TONLARI.length);
