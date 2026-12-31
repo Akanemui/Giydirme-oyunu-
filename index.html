@@ -394,7 +394,7 @@
     .galeri-mini-btn.sil { background: #ff9ec4; color: #fff; }
     .galeri-bos { text-align: center; padding: 28px 12px; font-size: 15px; font-weight: 700; opacity: 0.85; }
 
-    /* Kutusuz / çerçevesiz How to Play katmanı */
+    /* Kutusuz / çerçevesiz How to Play katmanı + dış sağ üst köşede ✕ */
     .howtoplay-arka {
       display: none;
       position: fixed;
@@ -408,7 +408,7 @@
     .howtoplay-arka.acik { display: flex; }
     .howtoplay-kutu {
       position: relative;
-      width: min(92vw, 560px);
+      max-width: 92vw;
       max-height: 90vh;
       background: transparent;
       border: none;
@@ -419,19 +419,29 @@
       align-items: center;
       gap: 12px;
     }
-    .howtoplay-kutu img {
-      width: 100%;
+    .howtoplay-gorsel-kutu {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+      max-width: 100%;
       max-height: 78vh;
-      object-fit: contain;
+    }
+    .howtoplay-gorsel-kutu img {
       display: block;
+      max-width: 92vw;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
       border-radius: 0;
       filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
       user-select: none;
     }
     .howtoplay-kapat-x {
       position: absolute;
-      top: -12px;
-      right: -12px;
+      top: 0;
+      right: 0;
+      transform: translate(50%, -50%);
       width: 40px;
       height: 40px;
       border-radius: 50%;
@@ -448,8 +458,12 @@
       cursor: pointer;
       box-shadow: 0 4px 0 var(--outline);
       touch-action: manipulation;
+      z-index: 2;
     }
-    .howtoplay-kapat-x:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--outline); }
+    .howtoplay-kapat-x:active {
+      transform: translate(50%, -50%) translateY(2px);
+      box-shadow: 0 2px 0 var(--outline);
+    }
     .howtoplay-alt-bar {
       display: flex;
       align-items: center;
@@ -830,11 +844,13 @@
 
   <div class="howtoplay-arka" id="howToPlayModal" role="dialog" aria-modal="true" aria-label="How to Play">
     <div class="howtoplay-kutu">
-      <button type="button" class="howtoplay-kapat-x" id="howToPlayKapatBtn" onclick="howToPlayKapat()" aria-label="Kapat">✕</button>
-      <img
-        src="Howtoplay.png"
-        alt="How to Play Zeze Dressing Game: pick skin tone, facial features, hair, outfits, and accessories; tap to add sparkles and toggle sound anytime. Note: Iris selection is disabled for the first 3 eye items because they already include irises."
-      />
+      <div class="howtoplay-gorsel-kutu">
+        <button type="button" class="howtoplay-kapat-x" id="howToPlayKapatBtn" onclick="howToPlayKapat()" aria-label="Kapat">✕</button>
+        <img
+          src="Howtoplay.png"
+          alt="How to Play Zeze Dressing Game: pick skin tone, facial features, hair, outfits, and accessories; tap to add sparkles and toggle sound anytime. Note: Iris selection is disabled for the first 3 eye items because they already include irises."
+        />
+      </div>
       <div class="howtoplay-alt-bar">
         <label class="howtoplay-bir-daha-gosterme" for="howToPlayBirDahaGosterme">
           <input type="checkbox" id="howToPlayBirDahaGosterme" onchange="howToPlayTercihKaydet(this.checked)" />
