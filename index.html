@@ -49,16 +49,18 @@
     }
 
     .yildiz-png {
-      width: 20px;
-      height: 20px;
+      width: 34px;
+      height: 34px;
       object-fit: contain;
       vertical-align: middle;
       display: inline-block;
       pointer-events: none;
       user-select: none;
+      filter: drop-shadow(0 2px 3px rgba(90, 60, 58, 0.25));
     }
-    .yildiz-png.kucuk { width: 13px; height: 13px; }
-    .yildiz-png.buyuk { width: 32px; height: 32px; }
+    .yildiz-png.kucuk { width: 20px; height: 20px; }
+    .yildiz-png.orta { width: 26px; height: 26px; }
+    .yildiz-png.buyuk { width: 46px; height: 46px; }
 
     .parilti-alani { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
     .parilti-alani.kapali { display: none; }
@@ -188,7 +190,7 @@
     .mini-kutu-btn:hover { transform: translateY(-2px); }
     .mini-kutu-btn:active { transform: translateY(3px); box-shadow: 0 0 0 3px var(--mint-trim), 0 2px 0 var(--outline); }
     .mini-ikon { font-size: 20px; line-height: 1; }
-    .mini-yazi { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+    .mini-yazi { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
 
     .soru-isareti-btn {
       font-family: inherit;
@@ -222,11 +224,18 @@
       font-size: 22px;
     }
 
-    .oyun-galeri-alt-btn {
+    .sag-ust-aksiyonlar {
       position: fixed;
       top: 76px;
       right: 16px;
       z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .oyun-galeri-alt-btn {
       font-family: inherit;
       padding: 6px 13px;
       border-radius: 999px;
@@ -243,15 +252,52 @@
     .oyun-galeri-alt-btn:hover { transform: translateY(-2px); }
     .oyun-galeri-alt-btn:active { transform: translateY(2px); box-shadow: 0 0 0 3px var(--mint-trim), 0 2px 0 var(--outline); }
 
+    .etiket-rehber-pop {
+      display: none;
+      width: 224px;
+      background: #fff9fc;
+      border: 3px solid var(--outline);
+      border-radius: 18px;
+      padding: 10px 11px;
+      box-shadow: 0 0 0 3px var(--mint-trim), 0 5px 0 var(--outline);
+      flex-direction: column;
+      gap: 7px;
+      color: var(--outline);
+    }
+    .etiket-rehber-pop.acik { display: flex; }
+    .etiket-rehber-pop-baslik {
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      padding-bottom: 5px;
+      border-bottom: 2px dashed rgba(90, 60, 58, 0.25);
+    }
+    .etiket-rehber-pop-izgara {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .etiket-rehber-pop-oge {
+      background: var(--slot-bg);
+      border: 1.5px solid var(--outline);
+      border-radius: 10px;
+      padding: 4px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
     .yildiz-rozet {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 15px;
+      gap: 7px;
+      padding: 5px 15px;
       border-radius: 16px;
       background: linear-gradient(180deg, #fff4bd 0%, var(--yellow-btn) 100%);
       border: 3px solid var(--outline);
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--outline);
       box-shadow: var(--shadow-hard);
@@ -324,7 +370,7 @@
     .kutlama-arka.acik { display: flex; }
     .kutlama-kutu {
       position: relative;
-      width: min(92vw, 410px);
+      width: min(92vw, 430px);
       background: linear-gradient(180deg, #ffeaf3 0%, #f6d4e3 100%);
       border: 3.5px solid var(--outline);
       border-radius: 30px;
@@ -346,19 +392,26 @@
       text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff;
     }
     .kutlama-yildiz-kutu {
-      padding: 10px 20px;
+      padding: 12px 20px;
       border-radius: 999px;
-      background: var(--yellow-btn);
+      background: #fff8fb;
       border: 3px solid var(--outline);
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--outline);
       box-shadow: 0 4px 0 var(--outline);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 8px;
       justify-content: center;
+    }
+    .yildiz-slot-img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      filter: grayscale(1) brightness(0.75) opacity(0.35);
+      transition: transform 0.35s cubic-bezier(0.18, 1.35, 0.4, 1), filter 0.35s ease;
+    }
+    .yildiz-slot-img.aktif {
+      filter: grayscale(0) brightness(1.05) drop-shadow(0 3px 6px rgba(240, 107, 160, 0.45));
+      transform: scale(1.12);
     }
     .kutlama-alt {
       margin: 0;
@@ -708,18 +761,18 @@
 
     .slot-puan-rozet {
       position: absolute; top: 4px; left: 4px; z-index: 2;
-      padding: 1px 5px; border-radius: 8px; border: 1.5px solid var(--outline);
+      padding: 2px 6px; border-radius: 10px; border: 1.5px solid var(--outline);
       background: var(--yellow-btn); color: var(--outline);
-      font-size: 10px; font-weight: 700; line-height: 1.2; pointer-events: none;
-      display: inline-flex; align-items: center; gap: 2px;
+      font-size: 11px; font-weight: 700; line-height: 1.2; pointer-events: none;
+      display: inline-flex; align-items: center; gap: 3px;
     }
     .slot-etiket-sutun {
       position: absolute; top: 4px; right: 4px; z-index: 2;
       display: flex; flex-direction: column; gap: 2px; pointer-events: none;
     }
     .slot-etiket-ikon {
-      width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid var(--outline);
-      background: #fff9fc; color: var(--outline); font-size: 10px;
+      width: 19px; height: 19px; border-radius: 50%; border: 1.5px solid var(--outline);
+      background: #fff9fc; color: var(--outline); font-size: 11px;
       display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 0 var(--outline);
     }
 
@@ -873,20 +926,20 @@
     .kaydet-btn { width: 42px; height: 42px; background: #c7a9d9; border: 3px solid var(--outline); border-radius: 13px; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 0 var(--outline); touch-action: manipulation; }
     .finish-btn {
       font-family: inherit;
-      height: 42px;
-      padding: 0 16px;
+      height: 46px;
+      padding: 0 18px;
       border-radius: 14px;
       border: 3px solid var(--outline);
       background: linear-gradient(180deg, #ffe79e 0%, var(--yellow-btn) 100%);
       color: var(--outline);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 0 0 2px var(--mint-trim), 0 3px 0 var(--outline);
       touch-action: manipulation;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .palet-kutu { display: none; background: #ffeaf3; border: 2.5px solid var(--outline); border-radius: 20px; padding: 10px 14px; flex-direction: column; gap: 8px; align-items: center; box-shadow: 0 4px 0 rgba(90, 60, 58, 0.15); z-index: 4; }
@@ -953,7 +1006,7 @@
     <div class="kutlama-kutu">
       <div class="kutlama-rozet" id="kutlamaRozetIkon">🎉✨🎀</div>
       <h2 class="kutlama-baslik" id="kutlamaBaslik">Harika Kombin!</h2>
-      <div class="kutlama-yildiz-kutu" id="kutlamaKazanilan"></div>
+      <div class="kutlama-yildiz-kutu" id="kutlamaKazanilan" aria-label="Kazanılan yıldızlar"></div>
       <p class="kutlama-alt" id="kutlamaMesaj">Karakterin mini galeriye kaydedildi!</p>
       <div class="yildiz-rozet">Toplam: <img src="Yıldız.png" alt="Yıldız" class="yildiz-png" onerror="this.outerHTML='★'" /> <span class="yildiz-deger">0</span></div>
       <button type="button" class="kutlama-ok-btn" id="kutlamaOkBtn" onclick="kutlamaOkTiklandi()">➔</button>
@@ -991,7 +1044,7 @@
       <button type="button" class="soru-isareti-btn" id="girisSoruBtn" onclick="howToPlayAc(true)" title="How to Play" aria-label="How to Play">?</button>
       <button type="button" class="mini-kutu-btn" onclick="galeriAc()">
         <span class="mini-ikon">🖼️</span>
-        <span class="mini-yazi">Galeri (<span class="yildiz-deger">0</span> <img src="Yıldız.png" alt="Yıldız" class="yildiz-png kucuk" onerror="this.outerHTML='★'" />)</span>
+        <span class="mini-yazi">Galeri (<span class="yildiz-deger">0</span> <img src="Yıldız.png" alt="Yıldız" class="yildiz-png orta" onerror="this.outerHTML='★'" />)</span>
       </button>
       <button type="button" class="mini-kutu-btn" onclick="oyunuSifirla()">
         <span class="mini-ikon">↺</span>
@@ -1053,7 +1106,26 @@
     <button type="button" class="oyun-ayarlar-btn" id="oyunAyarlarBtn" onclick="ayarlarAc()" title="Ayarlar">
       <img src="Ayarlar.png" alt="Ayarlar" />
     </button>
-    <button type="button" class="oyun-galeri-alt-btn" id="oyunGaleriAltBtn" onclick="galeriAc()">🖼️ Galeri</button>
+
+    <div class="sag-ust-aksiyonlar">
+      <button type="button" class="oyun-galeri-alt-btn" id="oyunGaleriAltBtn" onclick="galeriAc()">🖼️ Galeri</button>
+      <button type="button" class="oyun-galeri-alt-btn" id="etiketRehberTetikBtn" onclick="etiketRehberPopToggle()">🏷️ Etiketler</button>
+      <div class="etiket-rehber-pop" id="etiketRehberPop" role="region" aria-label="Emoji Etiket Rehberi">
+        <div class="etiket-rehber-pop-baslik">🏷️ Hangi Emoji Ne Demek?</div>
+        <div class="etiket-rehber-pop-izgara">
+          <div class="etiket-rehber-pop-oge">🏛️ Resmi</div>
+          <div class="etiket-rehber-pop-oge">🎀 Tatlı</div>
+          <div class="etiket-rehber-pop-oge">☀️ Günlük</div>
+          <div class="etiket-rehber-pop-oge">✨ Süslü</div>
+          <div class="etiket-rehber-pop-oge">💎 Zarif</div>
+          <div class="etiket-rehber-pop-oge">👑 Asil</div>
+          <div class="etiket-rehber-pop-oge">👠 Şık</div>
+          <div class="etiket-rehber-pop-oge">👟 Sportif</div>
+          <div class="etiket-rehber-pop-oge">🤍 Sade</div>
+          <div class="etiket-rehber-pop-oge">🌈 Her Etiket</div>
+        </div>
+      </div>
+    </div>
 
     <div class="oyun-alani">
       <div class="dolap-sarmal">
@@ -1354,11 +1426,6 @@
     birlesikCanvas.width = CANVAS_W; birlesikCanvas.height = CANVAS_H;
     const birlesikCtx = birlesikCanvas.getContext("2d");
 
-    function yildizIkonHtml(sinif = "") {
-      const cls = sinif ? `yildiz-png ${sinif}` : "yildiz-png";
-      return `<img src="Yıldız.png" alt="Yıldız" class="${cls}" onerror="this.outerHTML='★'" />`;
-    }
-
     function yildizIkonDom(sinif = "") {
       const img = document.createElement("img");
       img.src = "Yıldız.png";
@@ -1445,6 +1512,11 @@
 
     function rozetRehberAc() { document.getElementById("rozetRehberModal").classList.add("acik"); }
     function rozetRehberKapat() { document.getElementById("rozetRehberModal").classList.remove("acik"); }
+
+    function etiketRehberPopToggle() {
+      const pop = document.getElementById("etiketRehberPop");
+      if (pop) pop.classList.toggle("acik");
+    }
 
     function yanGorevPanelToggle() {
       document.getElementById("yanGorevPanel").classList.toggle("acik");
@@ -1651,7 +1723,7 @@
         const el = document.createElement("span");
         el.className = "kutlama-yildiz";
         if (i % 3 === 0) {
-          el.appendChild(yildizIkonDom());
+          el.appendChild(yildizIkonDom("orta"));
         } else {
           el.textContent = ikonlar[i % ikonlar.length];
         }
@@ -1709,6 +1781,28 @@
       return 1;
     }
 
+    function besYildizSlotuOlustur(aktifSayi) {
+      const kapsayici = document.getElementById("kutlamaKazanilan");
+      kapsayici.innerHTML = "";
+      for (let i = 0; i < 5; i++) {
+        const yildizEl = document.createElement("img");
+        yildizEl.src = "Yıldız.png";
+        yildizEl.alt = i < aktifSayi ? "Kazanılan Yıldız" : "Boş Yıldız";
+        yildizEl.className = "yildiz-slot-img";
+        yildizEl.onerror = function () {
+          const span = document.createElement("span");
+          span.textContent = "★";
+          span.style.fontSize = "38px";
+          span.style.color = i < aktifSayi ? "#ffc83d" : "#c7b5be";
+          this.replaceWith(span);
+        };
+        kapsayici.appendChild(yildizEl);
+        if (i < aktifSayi) {
+          setTimeout(() => yildizEl.classList.add("aktif"), 120 + i * 160);
+        }
+      }
+    }
+
     function karakteriGaleriyeKaydetVeYildizKazan() {
       birlesikKarakteriOlustur();
       const rastgeleIleYapildi = rastgeleKullanildi;
@@ -1739,16 +1833,14 @@
       if (karakterGalerisi.length > 24) karakterGalerisi.length = 24;
       galeriKaydetStorage();
 
-      const kutlamaKazanilanEl = document.getElementById("kutlamaKazanilan");
-      kutlamaKazanilanEl.innerHTML = "";
+      besYildizSlotuOlustur(kazanilanYildiz);
 
       if (rastgeleIleYapildi) {
         document.getElementById("kutlamaRozetIkon").textContent = "🎲🎀";
         document.getElementById("kutlamaBaslik").textContent = "Rastgele Kombin!";
-        kutlamaKazanilanEl.textContent = "0 / 5 Yıldız";
         document.getElementById("kutlamaMesaj").innerHTML =
           `Rastgele butonundan yapılan giydirmeler değerlendirmeye alınmaz ve yıldız kazandırmaz. Karakterin yine de galeriye kaydedildi!`;
-        document.getElementById("durum").textContent = `"${ad}" galeriye kaydedildi (Rastgele kombin: 0 yıldız).`;
+        document.getElementById("durum").textContent = `"${ad}" galeriye kaydedildi (Rastgele kombin: yıldız kazanılmadı).`;
       } else {
         yildizSayisi += kazanilanYildiz;
         localStorage.setItem(YILDIZ_KEY, String(yildizSayisi));
@@ -1756,13 +1848,9 @@
 
         document.getElementById("kutlamaRozetIkon").textContent = "🎉✨🎀";
         document.getElementById("kutlamaBaslik").textContent = "Harika Kombin!";
-        for (let i = 0; i < kazanilanYildiz; i++) {
-          kutlamaKazanilanEl.appendChild(yildizIkonDom());
-        }
-        kutlamaKazanilanEl.appendChild(document.createTextNode(` ${kazanilanYildiz} / 5 Yıldız`));
         document.getElementById("kutlamaMesaj").innerHTML =
-          `İstenen <span class="tarz-kirmizi">${aktifGorev.tarz1} ve ${aktifGorev.tarz2}</span> tarza uygunluk puanın <strong>${kazanilanYildiz} / 5</strong>!`;
-        document.getElementById("durum").textContent = `"${ad}" kaydedildi! Kazandığın: ${kazanilanYildiz} / 5 yıldız`;
+          `İstenen <span class="tarz-kirmizi">${aktifGorev.tarz1} ve ${aktifGorev.tarz2}</span> tarza uygunluk puanın!`;
+        document.getElementById("durum").textContent = `"${ad}" kaydedildi! Kazandığın: ${kazanilanYildiz} yıldız`;
         kutlamaKonfetiPatlat();
       }
 
@@ -1869,6 +1957,8 @@
         galeriKapat();
         ayarlarKapat();
         document.getElementById("kutlamaModal").classList.remove("acik");
+        const pop = document.getElementById("etiketRehberPop");
+        if (pop) pop.classList.remove("acik");
       }
     });
 
@@ -2169,7 +2259,7 @@
         img.decoding = "async";
         img.onload = () => res(img);
         img.onerror = () => res(null);
-        img.src = src + "?v=10";
+        img.src = src + "?v=11";
       });
     }
 
