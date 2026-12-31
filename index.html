@@ -157,7 +157,7 @@
 
     .ekran { position: relative; z-index: 5; }
 
-    /* Giriş ekranı sağ üst hızlı dil seçici & para */
+    /* Giriş ekranı sağ üst hızlı dil seçici */
     .giris-dil-bar {
       position: fixed;
       top: 16px;
@@ -557,9 +557,9 @@
 
     /* STAR PASS MODAL STİLLERİ */
     .pass-modal-kart {
-      max-width: 820px;
+      max-width: 880px;
       width: 100%;
-      max-height: 88vh;
+      max-height: 90vh;
       display: flex;
       flex-direction: column;
       background: linear-gradient(180deg, #fff4f9 0%, #fbd6e7 100%);
@@ -612,25 +612,25 @@
     }
     .pass-ilerleme-izgara {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 14px;
     }
     .pass-kademe-kart {
       position: relative;
       background: #fff7fb;
       border: 3px solid var(--outline);
-      border-radius: 20px;
-      padding: 10px 8px;
+      border-radius: 22px;
+      padding: 11px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      gap: 7px;
+      gap: 8px;
       box-shadow: 0 4px 0 var(--outline);
       transition: transform 0.14s ease;
     }
     .pass-kademe-kart.para-kademe {
-      background: linear-gradient(180deg, #effff7 0%, #c8f7e1 100%);
+      background: linear-gradient(180deg, #eef6ff 0%, #dbe9ff 100%);
     }
     .pass-kademe-kart.acik-hazir {
       border-color: #d62851;
@@ -639,7 +639,7 @@
     }
     .pass-kademe-kart.alindi {
       background: #f1e6ec;
-      opacity: 0.86;
+      opacity: 0.9;
     }
     .pass-hedef-rozet {
       display: inline-flex;
@@ -653,29 +653,85 @@
       font-weight: 700;
       color: var(--outline);
     }
+
+    /* Lacivert Sahne + Spot Işığı Vitrin Kutusu */
     .pass-gorsel-kutu {
-      width: 96px;
-      height: 96px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 2px solid var(--outline);
+      position: relative;
+      width: 134px;
+      height: 134px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 24%, #1e3778 0%, #0e1b46 58%, #070e28 100%);
+      border: 2.5px solid var(--outline);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 6px;
+      padding: 4px;
       overflow: hidden;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55), 0 3px 0 rgba(90, 60, 58, 0.2);
+    }
+    /* Tepeden vuran konik sahne spot ışığı */
+    .pass-gorsel-kutu::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 6%, rgba(255, 252, 224, 0.95) 0%, rgba(255, 236, 165, 0.45) 14%, transparent 32%),
+        conic-gradient(
+          from 154deg at 50% 4%,
+          transparent 0deg,
+          rgba(255, 244, 185, 0.14) 10deg,
+          rgba(255, 250, 215, 0.42) 26deg,
+          rgba(255, 244, 185, 0.14) 42deg,
+          transparent 52deg
+        );
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* Sahne zemini ışık halesi */
+    .pass-gorsel-kutu::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78%;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 244, 184, 0.5) 0%, rgba(125, 178, 255, 0.18) 55%, transparent 78%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .pass-kademe-kart.acik-hazir .pass-gorsel-kutu::before {
+      background:
+        radial-gradient(circle at 50% 6%, #ffffff 0%, rgba(255, 232, 130, 0.72) 16%, transparent 36%),
+        conic-gradient(
+          from 150deg at 50% 4%,
+          transparent 0deg,
+          rgba(255, 236, 145, 0.22) 12deg,
+          rgba(255, 252, 224, 0.58) 30deg,
+          rgba(255, 236, 145, 0.22) 48deg,
+          transparent 60deg
+        );
     }
     .pass-gorsel-kutu img {
-      width: 100%;
-      height: 100%;
+      position: relative;
+      z-index: 2;
+      width: 96%;
+      height: 96%;
       object-fit: contain;
       pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 10px rgba(255, 244, 190, 0.35));
+      transition: transform 0.18s ease;
+    }
+    .pass-kademe-kart.acik-hazir .pass-gorsel-kutu img {
+      transform: scale(1.04);
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 14px rgba(255, 235, 140, 0.65));
     }
     .pass-kademe-kart.kilitli-durum .pass-gorsel-kutu img {
-      filter: grayscale(0.45) brightness(0.88);
+      filter: grayscale(0.32) brightness(0.84) drop-shadow(0 5px 8px rgba(0, 0, 0, 0.65));
     }
     .pass-oge-ad {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       text-align: center;
       line-height: 1.2;
@@ -684,7 +740,7 @@
     .pass-claim-btn {
       width: 100%;
       font-family: inherit;
-      padding: 6px 8px;
+      padding: 7px 8px;
       border-radius: 12px;
       border: 2.5px solid var(--outline);
       font-size: 13px;
@@ -1682,8 +1738,6 @@
     let oyunModu = "sureli";
 
     // STAR PASS TANIMLARI
-    // İlk eşya 15★, sonraki her eşya +15★ (15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165)
-    // Her iki eşya arasında 45 Para ödülü (22, 37, 52, 67, 82, 97, 112, 127, 142, 157)
     const STAR_PASS_ESYALARI = [
       { id: "pass_ayakkabi", hedef: 15,  kategori: "Ayakkabı", tabloGorsel: "Passayakkabı.png", dolapGorsel: "Passayakkabı.png", adTr: "Pass Ayakkabı", adEn: "Pass Shoes",   tarzlar: ["şık", "zarif"] },
       { id: "pass_corap",    hedef: 30,  kategori: "Çorap",    tabloGorsel: "Passçorap.png",    dolapGorsel: "Passçorap.png",    adTr: "Pass Çorap",    adEn: "Pass Socks",   tarzlar: ["tatlı", "süslü"] },
@@ -1715,7 +1769,7 @@
           herEtiket: Boolean(esya.herEtiket)
         });
         if (i < STAR_PASS_ESYALARI.length - 1) {
-          const araHedef = esya.hedef + 7; // 15 ile 30 arası -> 22, 37, 52...
+          const araHedef = esya.hedef + 7;
           adimlar.push({
             id: `pass_para_${i + 1}`,
             tip: "para",
@@ -2535,9 +2589,12 @@
         const img = document.createElement("img");
         img.src = adim.tabloGorsel;
         img.alt = aktifDil === "en" ? adim.adEn : adim.adTr;
+        img.onload = function () { seffafBoslukKirp(this); };
         img.onerror = function () {
           const sp = document.createElement("span");
-          sp.style.fontSize = "34px";
+          sp.style.fontSize = "44px";
+          sp.style.position = "relative";
+          sp.style.zIndex = "2";
           sp.textContent = adim.tip === "para" ? "🪙" : "🎁";
           this.replaceWith(sp);
         };
@@ -2819,7 +2876,6 @@
     function sabitEtiketUret(katAd, dosyaAdi) {
       const normAd = dosyaAnahtariNormalize(dosyaAdi);
 
-      // Pass eşyası mı?
       if (PASS_DOLAP_HARITASI[normAd]) {
         const p = PASS_DOLAP_HARITASI[normAd];
         return {
@@ -3074,7 +3130,6 @@
       return 1;
     }
 
-    // Süreli oyunda kazanılan yıldız sayısına bağlı 5 ile 20 arası para
     function yildizaGoreParaHesapla(yildiz) {
       const tablo = { 1: 5, 2: 9, 3: 13, 4: 17, 5: 20 };
       return tablo[yildiz] || 5;
@@ -3623,7 +3678,6 @@
         secili[k.ad] = varsayilanSecim(k, liste);
       }
 
-      // Önceden Star Pass ile alınmış eşyaları dolaba ekle
       for (const passEsya of STAR_PASS_ESYALARI) {
         if (passAlinanlar.has(passEsya.id)) {
           await passEsyasiniDolabaEkle(passEsya);
@@ -4078,6 +4132,8 @@
           pastelSacCiz(birlesikCtx, parca.img, PASTEL_SAC_TONLARI[aktifSacRenkIdx]);
         } else if (katAd === "İris") {
           irisCiz(birlesikCtx, parca.img, gozParca ? gozParca.img : null, PASTEL_IRIS_TONLARI[aktifIrisRenkIdx]);
+        } else if (YUZ_KATEGORILERI.has(katAd)) {
+          birlesikCtx.drawImage(parca.img, 0, 0, birlesikCanvas.width, birlesikCanvas.height);
         } else {
           birlesikCtx.drawImage(parca.img, 0, 0, birlesikCanvas.width, birlesikCanvas.height);
         }
@@ -4087,77 +4143,82 @@
     function karakteriCiz() {
       birlesikKarakteriOlustur();
       ctx.clearRect(0, 0, canvas.width, canvas.height); yumusakAyarla(ctx);
-      const yuzAktif = YUZ_KATEGORILERI.has(aktifKategori);
-      if (!yuzAktif) {
-        kawaiiParkeVeHaliCiz(ctx);
-        ctx.drawImage(birlesikCanvas, 0, 0, canvas.width, canvas.height);
-        return;
-      }
-
-      const olcek = 2.35, odakX = canvas.width * 0.5, odakY = canvas.height * 0.21;
-      const drawW = canvas.width * olcek, drawH = canvas.height * olcek;
-      ctx.drawImage(birlesikCanvas, canvas.width * 0.5 - odakX * olcek, canvas.height * 0.5 - odakY * olcek, drawW, drawH);
+      kawaiiParkeVeHaliCiz(ctx);
+      ctx.drawImage(birlesikCanvas, 0, 0, canvas.width, canvas.height);
     }
 
-    function rastgeleKombinYap() {
+    document.getElementById("oncekiSayfaBtn").addEventListener("click", () => {
+      const toplam = kategoriSayfaSayisi(aktifKategori);
+      aktifSayfa = (aktifSayfa - 1 + toplam) % toplam; dolabiCiz(true);
+    });
+    document.getElementById("sonrakiSayfaBtn").addEventListener("click", () => {
+      const toplam = kategoriSayfaSayisi(aktifKategori);
+      aktifSayfa = (aktifSayfa + 1) % toplam; dolabiCiz(true);
+    });
+    document.getElementById("sifirlaBtn").addEventListener("click", () => {
+      yerlestirmeModunuKapat();
+      rastgeleKullanildi = false;
+      for (const k of KATEGORILER) secili[k.ad] = varsayilanSecim(k, yuklenenler[k.ad] || []);
+      aktifSacRenkIdx = 0; aktifIrisRenkIdx = 0;
+      dolapVeSahneYenile(true);
+    });
+
+    function rastgeleKombin() {
+      yerlestirmeModunuKapat();
+      rastgeleKullanildi = true;
       for (const k of KATEGORILER) {
-        const l = yuklenenler[k.ad] || [];
+        const tumListe = yuklenenler[k.ad] || [];
         const acikIndeksler = [];
-        l.forEach((parca, idx) => {
-          if (!parcaKilitliMi(k.ad, parca)) acikIndeksler.push(idx);
+        tumListe.forEach((p, idx) => {
+          if (!parcaKilitliMi(k.ad, p)) acikIndeksler.push(idx);
         });
-        if (acikIndeksler.length) {
-          secili[k.ad] = acikIndeksler[Math.floor(Math.random() * acikIndeksler.length)];
+        if (!acikIndeksler.length) {
+          secili[k.ad] = -1;
+          continue;
         }
+        secili[k.ad] = acikIndeksler[Math.floor(Math.random() * acikIndeksler.length)];
       }
       if (!irisIzinliMi()) secili["İris"] = -1;
       aktifSacRenkIdx = Math.floor(Math.random() * PASTEL_SAC_TONLARI.length);
       aktifIrisRenkIdx = Math.floor(Math.random() * PASTEL_IRIS_TONLARI.length);
-      rastgeleKullanildi = true;
-      document.getElementById("durum").textContent = tObj().rastgeleMesaj;
       dolapVeSahneYenile(true);
       karakterPeriTozuPatlat(24);
+      document.getElementById("durum").textContent = tObj().rastgeleMesaj;
     }
 
-    document.getElementById("oncekiSayfaBtn").addEventListener("click", () => { if (aktifSayfa > 0) { aktifSayfa--; dolabiCiz(true); } });
-    document.getElementById("sonrakiSayfaBtn").addEventListener("click", () => {
-      if (aktifSayfa + 1 < kategoriSayfaSayisi(aktifKategori)) { aktifSayfa++; dolabiCiz(true); }
-    });
-    document.getElementById("sifirlaBtn").addEventListener("click", () => {
-      for (const k of KATEGORILER) secili[k.ad] = varsayilanSecim(k, yuklenenler[k.ad] || []);
-      aktifSacRenkIdx = 0; aktifIrisRenkIdx = 0;
-      rastgeleKullanildi = false;
-      dolapVeSahneYenile(true);
-      karakterPeriTozuPatlat(20);
-    });
-    document.getElementById("rastgeleBtn").addEventListener("click", rastgeleKombinYap);
-    document.getElementById("hizliRastgeleBtn").addEventListener("click", rastgeleKombinYap);
+    document.getElementById("rastgeleBtn").addEventListener("click", rastgeleKombin);
+    document.getElementById("hizliRastgeleBtn").addEventListener("click", rastgeleKombin);
     document.getElementById("indirBtn").addEventListener("click", () => {
-      birlesikKarakteriOlustur();
+      karakteriCiz();
       const a = document.createElement("a");
       a.download = (document.getElementById("karakterAdi").value.trim() || "zeze-karakter") + ".png";
-      a.href = birlesikCanvas.toDataURL("image/png"); a.click();
+      a.href = canvas.toDataURL("image/png"); a.click();
     });
-    document.getElementById("finishBtn").addEventListener("click", karakteriGaleriyeKaydetVeYildizKazan);
-    document.getElementById("sahneyeEkleBtn").addEventListener("click", karakteriSahneyeYerlestir);
+    document.getElementById("finishBtn").addEventListener("click", () => {
+      karakteriGaleriyeKaydetVeYildizKazan();
+    });
+    document.getElementById("sahneyeEkleBtn").addEventListener("click", () => {
+      karakteriSahneyeYerlestir();
+    });
     document.getElementById("yeniOlusturBtn").addEventListener("click", () => {
       yerlestirmeModunuKapat();
+      rastgeleKullanildi = false;
       for (const k of KATEGORILER) secili[k.ad] = varsayilanSecim(k, yuklenenler[k.ad] || []);
       aktifSacRenkIdx = 0; aktifIrisRenkIdx = 0;
-      rastgeleKullanildi = false;
       dolapVeSahneYenile(true);
       if (oyunModu === "sureli") {
         yeniGorevOlustur(true);
       } else {
         tumZamanlayicilariTemizle();
         balonuKapat();
+        document.getElementById("durum").textContent = tObj().serbestBasladi;
       }
     });
 
     window.addEventListener("DOMContentLoaded", () => {
+      dilArayuzuUygula();
       bakiyeKaydetVeGuncelle();
       adminArayuzuGuncelle();
-      dilArayuzuUygula();
       howToPlayAc(false);
     });
   </script>
