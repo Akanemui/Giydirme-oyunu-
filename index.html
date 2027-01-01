@@ -2237,10 +2237,9 @@
   </section>
 
   <script>
-    const ADMIN_SIFRE = "admin200424";
     const ADMIN_KEY = "zeze_admin_modu_v1";
     const DIL_KEY = "zeze_dil_v1";
-    let adminModu = localStorage.getItem(ADMIN_KEY) === "1";
+    let adminModu = false;
     let aktifDil = localStorage.getItem(DIL_KEY) === "en" ? "en" : "tr";
     let oyunModu = "sureli";
 
@@ -4207,19 +4206,6 @@
       const input = document.getElementById("girisIsimInput");
       const girilen = input.value.trim();
 
-      if (girilen.toLowerCase() === ADMIN_SIFRE) {
-        adminModu = true;
-        localStorage.setItem(ADMIN_KEY, "1");
-        adminArayuzuGuncelle();
-        bakiyeKaydetVeGuncelle();
-        input.value = "";
-        localStorage.setItem("zeze_isim", "Admin");
-        document.getElementById("karakterAdi").value = "Admin";
-        periTozuPatlat(window.innerWidth / 2, window.innerHeight / 2, 24);
-        yuklemeVeOyunAc();
-        return;
-      }
-
       const ad = girilen.slice(0, 20) || "Zeze";
       localStorage.setItem("zeze_isim", ad);
       document.getElementById("karakterAdi").value = ad;
@@ -4847,5 +4833,115 @@
     dilArayuzuUygula();
     howToPlayAc(false);
   </script>
+<!-- ZEZE SPEED-UP: paste all of this just above </body>. Delete it to undo. -->
+<style>
+/* Same background, but the browser no longer repaints it while scrolling */
+body { background-image: none; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("Arkaplan.png") center / cover no-repeat;
+}
+</style>
+<script>
+(() => {
+  // Find the visible (non-transparent) area using a small copy of the image
+  function sinirBul(img, w, h, enBuyuk, esik) {
+    const k = Math.min(1, enBuyuk / Math.max(w, h));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(w * k));
+    c.height = Math.max(1, Math.round(h * k));
+    const x = c.getContext("2d", { willReadFrequently: true });
+    x.drawImage(img, 0, 0, c.width, c.height);
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+    for (let py = 0; py < c.height; py++) {
+      for (let px = 0; px < c.width; px++) {
+        if (d[(py * c.width + px) * 4 + 3] > esik) {
+          if (px < minX) minX = px;
+          if (py < minY) minY = py;
+          if (px > maxX) maxX = px;
+          if (py > maxY) maxY = py;
+        }
+      }
+    }
+    if (maxX < 0) return null;
+    const sx = w / c.width, sy = h / c.height;
+    return {
+      x0: Math.floor(minX * sx),
+      y0: Math.floor(minY * sy),
+      x1: Math.min(w, Math.ceil((maxX + 1) * sx)),
+      y1: Math.min(h, Math.ceil((maxY + 1) * sy))
+    };
+  }
+
+  // 1) Trim each icon only once, then reuse the result
+  const kirpmaBellek = new Map();
+  seffafBoslukKirp = function (imgEl) {
+    if (!imgEl || imgEl.dataset.kirpildi === "1") return;
+    const w = imgEl.naturalWidth, h = imgEl.naturalHeight;
+    if (!w || !h) return;
+    imgEl.dataset.kirpildi = "1";
+    const anahtar = imgEl.src;
+    if (!kirpmaBellek.has(anahtar)) {
+      let sonuc = null;
+      try {
+        const s = sinirBul(imgEl, w, h, 400, 15);
+        if (s) {
+          const out = document.createElement("canvas");
+          out.width = s.x1 - s.x0;
+          out.height = s.y1 - s.y0;
+          out.getContext("2d").drawImage(imgEl, s.x0, s.y0, out.width, out.height, 0, 0, out.width, out.height);
+          sonuc = out.toDataURL("image/png");
+        }
+      } catch (_) {}
+      kirpmaBellek.set(anahtar, sonuc);
+    }
+    const hazir = kirpmaBellek.get(anahtar);
+    if (hazir) imgEl.src = hazir;
+  };
+
+  // 2) Faster wardrobe thumbnails (loading screen)
+  onizlemeVerisiOlustur = function (img) {
+    let s = null;
+    try { s = sinirBul(img, img.width, img.height, 320, 20); } catch (_) {}
+    if (!s) s = { x0: 0, y0: 0, x1: img.width, y1: img.height };
+    const pad = 16;
+    const sx = Math.max(0, s.x0 - pad);
+    const sy = Math.max(0, s.y0 - pad);
+    const sw = Math.min(img.width, s.x1 + pad) - sx;
+    const sh = Math.min(img.height, s.y1 + pad) - sy;
+    const oran = Math.min(136 / sw, 136 / sh);
+    const c = document.createElement("canvas");
+    c.width = 160; c.height = 160;
+    const x = c.getContext("2d");
+    yumusakAyarla(x);
+    x.drawImage(img, sx, sy, sw, sh, (160 - sw * oran) / 2, (160 - sh * oran) / 2, sw * oran, sh * oran);
+    return c.toDataURL("image/png");
+  };
+
+  // 3) Don't recolor the hair again if hair and color haven't changed
+  const eskiRenklendir = renklendirilmisKatmanCiz;
+  let sonSacImg = null, sonSacRenk = null;
+  renklendirilmisKatmanCiz = function (hedefCtx, hedefCanvas, img, renk) {
+    if (hedefCanvas === sacCanvas) {
+      if (img === sonSacImg && renk === sonSacRenk) return;
+      sonSacImg = img;
+      sonSacRenk = renk;
+    }
+    eskiRenklendir(hedefCtx, hedefCanvas, img, renk);
+  };
+
+  // 4) Limit how many sparkles can be on screen at once
+  const eskiToz = tozGrubuOlustur;
+  tozGrubuOlustur = function (noktalar, sinifAdi, sure) {
+    if (document.getElementById("patlamaAlani").childElementCount > 60) return;
+    eskiToz(noktalar, sinifAdi, sure);
+  };
+})();
+</script>
 </body>
 </html>
