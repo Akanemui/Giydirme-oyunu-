@@ -4831,7 +4831,22 @@
     bakiyeKaydetVeGuncelle();
     adminArayuzuGuncelle();
     dilArayuzuUygula();
-    howToPlayAc(false);
+    // Yükleme artık siteye girişte yapılır
+    document.addEventListener("DOMContentLoaded", async () => {
+      const t = tObj();
+      ekranGoster("yukleniyor");
+      kurdeleIlerle(18, t.loaderHazirlaniyor);
+      try {
+        await parcalariYukle();
+        kurdeleIlerle(100, t.loaderHazir);
+      } catch (hata) {
+        console.error(hata);
+      }
+      setTimeout(() => {
+        ekranGoster("giris");
+        howToPlayAc(false);
+      }, 260);
+    });
   </script>
 <!-- ZEZE SPEED-UP: paste all of this just above </body>. Delete it to undo. -->
 <style>
