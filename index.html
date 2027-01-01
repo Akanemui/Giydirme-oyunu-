@@ -2237,6 +2237,18 @@
   </section>
 
   <script>
+    // Bir seferlik sıfırlama (galeri, isim ve dil kalır). Tekrar sıfırlamak için numarayı artır.
+    const SIFIRLAMA_NO = "1";
+    try {
+      if (localStorage.getItem("zeze_sifirlama") !== SIFIRLAMA_NO) {
+        const kalsin = ["zeze_dil_v1", "zeze_karakter_galerisi", "zeze_isim"];
+        Object.keys(localStorage)
+          .filter((k) => k.startsWith("zeze_") && !kalsin.includes(k))
+          .forEach((k) => localStorage.removeItem(k));
+        localStorage.setItem("zeze_sifirlama", SIFIRLAMA_NO);
+      }
+    } catch (_) {}
+
     const ADMIN_KEY = "zeze_admin_modu_v1";
     const DIL_KEY = "zeze_dil_v1";
     let adminModu = false;
