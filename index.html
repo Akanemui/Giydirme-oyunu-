@@ -4958,5 +4958,174 @@ body::before {
   };
 })();
 </script>
+<!-- ARKADAŞLA OYNA (oda kodu). Silmek için bu bloğu kaldır. -->
+<div class="modal-arka" id="duelloModal" role="dialog" aria-modal="true">
+  <div class="modal-kart">
+    <div class="modal-baslik" id="duelloBaslik"></div>
+    <div class="modal-govde" style="text-align:center; font-weight:700;">
+      <div id="duelloSecim" style="display:flex; flex-direction:column; gap:12px;">
+        <button type="button" class="modal-kapat" id="duelloOlustur"></button>
+        <input type="text" class="isim-giris" id="duelloKod" maxlength="12" autocomplete="off" />
+        <button type="button" class="modal-kapat" id="duelloKatil"></button>
+        <div id="duelloHata" style="color:#d62851;"></div>
+      </div>
+      <div id="duelloBekle" style="display:none; flex-direction:column; gap:10px;">
+        <div id="duelloKodYazi" style="font-size:28px; letter-spacing:2px; user-select:all;"></div>
+        <button type="button" class="modal-kapat" id="duelloKopyala"></button>
+        <div id="duelloBilgi"></div>
+        <div id="duelloSayac" style="font-size:54px; color:#c83e7c;"></div>
+      </div>
+      <button type="button" class="modal-kapat" id="duelloVazgec" style="background:#ffd8e8;"></button>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const BEKLEME = 60, SURE = 120;
+  const METIN = {
+    tr: { buton: "🤝 Arkadaşla Oyna", olustur: "Kod Oluştur", katil: "Koda Katıl", yer: "Arkadaşının kodu",
+      kopyala: "Kodu Kopyala", kopyalandi: "Kopyalandı ✓", bilgi: "Kodu arkadaşına gönder. Oyun başlıyor:",
+      vazgec: "Vazgeç", yanlis: "Kod hatalı. Tekrar kontrol et.", eski: "Bu kodun süresi dolmuş ya da cihaz saati yanlış." },
+    en: { buton: "🤝 Play with a Friend", olustur: "Create Code", katil: "Join Code", yer: "Your friend's code",
+      kopyala: "Copy Code", kopyalandi: "Copied ✓", bilgi: "Send the code to your friend. Game starts in:",
+      vazgec: "Cancel", yanlis: "Wrong code. Please check it.", eski: "This code has expired or your device clock is wrong." }
+  };
+  const el = (id) => document.getElementById(id);
+  const m = () => METIN[aktifDil] || METIN.tr;
+  let bekleme = null;
+
+  const buton = document.createElement("button");
+  buton.type = "button";
+  buton.className = "mod-btn serbest";
+  buton.style.flexBasis = "100%";
+  buton.innerHTML = '<span class="mod-btn-baslik"></span>';
+  document.querySelector(".mod-secim-kutusu").appendChild(buton);
+
+  function yazilar() {
+    const t = m();
+    buton.firstChild.textContent = t.buton;
+    el("duelloBaslik").textContent = t.buton;
+    el("duelloOlustur").textContent = t.olustur;
+    el("duelloKatil").textContent = t.katil;
+    el("duelloKod").placeholder = t.yer;
+    el("duelloKopyala").textContent = t.kopyala;
+    el("duelloBilgi").textContent = t.bilgi;
+    el("duelloVazgec").textContent = t.vazgec;
+  }
+
+  // Kod = başlama saati + görev + kontrol harfi
+  const kontrol = (s) => ([...s].reduce((a, c, i) => a + parseInt(c, 36) * (i + 7), 0) % 36).toString(36);
+  function kodUret(baslama, gorev) {
+    const g = (gorev.e * 81 + gorev.a * 9 + gorev.b).toString(36).padStart(2, "0");
+    const govde = baslama.toString(36) + g;
+    return (govde + kontrol(govde)).toUpperCase();
+  }
+  function kodCoz(yazi) {
+    const k = yazi.toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (k.length !== 9 || kontrol(k.slice(0, 8)) !== k[8]) return null;
+    const baslama = parseInt(k.slice(0, 6), 36), g = parseInt(k.slice(6, 8), 36);
+    const e = Math.floor(g / 81), a = Math.floor(g / 9) % 9, b = g % 9;
+    if (e >= tObj().etkinlikler.length || a === b) return null;
+    return { baslama, e, a, b };
+  }
+
+  // Süreli oyun dışına çıkılınca veya oyun bitince düello ayarlarını geri al
+  const eskiTemizle = tumZamanlayicilariTemizle;
+  tumZamanlayicilariTemizle = function () {
+    eskiTemizle();
+    el("yanYeniGorevBtn").style.display = "";
+  };
+
+  function kapat() {
+    clearInterval(bekleme);
+    el("duelloModal").classList.remove("acik");
+  }
+
+  function oyunuBaslat(d) {
+    kapat();
+    oyunModu = "sureli";
+    const isim = localStorage.getItem("zeze_isim") || "Zeze";
+    el("karakterAdi").value = isim;
+    ekranGoster("oyun");
+    tumZamanlayicilariTemizle();
+    yerlestirmeModunuKapat();
+    el("kutlamaModal").classList.remove("acik");
+    temizSifirla();
+    dolapVeSahneYenile(true);
+    aktifGorev = { etkinlikIdx: d.e, tarz1: TARZLAR[d.a], tarz2: TARZLAR[d.b] };
+    balonuKapat();
+    el("konusmaBalonu").classList.remove("kapali");
+    gorevMetinleriniGuncelle();
+    balonuTekrarGoster(false);
+    el("yanYeniGorevBtn").style.display = "none";
+
+    const bitis = (d.baslama + SURE) * 1000;
+    const say = () => {
+      kalanSaniye = Math.max(0, Math.min(SURE, Math.ceil((bitis - Date.now()) / 1000)));
+      sureArayuzuGuncelle();
+      if (kalanSaniye > 0) return;
+      clearInterval(oyunSureInterval);
+      oyunSureInterval = null;
+      sureAktif = false;
+      el("durum").textContent = tObj().sureDoldu;
+      karakteriGaleriyeKaydetVeYildizKazan();
+    };
+    sureAktif = true;
+    oyunSureInterval = setInterval(say, 250);
+    say();
+  }
+
+  function bekle(d, kod) {
+    el("duelloSecim").style.display = "none";
+    el("duelloBekle").style.display = "flex";
+    el("duelloKodYazi").textContent = kod;
+    clearInterval(bekleme);
+    const say = () => {
+      const kalan = Math.ceil(d.baslama - Date.now() / 1000);
+      el("duelloSayac").textContent = Math.max(0, kalan);
+      if (kalan <= 0 && yuklendi) oyunuBaslat(d);
+    };
+    bekleme = setInterval(say, 200);
+    say();
+  }
+
+  buton.addEventListener("click", () => {
+    yazilar();
+    el("duelloSecim").style.display = "flex";
+    el("duelloBekle").style.display = "none";
+    el("duelloHata").textContent = "";
+    el("duelloKod").value = "";
+    el("duelloModal").classList.add("acik");
+  });
+  el("duelloOlustur").addEventListener("click", () => {
+    const a = Math.floor(Math.random() * TARZLAR.length);
+    const b = (a + 1 + Math.floor(Math.random() * (TARZLAR.length - 1))) % TARZLAR.length;
+    const e = Math.floor(Math.random() * tObj().etkinlikler.length);
+    const baslama = Math.floor(Date.now() / 1000) + BEKLEME;
+    bekle({ baslama, e, a, b }, kodUret(baslama, { e, a, b }));
+  });
+  el("duelloKatil").addEventListener("click", () => {
+    const d = kodCoz(el("duelloKod").value);
+    const simdi = Date.now() / 1000;
+    if (!d) { el("duelloHata").textContent = m().yanlis; return; }
+    if (simdi >= d.baslama + SURE - 5 || d.baslama > simdi + BEKLEME + 30) {
+      el("duelloHata").textContent = m().eski;
+      return;
+    }
+    bekle(d, el("duelloKod").value.trim().toUpperCase());
+  });
+  el("duelloKopyala").addEventListener("click", () => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(el("duelloKodYazi").textContent)
+      .then(() => { el("duelloKopyala").textContent = m().kopyalandi; })
+      .catch(() => {});
+  });
+  el("duelloVazgec").addEventListener("click", kapat);
+
+  const eskiDil = dilArayuzuUygula;
+  dilArayuzuUygula = function () { eskiDil(); yazilar(); };
+  yazilar();
+})();
+</script>
 </body>
 </html>
