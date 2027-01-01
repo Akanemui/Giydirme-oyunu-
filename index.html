@@ -2393,7 +2393,7 @@
         kutlamaRastgeleBaslik: "Rastgele Kombin!",
         kutlamaRastgeleMesaj: "Rastgele butonundan yapılan giydirmeler değerlendirmeye alınmaz ve yıldız/para kazandırmaz. Karakterin yine de galeriye kaydedildi!",
         kutlamaSureliBaslik: "Harika Kombin!",
-        kutlamaSureliMesaj: (t1, t2, para) => `İstenen <span class="tarz-
+        kutlamaSureliMesaj: (t1, t2, para) => `İstenen <span class="tarz-kirmizi">${t1} ve ${t2}</span> tarza uygunluk puanın!<br><strong>+${para} Para</strong> kazandın!`,
         maxYerlesenUyari: "Sahneye en fazla 5 karakter yerleştirebilirsin!",
         etkinlikler: [
           "Bir doğumgünü partisine gidiyorum",
@@ -5145,7 +5145,6 @@
     const alinabilir = (d) => d.adet < ODULLER.length && d.son < bugun();
 
     async function dolabaEkle(o) {
-      if (!yuklendi) return Boolean((await tekResimYukle(o.dosya)) || (await tekResimYukle(o.dosya.normalize("NFD"))));
       const liste = yuklenenler[o.kat];
       if (!liste) return false;
       if (liste.some((p) => p.dosya === o.dosya)) return true;
@@ -5156,8 +5155,8 @@
     }
 
     const eskiYukle = parcalariYukle;
-    parcalariYukle = async function (ilerlemeCb) {
-      await eskiYukle(ilerlemeCb);
+    parcalariYukle = async function () {
+      await eskiYukle();
       for (const o of ODULLER.slice(0, durumOku().adet)) await dolabaEkle(o);
       sekmeMenusuOlustur();
       dolabiCiz(true);
@@ -5174,7 +5173,7 @@
 
     async function odulAlIslem() {
       const d = durumOku();
-      if (!alinabilir(d)) return;
+      if (!alinabilir(d) || !yuklendi) return;
       const o = ODULLER[d.adet];
       el("gunlukAl").disabled = true;
       const tamam = await dolabaEkle(o);
@@ -5184,7 +5183,7 @@
         return;
       }
       try { localStorage.setItem(KEY, JSON.stringify({ adet: d.adet + 1, son: bugun() })); } catch (_) {}
-      if (yuklendi) dolapVeSahneYenile(true);
+      dolapVeSahneYenile(true);
       kutlamaKonfetiPatlat();
       ciz(yazi(o.tr + " dolabına eklendi!", o.en + " added to your wardrobe!"));
     }
@@ -5252,17 +5251,5 @@
     ciz();
   })();
   </script>
-<style>
-  /* Günlük ödül: itemler kutucukların içinde kalsın */
-  .gunluk-sahne { width: fit-content; max-width: 100%; aspect-ratio: auto; }
-  .gunluk-arkaplan-png { width: auto; height: auto; max-width: min(94vw, 520px); max-height: 68vh; }
-  .gunluk-izgara {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-  }
-  .gunluk-gun { min-width: 0; min-height: 0; overflow: hidden; }
-  .gunluk-gun img { flex: 1 1 0; min-height: 0; width: 80%; height: auto; }
-  .gunluk-gun .gun-etiket { flex: none; white-space: nowrap; font-size: clamp(9px, 2.6vw, 11px); }
-</style>
 </body>
 </html>
