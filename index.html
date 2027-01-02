@@ -5086,6 +5086,39 @@
       flex: 1;
       padding: 8px 14px;
     }
+    .gunluk-kutu { width: min(94vw, 520px, 68vh); }
+.gunluk-sahne { display: block; aspect-ratio: auto; }
+.gunluk-arkaplan-png { height: auto; }
+
+.gunluk-izgara { display: block; top: 0; left: 0; width: 100%; height: 100%; }
+.gunluk-gun {
+  position: absolute;
+  width: 15.4%; height: 20.4%;
+  padding: 0; border-radius: 12px;
+}
+.gunluk-gun:nth-child(-n+4) { top: 22%; }
+.gunluk-gun:nth-child(n+5):nth-child(-n+8) { top: 46.4%; }
+.gunluk-gun:nth-child(4n+1) { left: 12.1%; }
+.gunluk-gun:nth-child(4n+2) { left: 29.8%; }
+.gunluk-gun:nth-child(4n+3) { left: 48.9%; }
+.gunluk-gun:nth-child(4n+4) { left: 67.4%; }
+.gunluk-gun:nth-child(9) { top: 72.3%; left: 39%; }
+
+.gunluk-gun img {
+  position: absolute;
+  top: 9%; left: 9%;
+  width: 82%; height: 82%;
+  object-fit: contain;
+}
+/* Görselde DAY yazıları zaten var */
+.gunluk-gun .gun-etiket { display: none; }
+.gunluk-gun.alindi::after {
+  content: "✓";
+  position: absolute; right: 2px; bottom: 2px;
+  background: #9be39b; border: 2px solid var(--outline);
+  border-radius: 50%; width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+}
   </style>
 
   <div class="modal-arka" id="gunlukModal" role="dialog" aria-modal="true">
